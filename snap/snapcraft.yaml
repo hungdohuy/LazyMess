@@ -13,9 +13,9 @@ description: |
   affiliated with or endorsed by Meta.
 license: MIT
 website: https://chatpane.app/
-source-code: https://github.com/kristofferR/Chatpane
-issues: https://github.com/kristofferR/Chatpane/issues
-contact: https://github.com/kristofferR/Chatpane/issues
+source-code: https://github.com/hungdohuy/macmess
+issues: https://github.com/hungdohuy/macmess/issues
+contact: https://github.com/hungdohuy/macmess/issues
 icon: src-tauri/icons/icon.png
 grade: stable
 confinement: strict

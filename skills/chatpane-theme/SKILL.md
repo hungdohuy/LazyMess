@@ -50,7 +50,7 @@ A recolor needs no measuring and no mapping table beyond the tokens it sets.
 |---|---|
 | Header parsing, checks, palette mapping, preview | `src-tauri/src/themes.rs` (`parse_header`, `check_css`, `PALETTE`, `palette_mapping`, `preview`) |
 | Built-in palette themes (ship with the app) | `src-tauri/themes/<id>.css`, listed in `BUILT_IN` |
-| The catalog (downloaded by the app) | `themes/` ([#426](https://github.com/kristofferR/Chatpane/issues/426)): `<id>.css`, `previews/<id>-light.png` and `-dark.png`, `index.json` |
+| The catalog (downloaded by the app) | `themes/` ([#426](https://github.com/hungdohuy/macmess/issues/426)): `<id>.css`, `previews/<id>-light.png` and `-dark.png`, `index.json` |
 | Catalog themes built from shared parts | `themes/src/<family>/<id>.src.css` → `themes/<id>.css` with `bun run build:theme-sources` (`scripts/themes/sources.ts`) |
 | Chatpane's page CSS and marks | `src-tauri/inject/messenger.css`, `inject/src/messenger/` |
 | Dev bridge (debug builds) | `src-tauri/inject/mcp-bridge.js` |

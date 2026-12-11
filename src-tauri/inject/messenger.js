@@ -9818,7 +9818,7 @@ ${time}`;
       (name) => isRenderedBy(button, moduleExport(load, name), load)
     );
   }
-  var ISSUE_URL = "https://github.com/kristofferR/Chatpane/issues/345";
+  var ISSUE_URL = "https://github.com/hungdohuy/macmess/issues/345";
   var WIDTH = 280;
   var GAP = 8;
   var inside = (rect, x, y) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;

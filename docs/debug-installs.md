@@ -83,7 +83,7 @@ release package manager.
 
 The rename changed the tooling's names (`chatpane-debug-update`, the
 `Chatpane-debug-*` assets and the `Chatpane debug ready` draft marker), the
-repository (`kristofferR/Chatpane`) and the app binary (`chatpane`), so an
+repository (`hungdohuy/macmess`) and the app binary (`chatpane`), so an
 updater enrolled as `carrier-debug-update` ignores every later debug draft.
 Re-enroll each machine once, by hand:
 

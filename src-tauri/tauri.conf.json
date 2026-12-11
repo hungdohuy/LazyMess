@@ -82,7 +82,7 @@
     "updater": {
       "requireSignedVersion": true,
       "endpoints": [
-        "https://github.com/kristofferR/Chatpane/releases/latest/download/latest.json"
+        "https://github.com/hungdohuy/macmess/releases/latest/download/latest.json"
       ],
       "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDYyNUU2MkMzRUU2MTdGMkQKUldRdGYySHV3MkplWXFtdnR2aUV6YVQ2V3NQRWwwNC9kcE43MmZSSnQwMFgwcEM4SHgrS3NPeGkK"
     }

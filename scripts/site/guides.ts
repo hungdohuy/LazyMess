@@ -246,7 +246,7 @@ ${faq ? `<script type="application/ld+json">\n${faq}\n</script>\n` : ""}</head>
     </a>
     <nav class="site-nav" aria-label="${s("a11y.navMain")}">
       <a class="nav-hide-sm" href="../#features">${s("nav.features")}</a>
-      <a class="nav-hide-sm" href="https://github.com/kristofferR/Chatpane" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-hide-sm" href="https://github.com/hungdohuy/macmess" target="_blank" rel="noopener">GitHub</a>
       <a class="nav-cta" href="#download">${s("nav.download")}</a>
     </nav>
   </div>
@@ -308,8 +308,8 @@ ${siblings.map((g) => `        <a href="../${g.slug}/">${g.label}</a>`).join("\n
     <div class="foot-top">
       <a class="foot-brand" href="../"><img src="../../app-icon.png" alt="" width="30" height="30">Chatpane for Messenger</a>
       <nav class="foot-links" aria-label="${s("a11y.navFooter")}">
-        <a href="https://github.com/kristofferR/Chatpane" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://github.com/kristofferR/Chatpane/releases/latest" target="_blank" rel="noopener">${s("foot.releases")}</a>
+        <a href="https://github.com/hungdohuy/macmess" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hungdohuy/macmess/releases/latest" target="_blank" rel="noopener">${s("foot.releases")}</a>
       </nav>
     </div>
     <nav class="foot-guides" aria-label="${s("a11y.lang")}">

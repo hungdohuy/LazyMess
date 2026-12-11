@@ -36,8 +36,8 @@
     <binary>chatpane</binary>
   </provides>
   <url type="homepage">https://chatpane.app/</url>
-  <url type="bugtracker">https://github.com/kristofferR/Chatpane/issues</url>
-  <url type="vcs-browser">https://github.com/kristofferR/Chatpane</url>
+  <url type="bugtracker">https://github.com/hungdohuy/macmess/issues</url>
+  <url type="vcs-browser">https://github.com/hungdohuy/macmess</url>
   <developer id="io.github.kristofferr">
     <name>kristofferR</name>
   </developer>

@@ -14,7 +14,7 @@
   the PR description, never in commit authorship or co-author trailers.
 
 **Naming:** the app is **Chatpane** ("Chatpane for Messenger" in stores): bundle
-identifier `app.chatpane.Chatpane`, binary `chatpane`, repo `kristofferR/Chatpane`,
+identifier `app.chatpane.Chatpane`, binary `chatpane`, repo `hungdohuy/macmess`,
 site https://chatpane.app/. It was called Carrier, and only code that moves
 things over from that name says `carrier`: the first launch moves the old
 identifier's data folders (`identity.rs`) and the macOS bundle
@@ -26,7 +26,7 @@ redirect from that name.
 
 Chatpane is a tiny **Tauri v2** desktop client for **Facebook Messenger** (wraps
 `facebook.com/messages` in a chrome-stripped native window). Repo:
-**`kristofferR/Chatpane`** (use the **kristofferR** GitHub account). **v1.0.0 is
+**`hungdohuy/macmess`** (use the **kristofferR** GitHub account). **v1.0.0 is
 released.** **Cross-platform: macOS, Windows, and Linux** (CI builds all six
 targets). The "macOS theme rendering" section below is platform-specific; on
 Windows/Linux the window chrome follows `set_theme` directly and there's none of

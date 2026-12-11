@@ -22,7 +22,7 @@ function isCallButton(button: Element): boolean {
     isRenderedBy(button, moduleExport(load, name), load),
   );
 }
-const ISSUE_URL = "https://github.com/kristofferR/Chatpane/issues/345";
+const ISSUE_URL = "https://github.com/hungdohuy/macmess/issues/345";
 const WIDTH = 280;
 const GAP = 8;
 

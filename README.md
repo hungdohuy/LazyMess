@@ -10,9 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/kristofferR/Chatpane/releases/latest"><img src="https://img.shields.io/github/v/release/kristofferR/Chatpane?label=latest&style=flat-square" alt="Latest release"></a>
-  <a href="https://github.com/kristofferR/Chatpane/actions/workflows/ci.yml"><img src="https://github.com/kristofferR/Chatpane/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/kristofferR/Chatpane?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/hungdohuy/macmess/releases/latest"><img src="https://img.shields.io/github/v/release/hungdohuy/macmess?label=latest&style=flat-square" alt="Latest release"></a>
+  <a href="https://github.com/hungdohuy/macmess/actions/workflows/ci.yml"><img src="https://github.com/hungdohuy/macmess/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/hungdohuy/macmess?style=flat-square" alt="MIT license"></a>
 </p>
 
 <p align="center">
@@ -26,21 +26,21 @@
 <table align="center">
   <tr>
     <td align="center" width="220">
-      <a href="https://github.com/kristofferR/Chatpane/releases/download/v3.4.1/Chatpane_3.4.1_mac_arm.dmg">
+      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_mac_arm.dmg">
         <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
         <strong>Download for macOS</strong><br>
         <sub>Apple Silicon &middot; .dmg</sub>
       </a>
     </td>
     <td align="center" width="220">
-      <a href="https://github.com/kristofferR/Chatpane/releases/download/v3.4.1/Chatpane_3.4.1_win_x64_setup.exe">
+      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_win_x64_setup.exe">
         <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
         <strong>Download for Windows</strong><br>
         <sub>64-bit installer &middot; .exe</sub>
       </a>
     </td>
     <td align="center" width="220">
-      <a href="https://github.com/kristofferR/Chatpane/releases/download/v3.4.1/Chatpane_3.4.1_lin_x64.AppImage">
+      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_lin_x64.AppImage">
         <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
         <strong>Download for Linux</strong><br>
         <sub>AppImage &middot; x64</sub>
@@ -52,7 +52,7 @@
 <p align="center">
   <sub>
     Intel Mac, Windows ARM, Linux ARM, portable Windows, <code>.deb</code>, or <code>.rpm</code>?
-    <a href="https://github.com/kristofferR/Chatpane/releases/latest">See every download →</a>
+    <a href="https://github.com/hungdohuy/macmess/releases/latest">See every download →</a>
   </sub>
 </p>
 
@@ -242,7 +242,7 @@ replacement for the Messenger service. Meta's own data handling still applies.
 ## Install options
 
 The primary downloads above cover Apple Silicon macOS, x64 Windows, and x64
-Linux. The [latest release](https://github.com/kristofferR/Chatpane/releases/latest)
+Linux. The [latest release](https://github.com/hungdohuy/macmess/releases/latest)
 also includes:
 
 | Platform | Architectures | Packages |
@@ -340,7 +340,7 @@ Requires [Rust](https://rustup.rs), [Bun](https://bun.sh), and the
 [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
 
 ```bash
-git clone https://github.com/kristofferR/Chatpane.git
+git clone https://github.com/hungdohuy/macmess.git
 cd Chatpane
 bun install
 bun run dev
@@ -353,11 +353,11 @@ and bundled into single document-start scripts with `bun run build:inject`.
 ## Support and contributing
 
 If Facebook changed something, a feature stopped working, or you have an idea,
-[open an issue](https://github.com/kristofferR/Chatpane/issues). Include your
+[open an issue](https://github.com/hungdohuy/macmess/issues). Include your
 operating system and Chatpane version when reporting a problem.
 
 If Chatpane is useful to you, consider
-[starring the repository](https://github.com/kristofferR/Chatpane). It helps other
+[starring the repository](https://github.com/hungdohuy/macmess). It helps other
 people looking for a Messenger desktop client find the project.
 
 ## Disclaimer

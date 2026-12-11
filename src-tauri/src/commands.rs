@@ -18,7 +18,7 @@ use crate::{HOME_URL, MESSENGER_DNS_TIMEOUT};
 #[cfg(any(target_os = "linux", test))]
 const AUR_PACKAGE_URL: &str = "https://aur.archlinux.org/packages/chatpane";
 #[cfg(any(target_os = "linux", test))]
-const RELEASES_URL: &str = "https://github.com/kristofferR/Chatpane/releases/latest";
+const RELEASES_URL: &str = "https://github.com/hungdohuy/macmess/releases/latest";
 // Autostart can beat the OS network/DNS service by a few seconds. Keep the
 // existing recovery screen for persistent failures, but absorb that launch race.
 const MESSENGER_DNS_MAX_ATTEMPTS: usize = 6;
@@ -292,7 +292,7 @@ fn detect_update_install_mode() -> UpdateInstallMode {
             button_label: Some("Debug build instructions".into()),
             instructions: Some(crate::debug_install::UPDATE_INSTRUCTIONS.into()),
             manual_url: Some(
-                "https://github.com/kristofferR/Chatpane/blob/main/docs/debug-installs.md",
+                "https://github.com/hungdohuy/macmess/blob/main/docs/debug-installs.md",
             ),
         };
     }
