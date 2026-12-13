@@ -1,14 +1,12 @@
 /* LazyMess theme
    name: Default
    author: hungdohuy
-   mode: dark
    preview: #1a1b29 #1a1b29 #1d1f2e #c3e88d #282b41
 */
 {{include:base.css}}
 /* LazyMess's own look, built into the app as its Default theme
    (src-tauri/themes/default.css). Neovim set up as LazyVim, in its default
-   colour scheme (Tokyo Night,
-   moon): the explorer at the left in a rounded orange box, every chat a
+   colour scheme (Tokyo Night: moon while dark, day while light): the explorer at the left in a rounded orange box, every chat a
    Rust file named in PascalCase ("HoiBanhLong.rs"; groups are
    folders), a button to show and hide it, tabs over the chat for the chats
    opened in this window (two or more, named the same way), numbered lines
@@ -230,7 +228,7 @@ html[data-chatpane-chats][data-chatpane-open-chats][data-chatpane-title-bar="mac
   cursor: pointer;
 }
 [data-chatpane-open-chat-close]:hover {
-  color: #ff757f;
+  color: var(--n-error, #ff757f);
 }
 
 /* Dates: folds, in the comments' italic. */
@@ -431,4 +429,56 @@ html[data-chatpane-chats][data-chatpane-chat-kind="group"] [role="main"] [data-c
 }
 [data-chatpane-open-chat][aria-current="page"][data-chatpane-row-kind="group"] {
   --lv-tab-icon: var(--n-icon-folder-open);
+}
+
+/* Your replies are at the right: the corner comes down from the quote on
+   the right, after the reply ("─╯"). */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]:has(> div:not([role]):not(:last-child)) > [role="presentation"] span[dir] > div[dir]::before {
+  content: none;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]:has(> div:not([role]):not(:last-child)) > [role="presentation"] span[dir] > div[dir]::after {
+  content: "";
+  display: inline-block;
+  width: 1.2ch;
+  height: 10px;
+  margin: 0 0.4ch 0 1ch;
+  border-right: 1.5px solid var(--t-dim);
+  border-bottom: 1.5px solid var(--t-dim);
+  border-bottom-right-radius: 5px;
+  vertical-align: top;
+  box-sizing: border-box;
+}
+
+/* Light: the same look in Tokyo Night's day palette, for a light system
+   (or Settings' light choice). */
+@media (prefers-color-scheme: light) {
+  :root {
+    --t-bg: #e1e2e7;
+    --t-bg-2: #d0d5e3;
+    --t-fg: #3760bf;
+    --t-cmd: #587539;
+    --t-dim: #6172b0;
+    --t-prompt: #587539;
+    --t-accent: #2e7de9;
+    --t-name: #007197;
+    --t-warn: #8c6c3e;
+    --t-cursor: #3760bf;
+    --t-line: #c4c8da;
+    --t-hover: #c4c8da99;
+    --t-hl: #b7c1e3;
+    --t-selection: #b7c1e3;
+    --t-sel-bg: #2e7de9;
+    --t-sel-fg: #e1e2e7;
+    --t-shadow: #b4b9cf;
+    --n-status-bg: #d0d5e3;
+    --n-status-fg: #6172b0;
+    --n-mode-fg: #e1e2e7;
+    --n-linenr: #a8aecb;
+    --n-time: #848cb5;
+    --n-sidebar: #d0d5e3;
+    --n-keyword: #9854f1;
+    --n-cursor-nr: #b15c00;
+    --n-error: #f52a65;
+    --lv-orange: #b15c00;
+  }
 }

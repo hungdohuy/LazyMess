@@ -3488,9 +3488,27 @@
       };
     }
 
-    function logProbe() {
+    function listRowsProbe() {
+    // Chat-list rows: height, and whether each name fits (lengths only).
+    var listRows = [];
+    var rowEls = document.querySelectorAll('[data-chatpane-list] [role="row"] a[role="link"]');
+    for (var lr = 0; lr < rowEls.length && lr < 12; lr++) {
+      var nameEl = rowEls[lr].querySelector('div > span[dir="auto"]:first-child');
+      var nr = nameEl ? nameEl.getBoundingClientRect() : null;
+      listRows.push({
+        h: Math.round(rowEls[lr].getBoundingClientRect().height),
+        nameLen: nameEl ? nameEl.textContent.length : -1,
+        nameW: nr ? Math.round(nr.width) : -1,
+        nameH: nr ? Math.round(nr.height) : -1,
+        clipped: nameEl ? nameEl.scrollWidth > nameEl.clientWidth + 1 : null,
+      });
+    }
+    return listRows;
+  }
+
+  function logProbe() {
     var log = document.querySelector('[role="main"] [role="log"]');
-    if (!log) return { log: false };
+    if (!log) return { log: false, listRows: listRowsProbe() };
     var box = function (el) {
       var r = el.getBoundingClientRect();
       return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
@@ -3561,6 +3579,7 @@
         box: box(sc),
       });
     }
+    var listRows = listRowsProbe();
     var htmlMarks = [];
     for (var h = 0; h < document.documentElement.attributes.length; h++) {
       var hn = document.documentElement.attributes[h].name;
@@ -3572,6 +3591,128 @@
       themeCss: themeStyle ? themeStyle.textContent.length : -1,
       scrollers: scrollers,
       rows: rows.length,
+      listRows: listRows,
+      // Reply rows: does the reply's text take the corner? Shapes only.
+      replies: (function () {
+        var out = [];
+        var rs = log.querySelectorAll('[data-scope="messages_table"]');
+        for (var ri = 0; ri < rs.length && out.length < 6; ri++) {
+          var r = rs[ri];
+          var kids = Array.prototype.slice.call(r.children);
+          var quote = kids.filter(function (k, i) { return !k.getAttribute("role") && i < kids.length - 1; });
+          if (!quote.length) continue;
+          var texts = r.querySelectorAll(':scope > [role="presentation"] span[dir] > div[dir]');
+          var first = texts[0];
+          var pb = first ? getComputedStyle(first, "::before") : null;
+          var pa = first ? getComputedStyle(first, "::after") : null;
+          out.push({
+            sender: r.getAttribute("data-chatpane-sender"),
+            kids: kids.map(function (k) { return (k.getAttribute("role") || "div") + (k === r.lastElementChild ? "$" : ""); }).join(","),
+            texts: texts.length,
+            textDisplay: first ? getComputedStyle(first).display : null,
+            before: pb ? pb.content + " " + pb.display + " " + pb.width + " " + pb.borderLeftWidth : null,
+            after: pa ? pa.content + " " + pa.display + " " + pa.width + " " + pa.borderRightWidth : null,
+            overflow: first ? getComputedStyle(first).overflow + "/" + getComputedStyle(first.parentElement).overflow : null,
+          });
+        }
+        return out;
+      })(),
+      // Anything in the log drawing a box (outline, shadow, border), and
+      // links inside message text: shapes only, no text or URLs.
+      boxes: (function () {
+        var out = [];
+        var all = log.querySelectorAll("*");
+        for (var bi = 0; bi < all.length && out.length < 40; bi++) {
+          var el = all[bi];
+          var cs = getComputedStyle(el);
+          var hasOutline = cs.outlineStyle !== "none" && parseFloat(cs.outlineWidth) > 0;
+          var hasShadow = cs.boxShadow && cs.boxShadow !== "none";
+          var hasBorder = parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none";
+          var after = getComputedStyle(el, "::after");
+          var afterBox = after.content !== "none" && after.content !== "normal" &&
+            (after.boxShadow !== "none" || parseFloat(after.borderTopWidth) > 0 || (after.outlineStyle !== "none" && parseFloat(after.outlineWidth) > 0));
+          var bg = cs.backgroundColor;
+          var hasBg = !!el.closest('[data-scope="messages_table"]') && bg && bg !== "rgba(0, 0, 0, 0)" && bg !== "transparent";
+          var before = getComputedStyle(el, "::before");
+          var beforeBox = before.content !== "none" && before.content !== "normal" &&
+            ((before.backgroundColor && before.backgroundColor !== "rgba(0, 0, 0, 0)") || before.boxShadow !== "none" || parseFloat(before.borderTopWidth) > 0);
+          if (!hasOutline && !hasShadow && !hasBorder && !afterBox && !hasBg && !beforeBox) continue;
+          var r = el.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          var cls = el.className && typeof el.className === "string" ? el.className.split(/\s+/).length : 0;
+          out.push({
+            t: el.tagName.toLowerCase(),
+            role: el.getAttribute("role"),
+            classes: cls,
+            box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+            outline: hasOutline ? cs.outlineStyle + " " + cs.outlineWidth + " " + cs.outlineColor : null,
+            shadow: hasShadow ? cs.boxShadow.slice(0, 80) : null,
+            border: hasBorder ? cs.borderTopWidth + " " + cs.borderTopStyle + " " + cs.borderTopColor + " r" + cs.borderTopLeftRadius : null,
+            afterBox: afterBox ? (after.boxShadow + " | " + after.borderTopWidth + " " + after.borderTopStyle + " r" + after.borderTopLeftRadius).slice(0, 100) : null,
+            animation: cs.animationName !== "none" ? cs.animationName : null,
+            bg: hasBg ? bg : null,
+            beforeBox: beforeBox ? (before.backgroundColor + " | " + before.boxShadow + " | " + before.borderTopWidth).slice(0, 100) : null,
+            dir: el.hasAttribute("dir"),
+            tabindex: el.getAttribute("tabindex"),
+            inRow: !!el.closest('[data-scope="messages_table"]'),
+          });
+        }
+        return out;
+      })(),
+      mentions: (function () {
+        var out = [];
+        var links = log.querySelectorAll('[data-scope="messages_table"] div[dir] a, [data-scope="messages_table"] div[dir] [role="link"], [data-scope="messages_table"] span[dir] > div[dir] > span, [data-scope="messages_table"] span[dir] > div[dir] > span span');
+        for (var mi = 0; mi < links.length && out.length < 12; mi++) {
+          var ln = links[mi];
+          var nx = ln.nextSibling;
+          var nxText = nx ? (nx.nodeType === 3 ? nx.nodeValue : nx.textContent) : null;
+          var cs2 = getComputedStyle(ln);
+          out.push({
+            t: ln.tagName.toLowerCase(),
+            attrs: Array.prototype.map.call(ln.attributes, function (at) { return at.name; }).join(" "),
+            parent: ln.parentElement.tagName.toLowerCase() + (ln.parentElement.getAttribute("role") ? "/" + ln.parentElement.getAttribute("role") : ""),
+            hrefKind: (ln.getAttribute("href") || "").indexOf("http") === 0 ? "abs" : (ln.getAttribute("href") ? "rel" : "none"),
+            textLen: ln.textContent.length,
+            nextKind: nx ? (nx.nodeType === 3 ? "text" : nx.tagName.toLowerCase()) : "none",
+            nextStartsSpace: nxText != null ? /^\s/.test(nxText) : null,
+            nextLen: nxText != null ? nxText.length : null,
+            prevEndsSpace: ln.previousSibling ? /\s$/.test(ln.previousSibling.nodeType === 3 ? ln.previousSibling.nodeValue : ln.previousSibling.textContent) : null,
+            selfEndsSpace: /\s$/.test(ln.textContent),
+            role: ln.getAttribute("role"),
+            weight: cs2.fontWeight,
+            parentNextStartsSpace: ln.parentElement.nextSibling ? /^\s/.test(ln.parentElement.nextSibling.nodeType === 3 ? ln.parentElement.nextSibling.nodeValue : ln.parentElement.nextSibling.textContent) : null,
+            display: cs2.display,
+            marginRight: cs2.marginRight,
+            wordSpacing: cs2.wordSpacing,
+          });
+        }
+        return out;
+      })(),
+      selection: (function () {
+        var sel = window.getSelection();
+        if (!sel || sel.isCollapsed) return null;
+        var n = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+        var row = n && n.closest('[data-scope="messages_table"]');
+        return { len: String(sel).length, inRow: !!row, line: row ? row.getAttribute("data-chatpane-line") : null };
+      })(),
+      focused: (function () {
+        var f = document.activeElement;
+        if (!f || f === document.body) return null;
+        var fc = getComputedStyle(f);
+        var row = f.closest ? f.closest('[data-scope="messages_table"]') : null;
+        var rc = row ? getComputedStyle(row) : null;
+        return {
+          tag: f.tagName.toLowerCase(),
+          role: f.getAttribute("role"),
+          isRow: f === row,
+          inRow: !!row,
+          outline: fc.outlineStyle + " " + fc.outlineWidth,
+          shadow: fc.boxShadow.slice(0, 60),
+          rowShadow: rc ? rc.boxShadow.slice(0, 60) : null,
+          rowOutline: rc ? rc.outlineStyle + " " + rc.outlineWidth : null,
+          rowBg: rc ? rc.backgroundColor : null,
+        };
+      })(),
       last: last,
       after: after,
     };

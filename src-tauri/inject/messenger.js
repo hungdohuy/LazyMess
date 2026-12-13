@@ -10062,11 +10062,15 @@ ${time}`;
       runStart: false,
       runEnd: false,
       picture: null,
-      line: null
+      line: null,
+      quoteName: null
     }));
     let lines = 0;
     rows.forEach((row, at) => {
       if (row.id && !row.date) marks[at].line = ++lines;
+      const replyTo = row.id ? context2.sent.get(row.id)?.replyTo : void 0;
+      if (replyTo)
+        marks[at].quoteName = (replyTo === context2.me ? context2.meName : context2.names.get(replyTo)) || null;
     });
     const who = rows.map(() => null);
     let run = [];
@@ -11379,8 +11383,9 @@ ${time}`;
           const at = messengerMillis(row.timestampMs, load);
           const state3 = row.isAdminMessage === true || row.isUnsent === true ? "none" : sendState(messengerMillis(row.sendStatusV2, load));
           if (typeof row.messageId === "string") returned.add(row.messageId);
+          const replyTo = typeof row.replySourceId === "string" && row.replySourceId ? pageId(row.replyToUserId, load) : null;
           if (typeof row.messageId === "string" && sender && at)
-            sent.set(row.messageId, { sender, at, state: state3 });
+            sent.set(row.messageId, { sender, at, state: state3, ...replyTo ? { replyTo } : {} });
         }
         for (const message of asked) {
           if (!returned.has(message)) missing.add(message);
@@ -11665,6 +11670,9 @@ ${time}`;
         "--chatpane-sender-name",
         marks?.runStart && marks.name && !hideNames ? cssString(marks.name) : null
       );
+      const quoteName = kind === "group" && !hideNames ? marks?.quoteName ?? null : null;
+      put(element2, "data-chatpane-quote-name", quoteName);
+      putVar(element2, "--chatpane-quote-name", quoteName ? cssString(quoteName) : null);
     };
     const clearRows = (scope) => {
       for (const element2 of scope.querySelectorAll(MESSAGE_ROW)) apply2(element2, null);
@@ -11732,6 +11740,8 @@ ${time}`;
       for (const row of rows) {
         const sender = row.id ? sent.get(row.id)?.sender : void 0;
         if (sender && sender !== me.id && !namesAsked.has(sender)) senders.add(sender);
+        const quoted = row.id ? sent.get(row.id)?.replyTo : void 0;
+        if (quoted && quoted !== me.id && !namesAsked.has(quoted)) senders.add(quoted);
       }
       for (const sender of senders) namesAsked.add(sender);
       if (senders.size) readNames([...senders], load).catch(() => {
@@ -11795,6 +11805,8 @@ ${time}`;
         if (root.hasAttribute(HIDE_NAMES)) {
           element2.removeAttribute("data-chatpane-sender-name");
           element2.style.removeProperty("--chatpane-sender-name");
+          element2.removeAttribute("data-chatpane-quote-name");
+          element2.style.removeProperty("--chatpane-quote-name");
         }
         if (root.hasAttribute(HIDE_AVATARS))
           element2.style.removeProperty("--chatpane-sender-picture");

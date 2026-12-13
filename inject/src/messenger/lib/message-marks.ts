@@ -47,6 +47,8 @@ export interface Sent {
   at: number;
   /** "none" for a message that shows no receipt (an admin line, an unsent message). */
   state?: SendState;
+  /** On a reply: who sent the message it quotes. */
+  replyTo?: string;
 }
 
 /** How far your message has got, as chat apps tick it: ✓, ✓✓, blue ✓✓. */
@@ -98,6 +100,8 @@ export interface RowMarks {
   picture: string | null;
   /** The message's place among those on the page, from 1; null for a date. */
   line: number | null;
+  /** On a reply: the name of whoever sent the message it quotes. */
+  quoteName: string | null;
 }
 
 /** A time of day as "14:32", local and 24-hour. */
@@ -128,11 +132,16 @@ export function messageMarks(rows: readonly MessageRow[], context: MessageContex
     runEnd: false,
     picture: null,
     line: null,
+    quoteName: null,
   }));
   // Messages counted down the page (not dates, which have no id).
   let lines = 0;
   rows.forEach((row, at) => {
     if (row.id && !row.date) marks[at]!.line = ++lines;
+    const replyTo = row.id ? context.sent.get(row.id)?.replyTo : undefined;
+    if (replyTo)
+      marks[at]!.quoteName =
+        (replyTo === context.me ? context.meName : context.names.get(replyTo)) || null;
   });
   // Who sent each message: "me", someone's id, or their run's when unknown.
   const who: (string | null)[] = rows.map(() => null);

@@ -85,6 +85,18 @@ test("Messenger's database gives times, senders and names, and wins over the pag
   expect(messageMarks([row("a", { own: true })], context(sent))[0]!.sender).toBe("them");
 });
 
+test("a reply names whoever wrote the message it quotes", () => {
+  const sent = {
+    a: { sender: "2", at: at(9, 5) },
+    b: { sender: "1", at: at(9, 6), replyTo: "2" },
+    c: { sender: "2", at: at(9, 7), replyTo: "1" },
+    d: { sender: "2", at: at(9, 8), replyTo: "9" },
+  };
+  const marks = messageMarks([row("a"), row("b"), row("c"), row("d")], context(sent, { 2: "Bo" }));
+  // Not a reply; a reply to Bo; a reply to you; a reply to someone unnamed yet.
+  expect(marks.map((m) => m.quoteName)).toEqual([null, "Bo", "Ada", null]);
+});
+
 test("a message repeats its sender across Messenger's pause, not across a date", () => {
   const sent = { a: { sender: "2", at: at(9, 5) }, b: { sender: "2", at: at(11, 0) } };
   // Messenger starts a new run after a pause: same sender, a new heading.

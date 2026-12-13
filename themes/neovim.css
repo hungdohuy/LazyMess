@@ -187,19 +187,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
    that the token itself is only set by an accent chosen in Settings (which
    comes later and wins here), and text on the brand colour can follow it. */
 :root,
-.__fb-dark-mode,
+html[data-chatpane-dark] .__fb-dark-mode,
+html:not([data-chatpane-dark]) .__fb-light-mode,
 [style*="--chat-outgoing-message-bubble-background-color"] {
   --chat-message-text-color: var(--t-cmd) !important;
 }
-/* What no token covers, or differs from it, on the page, its dark islands
-   and each chat's colour host (the theme is dark only, so these are the
-   islands that match). LazyMess appends its mapping of the tokens after the
+/* What no token covers, or differs from it, on the page, its islands of the
+   page's own mode (dark ones while dark, light ones while light) and each
+   chat's colour host. LazyMess appends its mapping of the tokens after the
    theme: these selectors are more specific, so they win. Of the accent's
    variables only the header's and the message box's icons are here: they
    are the terminal's dim grey, as in the original; an accent chosen in
    Settings still colours buttons, links and your messages. */
 html:root,
-html .__fb-dark-mode,
+html[data-chatpane-dark] .__fb-dark-mode,
+html:not([data-chatpane-dark]) .__fb-light-mode,
 html [style*="--chat-outgoing-message-bubble-background-color"] {
   /* Text on buttons in the brand colour: the theme's dark text on its
      bright colours, or the text LazyMess pairs with a chosen accent. */
@@ -455,6 +457,17 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-
   div[style*="height: 8px"],
   div[style*="height: 8px"] + div {
     display: none !important;
+  }
+  /* With the row to itself, the name is shown in full: a long one wraps
+     instead of ending in an ellipsis. */
+  div > span[dir="auto"]:first-child,
+  div > span[dir="auto"]:first-child span {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    -webkit-line-clamp: unset !important;
+    max-height: none !important;
   }
 }
 /* Hide Names & Avatars finds a row's name to the right of its picture;
@@ -841,8 +854,9 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
   box-shadow: none !important;
 }
 
-/* Menus: flat boxes with a line and a hard shadow, square items. */
-[role="menu"]:not([data-chatpane-ui="reactions"]):not(.__fb-light-mode, .__fb-light-mode *) > div:first-child {
+/* Menus: flat boxes with a line and a hard shadow, square items. Menus
+   Facebook draws in the opposite mode to the page keep their own colours. */
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)):not([data-chatpane-ui="reactions"]) > div:first-child {
   border-radius: 0 !important;
   background: var(--t-bg-2) !important;
   box-shadow: 0 0 0 1px var(--t-line), 4px 4px 0 var(--t-shadow) !important;
@@ -850,7 +864,7 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
 [role="menu"]:not([data-chatpane-ui="reactions"]) > svg {
   display: none !important;
 }
-[role="menu"]:not(.__fb-light-mode, .__fb-light-mode *) [role="menuitem"] {
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)) [role="menuitem"] {
   border-radius: 0 !important;
   --hover-overlay: var(--t-hover) !important;
 }
@@ -860,7 +874,7 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
 [role="menu"] [role="menuitem"] span {
   font-size: 13px !important;
 }
-[role="menu"]:not(.__fb-light-mode, .__fb-light-mode *) hr {
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)) hr {
   background: var(--t-line) !important;
 }
 
@@ -994,9 +1008,9 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"]:not(:hover
 
 /* The receipt under your newest message (Sent, Delivered, or who has seen
    it) goes on the message's own line, at the right end, instead of a line
-   of its own. It is the row's last part, after the line itself; a reply's
-   quote is a part before it. */
-html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) {
+   of its own. It is the row's last part; a reply's quote is a part like it
+   but comes before the line, so it is never the last. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]):last-child {
   position: absolute !important;
   top: 3px !important;
   right: 8px !important;
@@ -1008,11 +1022,70 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatp
   align-items: center !important;
   justify-content: flex-end !important;
 }
-html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) :is(span, div) {
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]):last-child :is(span, div) {
   margin: 0 !important;
   color: var(--t-dim) !important;
   font: 400 12px/20px var(--t-mono) !important;
   white-space: nowrap !important;
+}
+
+/* A reply's quote: the original on its own line over the reply, italic,
+   with no bar. */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  height: auto !important;
+  min-height: 20px !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+/* With a quote over the line, the receipt drops to the reply's line. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender]:has(> div:not([role]):not(:last-child)) > [role="presentation"] ~ div:not([role]):last-child {
+  top: 23px !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] {
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  max-width: min(640px, 70vw) !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] :is(div, span) {
+  padding: 0 !important;
+  margin: 0 !important;
+  font-style: italic !important;
+  line-height: 20px !important;
+  color: var(--t-dim) !important;
+}
+/* The original in quotation marks, on one line: a long one ends in an
+   ellipsis. */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div)) {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div))::before {
+  content: "\201C";
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div))::after {
+  content: "\201D";
+}
+
+/* The reply on the line under its quote, after a corner coming down from
+   the quote: a tree's "╰─". */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"]:has(> div:not([role]):not(:last-child)) > [role="presentation"] span[dir] > div[dir]::before {
+  content: "";
+  display: inline-block;
+  width: 1.2ch;
+  height: 10px;
+  margin: 0 1ch 0 0.4ch;
+  border-left: 1.5px solid var(--t-dim);
+  border-bottom: 1.5px solid var(--t-dim);
+  border-bottom-left-radius: 5px;
+  vertical-align: top;
+  box-sizing: border-box;
 }
 
 /* The tab bar's title. */

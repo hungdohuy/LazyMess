@@ -70,9 +70,9 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"]:not(:hover
 
 /* The receipt under your newest message (Sent, Delivered, or who has seen
    it) goes on the message's own line, at the right end, instead of a line
-   of its own. It is the row's last part, after the line itself; a reply's
-   quote is a part before it. */
-html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) {
+   of its own. It is the row's last part; a reply's quote is a part like it
+   but comes before the line, so it is never the last. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]):last-child {
   position: absolute !important;
   top: 3px !important;
   right: 8px !important;
@@ -84,11 +84,70 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatp
   align-items: center !important;
   justify-content: flex-end !important;
 }
-html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) :is(span, div) {
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]):last-child :is(span, div) {
   margin: 0 !important;
   color: var(--t-dim) !important;
   font: 400 12px/20px var(--t-mono) !important;
   white-space: nowrap !important;
+}
+
+/* A reply's quote: the original on its own line over the reply, italic,
+   with no bar. */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) {
+  position: relative !important;
+  top: auto !important;
+  right: auto !important;
+  left: auto !important;
+  height: auto !important;
+  min-height: 20px !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+/* With a quote over the line, the receipt drops to the reply's line. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender]:has(> div:not([role]):not(:last-child)) > [role="presentation"] ~ div:not([role]):last-child {
+  top: 23px !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] {
+  box-shadow: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  max-width: min(640px, 70vw) !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] :is(div, span) {
+  padding: 0 !important;
+  margin: 0 !important;
+  font-style: italic !important;
+  line-height: 20px !important;
+  color: var(--t-dim) !important;
+}
+/* The original in quotation marks, on one line: a long one ends in an
+   ellipsis. */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div)) {
+  overflow: hidden !important;
+  white-space: nowrap !important;
+  text-overflow: ellipsis !important;
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div))::before {
+  content: "\201C";
+}
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"] > div:not([role]):not(:last-child) [role="button"] span[dir] div:not(:has(div))::after {
+  content: "\201D";
+}
+
+/* The reply on the line under its quote, after a corner coming down from
+   the quote: a tree's "╰─". */
+html[data-chatpane-chats][data-chatpane-theme-hooks] [role="main"] [data-scope="messages_table"]:has(> div:not([role]):not(:last-child)) > [role="presentation"] span[dir] > div[dir]::before {
+  content: "";
+  display: inline-block;
+  width: 1.2ch;
+  height: 10px;
+  margin: 0 1ch 0 0.4ch;
+  border-left: 1.5px solid var(--t-dim);
+  border-bottom: 1.5px solid var(--t-dim);
+  border-bottom-left-radius: 5px;
+  vertical-align: top;
+  box-sizing: border-box;
 }
 
 /* The tab bar's title. */

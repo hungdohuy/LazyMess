@@ -271,6 +271,40 @@ div[role="banner"] div[role="navigation"] {
 [role="main"] [data-scope="messages_table"]:focus-visible {
   outline: none;
 }
+/* Clicking a reply's quote scrolls to the original and focuses it, and the
+   row gets a box around it (the browser's focus outline, or Messenger's
+   focus ring). The view moving to it is enough: no box. */
+[role="main"] [role="log"] [data-scope="messages_table"]:is(:focus, :focus-visible, :focus-within) {
+  outline: none !important;
+  --focus-ring-shadow-default: none !important;
+  --focus-ring-shadow-inset: none !important;
+  --focus-ring-blue: transparent !important;
+  --focus-ring-outline-color: transparent !important;
+}
+[role="main"] [role="log"] [data-scope="messages_table"]:is(:focus, :focus-within) :is([tabindex="-1"], [role="presentation"]):focus {
+  outline: none !important;
+}
+/* Messenger also marks the original's bubble for a moment: an animation on
+   the bubble's frame and rings drawn by its ::before and ::after. Neither is
+   drawn at all. Themes draw on elements with a role there, or on the text, never these. */
+[role="main"] [role="log"] [data-scope="messages_table"] > [role="presentation"] div:not([role], [dir])::before,
+[role="main"] [role="log"] [data-scope="messages_table"] > [role="presentation"] div:not([role], [dir])::after {
+  display: none !important;
+}
+[role="main"] [role="log"] [data-scope="messages_table"] > [role="presentation"] div:not([role]) {
+  animation: none !important;
+}
+
+/* A tagged person (@Name) is a bare span in the message's text: shown in
+   bold. Messenger runs the next word straight into it, so a space follows,
+   drawn only: copying the message gives its text unchanged. */
+[role="main"] [data-scope="messages_table"] span[dir] > div[dir] > span:not([class], [role], [dir]) {
+  font-weight: 700 !important;
+}
+[role="main"] [data-scope="messages_table"] span[dir] > div[dir] > span:not([class], [role], [dir])::after {
+  content: " ";
+  white-space: pre;
+}
 
 /* Match the calmer grey active-thread highlight from the old messenger.com. */
 .__fb-dark-mode {

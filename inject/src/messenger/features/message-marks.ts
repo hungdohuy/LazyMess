@@ -220,6 +220,8 @@ export function initMessageMarks() {
         sendStatusV2?: unknown;
         isAdminMessage?: unknown;
         isUnsent?: unknown;
+        replySourceId?: unknown;
+        replyToUserId?: unknown;
       }[]) {
         const sender = pageId(row.senderId, load);
         const at = messengerMillis(row.timestampMs, load);
@@ -229,8 +231,12 @@ export function initMessageMarks() {
             ? "none"
             : sendState(messengerMillis(row.sendStatusV2, load));
         if (typeof row.messageId === "string") returned.add(row.messageId);
+        const replyTo =
+          typeof row.replySourceId === "string" && row.replySourceId
+            ? pageId(row.replyToUserId, load)
+            : null;
         if (typeof row.messageId === "string" && sender && at)
-          sent.set(row.messageId, { sender, at, state });
+          sent.set(row.messageId, { sender, at, state, ...(replyTo ? { replyTo } : {}) });
       }
       // One the database doesn't hold is asked about a few times; one still
       // sending, until it has sent (mark keeps asking, at most every 3 s).
@@ -578,6 +584,10 @@ export function initMessageMarks() {
       "--chatpane-sender-name",
       marks?.runStart && marks.name && !hideNames ? cssString(marks.name) : null,
     );
+    // Only a group's quotes need saying who wrote them.
+    const quoteName = kind === "group" && !hideNames ? (marks?.quoteName ?? null) : null;
+    put(element, "data-chatpane-quote-name", quoteName);
+    putVar(element, "--chatpane-quote-name", quoteName ? cssString(quoteName) : null);
   };
 
   /** Take every mark off the rows under `scope`. */
@@ -651,6 +661,9 @@ export function initMessageMarks() {
     for (const row of rows) {
       const sender = row.id ? sent.get(row.id)?.sender : undefined;
       if (sender && sender !== me.id && !namesAsked.has(sender)) senders.add(sender);
+      // A reply's quoted sender is named too.
+      const quoted = row.id ? sent.get(row.id)?.replyTo : undefined;
+      if (quoted && quoted !== me.id && !namesAsked.has(quoted)) senders.add(quoted);
     }
     for (const sender of senders) namesAsked.add(sender);
     if (senders.size) readNames([...senders], load).catch(() => {});
@@ -727,6 +740,8 @@ export function initMessageMarks() {
       if (root.hasAttribute(HIDE_NAMES)) {
         element.removeAttribute("data-chatpane-sender-name");
         element.style.removeProperty("--chatpane-sender-name");
+        element.removeAttribute("data-chatpane-quote-name");
+        element.style.removeProperty("--chatpane-quote-name");
       }
       if (root.hasAttribute(HIDE_AVATARS))
         element.style.removeProperty("--chatpane-sender-picture");

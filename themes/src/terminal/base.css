@@ -68,19 +68,21 @@
    that the token itself is only set by an accent chosen in Settings (which
    comes later and wins here), and text on the brand colour can follow it. */
 :root,
-.__fb-dark-mode,
+html[data-chatpane-dark] .__fb-dark-mode,
+html:not([data-chatpane-dark]) .__fb-light-mode,
 [style*="--chat-outgoing-message-bubble-background-color"] {
   --chat-message-text-color: var(--t-cmd) !important;
 }
-/* What no token covers, or differs from it, on the page, its dark islands
-   and each chat's colour host (the theme is dark only, so these are the
-   islands that match). LazyMess appends its mapping of the tokens after the
+/* What no token covers, or differs from it, on the page, its islands of the
+   page's own mode (dark ones while dark, light ones while light) and each
+   chat's colour host. LazyMess appends its mapping of the tokens after the
    theme: these selectors are more specific, so they win. Of the accent's
    variables only the header's and the message box's icons are here: they
    are the terminal's dim grey, as in the original; an accent chosen in
    Settings still colours buttons, links and your messages. */
 html:root,
-html .__fb-dark-mode,
+html[data-chatpane-dark] .__fb-dark-mode,
+html:not([data-chatpane-dark]) .__fb-light-mode,
 html [style*="--chat-outgoing-message-bubble-background-color"] {
   /* Text on buttons in the brand colour: the theme's dark text on its
      bright colours, or the text LazyMess pairs with a chosen accent. */
@@ -336,6 +338,17 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-
   div[style*="height: 8px"],
   div[style*="height: 8px"] + div {
     display: none !important;
+  }
+  /* With the row to itself, the name is shown in full: a long one wraps
+     instead of ending in an ellipsis. */
+  div > span[dir="auto"]:first-child,
+  div > span[dir="auto"]:first-child span {
+    overflow: visible !important;
+    white-space: normal !important;
+    text-overflow: clip !important;
+    overflow-wrap: anywhere !important;
+    -webkit-line-clamp: unset !important;
+    max-height: none !important;
   }
 }
 /* Hide Names & Avatars finds a row's name to the right of its picture;
@@ -722,8 +735,9 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
   box-shadow: none !important;
 }
 
-/* Menus: flat boxes with a line and a hard shadow, square items. */
-[role="menu"]:not([data-chatpane-ui="reactions"]):not(.__fb-light-mode, .__fb-light-mode *) > div:first-child {
+/* Menus: flat boxes with a line and a hard shadow, square items. Menus
+   Facebook draws in the opposite mode to the page keep their own colours. */
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)):not([data-chatpane-ui="reactions"]) > div:first-child {
   border-radius: 0 !important;
   background: var(--t-bg-2) !important;
   box-shadow: 0 0 0 1px var(--t-line), 4px 4px 0 var(--t-shadow) !important;
@@ -731,7 +745,7 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
 [role="menu"]:not([data-chatpane-ui="reactions"]) > svg {
   display: none !important;
 }
-[role="menu"]:not(.__fb-light-mode, .__fb-light-mode *) [role="menuitem"] {
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)) [role="menuitem"] {
   border-radius: 0 !important;
   --hover-overlay: var(--t-hover) !important;
 }
@@ -741,7 +755,7 @@ html[data-chatpane-chats] [role="main"] [data-chatpane-ui="details"] {
 [role="menu"] [role="menuitem"] span {
   font-size: 13px !important;
 }
-[role="menu"]:not(.__fb-light-mode, .__fb-light-mode *) hr {
+:is(html[data-chatpane-dark] [role="menu"]:not(.__fb-light-mode, .__fb-light-mode *), html:not([data-chatpane-dark]) [role="menu"]:not(.__fb-dark-mode, .__fb-dark-mode *)) hr {
   background: var(--t-line) !important;
 }
 
