@@ -769,6 +769,7 @@
   "page.window.maximize": "Maximalizovat",
   "page.window.restore": "Obnovit",
   "page.window.close": "Zavřít",
+  "page.chat_list_toggle": "Zobrazit nebo skrýt seznam chatů",
   "page.thread.open_first": "Nejdřív otevři konverzaci",
   "page.download.saved": "Stažený soubor uložen",
   "page.download.saved_to_downloads": "Uloženo do Stažených souborů",

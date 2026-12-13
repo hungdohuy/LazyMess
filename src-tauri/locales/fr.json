@@ -766,6 +766,7 @@
   "page.window.maximize": "Agrandir",
   "page.window.restore": "Restaurer",
   "page.window.close": "Fermer",
+  "page.chat_list_toggle": "Afficher ou masquer la liste des discussions",
   "page.thread.open_first": "Ouvre d'abord une conversation",
   "page.download.saved": "Téléchargement enregistré",
   "page.download.saved_to_downloads": "Enregistré dans Téléchargements",

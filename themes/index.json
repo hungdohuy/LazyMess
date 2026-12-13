@@ -325,6 +325,81 @@
         "light": "previews/telegram-light.png",
         "dark": "previews/telegram-dark.png"
       }
+    },
+    {
+      "id": "yahoo-messenger",
+      "name": "Yahoo Messenger style",
+      "author": "hungdohuy",
+      "credit": "Line layout from the Terminal themes, ported from fMess (MIT)",
+      "description": "Late-2000s Yahoo! Messenger: lavender window, plain lines with bold names",
+      "mode": null,
+      "translucent": false,
+      "version": 1,
+      "hooks": 1,
+      "css": "yahoo-messenger.css",
+      "sha256": "9b43341d757403b808d88335152e13f4fea8e9041046c824873201bc51b403fb",
+      "bytes": 19213,
+      "colors": [
+        "#e6e0f0",
+        "#f7f5fb",
+        "#ffffff",
+        "#5a1f9e",
+        "#0a5aa8"
+      ],
+      "preview": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "id": "mirc",
+      "name": "mIRC style",
+      "author": "hungdohuy",
+      "credit": "Line layout from the Terminal themes, ported from fMess (MIT)",
+      "description": "Classic mIRC: Windows 98 grey, [time] <nick> lines in a fixed-width font",
+      "mode": null,
+      "translucent": false,
+      "version": 1,
+      "hooks": 1,
+      "css": "mirc.css",
+      "sha256": "92d4e397b5d8c8d38e60b890cf01bc4b2987f7df6e8897de95e1ec46e80204f9",
+      "bytes": 22061,
+      "colors": [
+        "#d4d0c8",
+        "#d4d0c8",
+        "#ffffff",
+        "#9c009c",
+        "#00007f"
+      ],
+      "preview": {
+        "light": null,
+        "dark": null
+      }
+    },
+    {
+      "id": "neovim",
+      "name": "Neovim",
+      "author": "hungdohuy",
+      "credit": "Terminal layout ported from fMess (MIT)",
+      "description": "Neovim's default dark colours: line numbers, the chat list as a file explorer, syntax colours, a status line with NORMAL and INSERT",
+      "mode": "dark",
+      "translucent": false,
+      "version": 1,
+      "hooks": 2,
+      "css": "neovim.css",
+      "sha256": "aa3cd9b46c58bf441c2591d96f0378eb42e31ec73dba6844ba422fc7c2b12d6a",
+      "bytes": 137521,
+      "colors": [
+        "#07080d",
+        "#07080d",
+        "#14161b",
+        "#b3f6c0",
+        "#2c2e33"
+      ],
+      "preview": {
+        "light": null,
+        "dark": null
+      }
     }
   ]
 }

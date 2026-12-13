@@ -11,7 +11,9 @@
 // data-chatpane-reactions-box on the parts that hold the bubble and the
 // pills), on a run's first message data-chatpane-run-start
 // with --chatpane-sender-picture and --chatpane-sender-name, and on its last
-// data-chatpane-run-end. data-chatpane-date on a date between messages. On
+// data-chatpane-run-end. data-chatpane-line and --chatpane-line (a number,
+// for counter-reset) with the message's place among those on the page,
+// from 1. data-chatpane-date on a date between messages. On
 // <html>: --chatpane-me-name, --chatpane-me-picture, --chatpane-me-handle,
 // --chatpane-me-handle-length, and data-chatpane-chat-kind ("direct" or
 // "group") while a chat is open and Messenger's database knows its kind.
@@ -60,6 +62,8 @@ const ME_VARS = [
 // Messenger's database holds about this many of a chat's newest messages.
 const NEWEST = 1000;
 const READ_EVERY_MS = 3_000;
+/** After a chat opens, its log is looked for again this soon. */
+const SOON_MS = [80, 200, 400, 700];
 /** How often a message the database doesn't hold is asked for. */
 const READ_TRIES = 3;
 /** Receipts that arrive together are read once. */
@@ -531,6 +535,9 @@ export function initMessageMarks() {
     );
     put(element, "data-chatpane-run-start", marks?.runStart ? "" : null);
     put(element, "data-chatpane-run-end", marks?.runEnd ? "" : null);
+    const line = marks?.line != null ? String(marks.line) : null;
+    put(element, "data-chatpane-line", line);
+    putVar(element, "--chatpane-line", line);
     putVar(
       element,
       "--chatpane-sender-picture",
@@ -653,6 +660,24 @@ export function initMessageMarks() {
     }
   };
   setInterval(watch, 1000);
+  // A chat just opened (a click, or Facebook changing the address) is
+  // looked for at once and a few times shortly after, so its marks don't
+  // wait for the next second's look.
+  const soon = () => {
+    if (!hooked()) return;
+    requestAnimationFrame(watch);
+    for (const wait of SOON_MS) setTimeout(watch, wait);
+  };
+  for (const method of ["pushState", "replaceState"] as const) {
+    const original = history[method];
+    history[method] = function (this: History, ...args: Parameters<History["pushState"]>) {
+      const result = original.apply(this, args);
+      soon();
+      return result;
+    };
+  }
+  window.addEventListener("popstate", soon);
+  document.addEventListener("click", soon, { capture: true, passive: true });
 
   new MutationObserver(() => {
     if (!hooked()) return clear();

@@ -3,7 +3,8 @@
 // theme-marks gate: data-chatpane-unread-count ("3", "99+", or "•" when the
 // chat is unread but its messages can't be counted) and --chatpane-row-time,
 // the chat's last activity as a CSS string ("9:41", "Yesterday", "Tuesday",
-// "12/3/26").
+// "12/3/26"), and data-chatpane-row-kind ("direct" or "group", by
+// Messenger's own thread types; absent when it doesn't say).
 //
 // One MutationObserver on the list theme-marks found ([data-chatpane-list]),
 // batched per frame. Rows that change (a new message, read elsewhere, a row
@@ -26,6 +27,7 @@ const HOOKS_ATTR = "data-chatpane-theme-hooks";
 const LIST_ATTR = "data-chatpane-list";
 const COUNT_ATTR = "data-chatpane-unread-count";
 const TIME_VAR = "--chatpane-row-time";
+const KIND_ATTR = "data-chatpane-row-kind";
 const ROW = '[role="row"]';
 /** Rows that change together are read together. */
 const READ_WAIT_MS = 150;
@@ -70,7 +72,10 @@ export function initListRowMarks() {
     else if (row.getAttribute(COUNT_ATTR) !== count) row.setAttribute(COUNT_ATTR, count);
     if (time === null) row.style.removeProperty(TIME_VAR);
     else if (row.style.getPropertyValue(TIME_VAR) !== time) row.style.setProperty(TIME_VAR, time);
-    if (count !== null || time !== null) marked.add(row);
+    const kind = state?.kind ?? null;
+    if (kind === null) row.removeAttribute(KIND_ATTR);
+    else if (row.getAttribute(KIND_ATTR) !== kind) row.setAttribute(KIND_ATTR, kind);
+    if (count !== null || time !== null || kind !== null) marked.add(row);
     else marked.delete(row);
   };
 

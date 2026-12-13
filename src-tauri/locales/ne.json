@@ -763,6 +763,7 @@
   "page.window.maximize": "ठूलो बनाउनुहोस्",
   "page.window.restore": "पहिलेकै आकारमा फर्काउनुहोस्",
   "page.window.close": "बन्द गर्नुहोस्",
+  "page.chat_list_toggle": "च्याट सूची देखाउनुहोस् वा लुकाउनुहोस्",
   "page.thread.open_first": "पहिले कुनै कुराकानी खोल्नुहोस्",
   "page.download.saved": "डाउनलोड सुरक्षित भयो",
   "page.download.saved_to_downloads": "डाउनलोड फोल्डरमा सुरक्षित भयो",

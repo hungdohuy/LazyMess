@@ -763,6 +763,7 @@
   "page.window.maximize": "বড় করুন",
   "page.window.restore": "আগের আকারে ফেরান",
   "page.window.close": "বন্ধ করুন",
+  "page.chat_list_toggle": "চ্যাট তালিকা দেখান বা লুকান",
   "page.thread.open_first": "আগে একটি কথোপকথন খুলুন",
   "page.download.saved": "ডাউনলোড সেভ হয়েছে",
   "page.download.saved_to_downloads": "ডাউনলোড ফোল্ডারে সেভ হয়েছে",

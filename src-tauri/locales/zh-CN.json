@@ -760,6 +760,7 @@
   "page.window.maximize": "最大化",
   "page.window.restore": "还原",
   "page.window.close": "关闭",
+  "page.chat_list_toggle": "显示或隐藏聊天列表",
   "page.thread.open_first": "请先打开一个对话",
   "page.download.saved": "下载内容已保存",
   "page.download.saved_to_downloads": "已保存到“下载”",

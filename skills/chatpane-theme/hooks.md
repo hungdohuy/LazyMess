@@ -184,6 +184,7 @@ runs with the sender's picture over the first message), under the same gate
 | `data-chatpane-sender-repeat` | the same sender as the message before |
 | `data-chatpane-run-start` | the first message of a run, with `--chatpane-sender-picture` (`url(…)`, someone else's) and `--chatpane-sender-name` (a CSS string) |
 | `data-chatpane-run-end` | the last message of a run: the next row is another sender's, a date or a new run after a pause, or there is none. For a tail on a run's last bubble |
+| `data-chatpane-line`, `--chatpane-line` | the message's place among the messages on the page, from 1 (dates aren't counted). Messenger loads older messages as you scroll up, so the numbers move. `--chatpane-line` is a bare number, for a counter: `counter-reset: line var(--chatpane-line); content: counter(line)` (a counter style can pad it) |
 | `data-chatpane-time` | when it was sent: `"14:32"`, local, always 24-hour (an IRC-style line's fixed width) |
 | `--chatpane-time` | the same time as a CSS string on the user's clock: `"14:32"` or `"2:32 PM"`, in Chatpane's formatting locale (its language, in the OS's region when the OS prefers that language), with the OS's 12- or 24-hour choice (`LC_TIME` on Linux, the 24-hour switch on macOS, the time format on Windows). It inherits, so the bubble or the name line can show it (`content: var(--chatpane-sender-name) "  " var(--chatpane-time)`), where `attr()` only reads the row itself |
 | `data-chatpane-reactions` | it has reaction pills |
@@ -220,10 +221,27 @@ same gate (`features/list-row-marks.ts`), from Messenger's database:
 |---|---|
 | `data-chatpane-unread-count` | the chat is unread: how many messages from others came after you last read it (`"3"`, at most `"99+"`), or `"•"` when they can't be counted (Messenger holds none of them, or not all). Absent once read. For WhatsApp's green count: `content: attr(data-chatpane-unread-count)` |
 | `--chatpane-row-time` | when the chat was last active, as Messages and WhatsApp put it: the time today on the user's clock (`"9:41"`), `"Yesterday"`, the weekday within the past week, else a short date, in Chatpane's language. A CSS string; it changes at midnight |
+| `data-chatpane-row-kind` | `"direct"` for a one-to-one chat, `"group"` for a group, by Messenger's own thread types (a group with its own photo counts too); absent for other kinds and until the database answers. For a folder icon on groups: `[role="row"][data-chatpane-row-kind="group"]` |
 
 A row is read again when it changes (a new message, read on another device, a
 row scrolled into view), so the marks follow the row's chat when Facebook
 reuses a row for another one.
+
+### Open-chat tabs
+
+Under the same gate (`features/open-chats.ts`), Chatpane keeps the chats
+kept open in the window, in the order they were kept (at most 8), for themes
+that show them as an editor's tabs. Like an editor's preview, one click on a
+chat doesn't keep it: double-clicking it in the list does, and so does
+sending it a message. Hidden unless the theme shows the bar.
+
+| Hook | What |
+|---|---|
+| `html[data-chatpane-open-chats]` | the number of open chats, while there are two or more (the bar is gone below that). Use it to make room: `html[data-chatpane-open-chats] [role="main"] { margin-top: 30px }` |
+| `[data-chatpane-open-chats-bar]` | the bar, on `<body>` outside Facebook's page. `display: none` until the theme sets it. Place it with `--chatpane-main-left` and `--chatpane-main-width`, where the chat sits |
+| `[data-chatpane-open-chat]` | a tab; `aria-current="page"` on the chat showing, `data-chatpane-row-kind` when known. In it a link (opens the chat) holding `[data-chatpane-open-chat-name]` (blurred by Hide Names & Avatars), and `[data-chatpane-open-chat-close]` (closes the tab; closing the chat showing opens its neighbour) |
+| `[data-chatpane-list-toggle]` | a button on `<body>` that shows and hides the chat list: it turns `html[data-chatpane-list-hidden]` on and off (`aria-pressed="true"` while hidden). `display: none` until the theme sets it; the theme hides the list too: `html[data-chatpane-list-hidden] [data-chatpane-list] { display: none !important }`. Cmd/Ctrl+K shows the list again and focuses its search. Chatpane drops `data-chatpane-list-hidden` when the current theme doesn't show the button, so switching themes never leaves the list hidden |
+| Cmd/Ctrl+1–9 | while the theme shows the tabs bar, open the Nth tab (where there is one) instead of the Nth chat in the list |
 
 ## The selector rule
 

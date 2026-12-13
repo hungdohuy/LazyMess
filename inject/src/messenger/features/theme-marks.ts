@@ -72,6 +72,24 @@ export function initThemeMarks() {
   };
 
   setInterval(pass, PASS_MS);
+  // Facebook changing the address (another chat, also from the keyboard or
+  // Chatpane's tabs): the new chat's parts are marked shortly, not on the
+  // next second's pass.
+  const soon = () => {
+    if (!hooked()) return;
+    requestAnimationFrame(pass);
+    setTimeout(pass, 150);
+    setTimeout(pass, 450);
+  };
+  for (const method of ["pushState", "replaceState"] as const) {
+    const original = history[method];
+    history[method] = function (this: History, ...args: Parameters<History["pushState"]>) {
+      const result = original.apply(this, args);
+      soon();
+      return result;
+    };
+  }
+  window.addEventListener("popstate", soon);
   document.addEventListener(
     "click",
     () => {

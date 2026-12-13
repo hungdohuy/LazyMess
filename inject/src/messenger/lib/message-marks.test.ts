@@ -51,6 +51,11 @@ test("runs start at Messenger's heading and carry their sender's name and pictur
   expect(marks[3]!.picture).toBeNull();
 });
 
+test("messages are numbered down the page, dates skipped", () => {
+  const marks = messageMarks([row("a"), row("b"), row(null, { date: true }), row("c")], context());
+  expect(marks.map((m) => m.line)).toEqual([1, 2, null, 3]);
+});
+
 test("a date ends a run and is marked itself", () => {
   const marks = messageMarks(
     [row("a", { heading: true }), row(null, { date: true }), row("b")],

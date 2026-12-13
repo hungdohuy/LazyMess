@@ -763,6 +763,7 @@
   "page.window.maximize": "I-maximize",
   "page.window.restore": "I-restore",
   "page.window.close": "Isara",
+  "page.chat_list_toggle": "Ipakita o itago ang listahan ng chat",
   "page.thread.open_first": "Magbukas muna ng usapan",
   "page.download.saved": "Na-save ang download",
   "page.download.saved_to_downloads": "Na-save sa Downloads",

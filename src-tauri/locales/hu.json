@@ -763,6 +763,7 @@
   "page.window.maximize": "Teljes méret",
   "page.window.restore": "Előző méret",
   "page.window.close": "Bezárás",
+  "page.chat_list_toggle": "Csevegőlista megjelenítése vagy elrejtése",
   "page.thread.open_first": "Előbb nyiss meg egy beszélgetést",
   "page.download.saved": "Letöltés mentve",
   "page.download.saved_to_downloads": "Mentve a Letöltések mappába",

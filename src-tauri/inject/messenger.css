@@ -1108,3 +1108,10 @@ html[data-chatpane-message-menu-probe] [role="menu"] {
 }
 .chatpane-unsent-attachment { color: var(--secondary-text, #65676b); }
 
+
+/* Open-chat tabs and the chat list's button (features/open-chats.ts):
+   drawn for themes, shown only by a theme that styles them. */
+[data-chatpane-open-chats-bar],
+[data-chatpane-list-toggle] {
+  display: none;
+}

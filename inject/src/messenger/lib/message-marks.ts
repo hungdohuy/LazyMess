@@ -96,6 +96,8 @@ export interface RowMarks {
   runEnd: boolean;
   /** On the first message of someone else's run: their picture's URL. */
   picture: string | null;
+  /** The message's place among those on the page, from 1; null for a date. */
+  line: number | null;
 }
 
 /** A time of day as "14:32", local and 24-hour. */
@@ -125,7 +127,13 @@ export function messageMarks(rows: readonly MessageRow[], context: MessageContex
     runStart: false,
     runEnd: false,
     picture: null,
+    line: null,
   }));
+  // Messages counted down the page (not dates, which have no id).
+  let lines = 0;
+  rows.forEach((row, at) => {
+    if (row.id && !row.date) marks[at]!.line = ++lines;
+  });
   // Who sent each message: "me", someone's id, or their run's when unknown.
   const who: (string | null)[] = rows.map(() => null);
   let run: number[] = [];

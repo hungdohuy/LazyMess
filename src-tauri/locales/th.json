@@ -760,6 +760,7 @@
   "page.window.maximize": "ขยายใหญ่สุด",
   "page.window.restore": "คืนขนาด",
   "page.window.close": "ปิด",
+  "page.chat_list_toggle": "แสดงหรือซ่อนรายการแชท",
   "page.thread.open_first": "เปิดการสนทนาก่อน",
   "page.download.saved": "บันทึกไฟล์ดาวน์โหลดแล้ว",
   "page.download.saved_to_downloads": "บันทึกไว้ในโฟลเดอร์ดาวน์โหลดแล้ว",

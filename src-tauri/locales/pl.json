@@ -769,6 +769,7 @@
   "page.window.maximize": "Maksymalizuj",
   "page.window.restore": "Przywróć",
   "page.window.close": "Zamknij",
+  "page.chat_list_toggle": "Pokaż lub ukryj listę czatów",
   "page.thread.open_first": "Najpierw otwórz rozmowę",
   "page.download.saved": "Zapisano pobrany plik",
   "page.download.saved_to_downloads": "Zapisano w folderze Pobrane",

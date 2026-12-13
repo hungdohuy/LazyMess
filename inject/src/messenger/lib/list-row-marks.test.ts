@@ -67,8 +67,18 @@ test("a row's label is the count, capped, or a dot when it can't be counted", ()
 
 describe("readRowStates", () => {
   const threads: Record<string, unknown> = {
-    "1": { unread: true, lastActivityTimestampMs: 900, lastReadWatermarkTimestampMs: 500 },
-    "2": { unread: false, lastActivityTimestampMs: 800, lastReadWatermarkTimestampMs: 800 },
+    "1": {
+      unread: true,
+      lastActivityTimestampMs: 900,
+      lastReadWatermarkTimestampMs: 500,
+      threadType: "one",
+    },
+    "2": {
+      unread: false,
+      lastActivityTimestampMs: 800,
+      lastReadWatermarkTimestampMs: 800,
+      threadType: "group",
+    },
     "3": { unread: true, lastActivityTimestampMs: 700, lastReadWatermarkTimestampMs: 600 },
     // Never read: no message reaches the watermark.
     "5": { unread: true, lastActivityTimestampMs: 600, lastReadWatermarkTimestampMs: 0 },
@@ -100,6 +110,10 @@ describe("readRowStates", () => {
     },
     I64: { of_string: (value: string) => value, to_string: (value: unknown) => String(value) },
     MWPIsThreadUnread: { isThreadUnreadForViewer: (thread: { unread?: unknown }) => thread.unread },
+    LSMessagingThreadTypeUtil: {
+      isOneToOne: (type: unknown) => type === "one",
+      isGroup: (type: unknown) => type === "group",
+    },
     ReQL: {
       fromTableDescending: () => ({
         getKeyRange: (key: string) => ({ take: () => key }),
@@ -115,16 +129,23 @@ describe("readRowStates", () => {
     const states = await readRowStates(["1", "2", "3", "4", "5", "6", "x"], load, "9");
     expect(states).toEqual(
       new Map([
-        ["1", { unread: 1, activity: 900 }],
-        ["2", { unread: false, activity: 800 }],
+        ["1", { unread: 1, activity: 900, kind: "direct" }],
+        ["2", { unread: false, activity: 800, kind: "group" }],
         // Unread, but Messenger holds none of its new messages.
-        ["3", { unread: null, activity: 700 }],
+        ["3", { unread: null, activity: 700, kind: null }],
         // Held from its start, so every message counts…
-        ["5", { unread: 2, activity: 600 }],
+        ["5", { unread: 2, activity: 600, kind: null }],
         // …but not when older messages may be missing.
-        ["6", { unread: null, activity: 500 }],
+        ["6", { unread: null, activity: 500, kind: null }],
       ]),
     );
+  });
+
+  test("reads the rest when Messenger's thread-type tests are missing", async () => {
+    const untyped = (name: string) =>
+      name === "LSMessagingThreadTypeUtil" ? undefined : modules[name];
+    const states = await readRowStates(["2"], untyped, "9");
+    expect(states?.get("2")).toEqual({ unread: false, activity: 800, kind: null });
   });
 
   test("is null without Messenger's database or its unread test", async () => {

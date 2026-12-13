@@ -766,6 +766,7 @@
   "page.window.maximize": "Ingrandisci",
   "page.window.restore": "Ripristina",
   "page.window.close": "Chiudi",
+  "page.chat_list_toggle": "Mostra o nascondi l'elenco delle chat",
   "page.thread.open_first": "Apri prima una conversazione",
   "page.download.saved": "Download salvato",
   "page.download.saved_to_downloads": "Salvato in Download",

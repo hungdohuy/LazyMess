@@ -1,0 +1,292 @@
+/* An editor in the terminal: the parts the Neovim and LazyVim themes share.
+   Included after base.css and a palette that sets the --t-* colours and the
+   --n-* ones: --n-status-bg, --n-status-fg, --n-status-h, --n-linenr,
+   --n-time, --n-sidebar, --n-keyword; optional --n-mode-fg (the mode's
+   text, else --n-status-fg) and --n-cursor-nr (the cursor line's number,
+   else --t-warn). */
+
+/* The tab bar's title. */
+html[data-chatpane-chats]::before {
+  content: "lazymess \2014  nvim";
+}
+
+/* The list: a file explorer. The title is the open folder ("▾ CHATS"), the
+   filters are its tabs, groups are folders and one-to-one chats source
+   files. Unread chats are modified files: the name in yellow with a "●"
+   before it. The open chat is the cursor line, with a bar at its left. */
+html[data-chatpane-chats] [data-chatpane-list] {
+  background: var(--n-sidebar) !important;
+  box-shadow: inset -1px 0 0 var(--t-line) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] h1,
+html[data-chatpane-chats] [data-chatpane-list] h1 span {
+  font-size: 12px !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--t-fg) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] h1::before {
+  content: "\25BE  ";
+  white-space: pre;
+  color: var(--t-dim);
+}
+/* The filters: tabs, the open one lit with a line over it. */
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"]::before,
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"]::after {
+  content: none;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"] {
+  padding: 0 8px !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"][aria-selected="true"] {
+  background: var(--t-bg) !important;
+  box-shadow: inset 0 2px 0 var(--t-accent) !important;
+  --primary-deemphasized-button-text: var(--t-fg) !important;
+  --primary-text: var(--t-fg) !important;
+  --secondary-text: var(--t-fg) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] > div {
+  --x-paddingInline: 36px !important;
+  padding: 2px 8px 2px 36px !important;
+  min-height: 24px !important;
+}
+/* File icons in the style of the Material icon themes, drawn here (not
+   copied from them). A group is a folder, open while it is the open chat:
+   Chatpane marks each row with its kind from Messenger's database. A
+   one-to-one chat is a source file, its
+   language picked by the last digit of the chat's id in its link: mixed
+   down the list, and the same for a chat wherever it moves. */
+:root {
+  --n-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2390a4ae' d='M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z'/%3E%3C/svg%3E");
+  --n-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2390a4ae' d='M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z'/%3E%3Cpath fill='%23cfd8dc' d='M4 10h18l-2 10H2z'/%3E%3C/svg%3E");
+  --n-icon-js: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='2' fill='%23ffca28'/%3E%3Ctext x='14' y='19' font-size='10' fill='%23212121' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E");
+  --n-icon-ts: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='20' height='20' rx='2' fill='%230288d1'/%3E%3Ctext x='14' y='19' font-size='10' fill='%23ffffff' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3ETS%3C/text%3E%3C/svg%3E");
+  --n-icon-py: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230288d1' d='M11.5 2C7 2 7 4 7 5v2h5v1H5C3 8 2 9.5 2 12s1 4 3 4h2v-3a3 3 0 0 1 3-3h5a2 2 0 0 0 2-2V5c0-1.7-2-3-5.5-3z'/%3E%3Cpath fill='%23fdd835' d='M12.5 22c4.5 0 4.5-2 4.5-3v-2h-5v-1h7c2 0 3-1.5 3-4s-1-4-3-4h-2v3a3 3 0 0 1-3 3H9a2 2 0 0 0-2 2v3c0 1.7 2 3 5.5 3z'/%3E%3Ccircle cx='9.5' cy='4.8' r='1' fill='%23fff'/%3E%3Ccircle cx='14.5' cy='19.2' r='1' fill='%23fff'/%3E%3C/svg%3E");
+  --n-icon-rs: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9.5' fill='none' stroke='%23ff7043' stroke-width='3' stroke-dasharray='2.2 1.8'/%3E%3Ccircle cx='12' cy='12' r='7.5' fill='%23ff7043'/%3E%3Ctext x='12' y='16' font-size='10' fill='%23263238' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E");
+  --n-icon-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext x='12' y='17' font-size='12' font-style='italic' fill='%2300acc1' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3EGO%3C/text%3E%3C/svg%3E");
+  --n-icon-rb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23f44336' d='M6 3h12l4 6-10 12L2 9z'/%3E%3Cpath fill='%23ef9a9a' d='M6 3h12l-6 6z'/%3E%3C/svg%3E");
+  --n-icon-kt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237c4dff' d='M3 3h18L12 12l9 9H3z'/%3E%3Cpath fill='%23ff6d00' d='M3 3h9L3 12z'/%3E%3C/svg%3E");
+  --n-icon-cpp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230288d1' d='M12 2l9 5v10l-9 5-9-5V7z'/%3E%3Ctext x='12' y='15.5' font-size='8' fill='%23fff' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3EC++%3C/text%3E%3C/svg%3E");
+  --n-icon-php: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cellipse cx='12' cy='12' rx='11' ry='7' fill='%231e88e5'/%3E%3Ctext x='12' y='15' font-size='7.5' fill='%23fff' font-family='Arial,Helvetica,sans-serif' font-weight='700' text-anchor='middle'%3Ephp%3C/text%3E%3C/svg%3E");
+  --n-icon-lua: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='13' r='9' fill='%2342a5f5'/%3E%3Ccircle cx='14' cy='10' r='2.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='4' r='2.6' fill='%2342a5f5'/%3E%3C/svg%3E");
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="0/"], [href$="0"]) {
+  --n-file: var(--n-icon-js);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="1/"], [href$="1"]) {
+  --n-file: var(--n-icon-py);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="2/"], [href$="2"]) {
+  --n-file: var(--n-icon-rs);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="3/"], [href$="3"]) {
+  --n-file: var(--n-icon-ts);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="4/"], [href$="4"]) {
+  --n-file: var(--n-icon-go);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="5/"], [href$="5"]) {
+  --n-file: var(--n-icon-rb);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="6/"], [href$="6"]) {
+  --n-file: var(--n-icon-kt);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="7/"], [href$="7"]) {
+  --n-file: var(--n-icon-cpp);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="8/"], [href$="8"]) {
+  --n-file: var(--n-icon-php);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href$="9/"], [href$="9"]) {
+  --n-file: var(--n-icon-lua);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-row-kind="group"] a[role="link"] {
+  --n-file: var(--n-icon-folder);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-row-kind="group"] a[role="link"][aria-current="page"] {
+  --n-file: var(--n-icon-folder-open);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  translate: 0 -50%;
+  background: var(--n-file) center / contain no-repeat;
+  pointer-events: none;
+}
+/* Unread: a modified file, its name yellow with a dot before its icon.
+   Messenger's unread dot is the row's only button. */
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:has([role="button"]) {
+  --primary-text: var(--t-warn) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:has([role="button"])::before {
+  content: "\25CF";
+  left: 4px;
+  color: var(--t-warn);
+  font-size: 8px;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"] {
+  background: var(--t-line) !important;
+  box-shadow: inset 2px 0 0 var(--t-accent) !important;
+  --primary-text: var(--t-fg) !important;
+  --secondary-text: var(--t-dim) !important;
+  --accent: var(--t-prompt) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"]:has([role="button"]) {
+  --primary-text: var(--t-warn) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"]:has([role="button"])::before {
+  color: var(--t-warn);
+}
+
+/* The chat header: the editor's open tab, an open folder before a group's
+   name, a file before a person's. */
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3) span {
+  color: var(--t-fg) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)::before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+  vertical-align: -3px;
+  background: var(--n-icon-js) center / contain no-repeat;
+}
+html[data-chatpane-chats][data-chatpane-chat-kind="group"] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)::before {
+  background-image: var(--n-icon-folder-open);
+}
+
+/* Syntax colours: their names as functions (cyan), yours as a keyword
+   (magenta), your messages as strings (green), links blue, a reply's quote
+   as a comment (italic grey). */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]::before {
+  color: var(--n-keyword);
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] a {
+  color: var(--t-accent) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) [role="button"] :is(div, span) {
+  font-style: italic !important;
+}
+
+/* Line numbers: each message is a numbered line, the number right-aligned
+   in Neovim's LineNr grey, then the time, then the name. Chatpane numbers
+   the messages Messenger has loaded (--chatpane-line), so they renumber as
+   older ones load; each row sets its own counter from it, as Messenger
+   boxes rows off from each other's counting. The
+   line under the pointer is the cursor line: its number turns yellow. */
+@counter-style nv-line {
+  system: extends decimal;
+  pad: 3 " ";
+}
+html[data-chatpane-chats] [role="main"] [role="log"] {
+  --t-gutter: clamp(150px, 42cqw, 240px);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-line] {
+  counter-reset: nv-line var(--chatpane-line);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender]:hover {
+  background: var(--t-hover) !important;
+  --n-nr: var(--n-cursor-nr, var(--t-warn));
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-time]::after {
+  content: "     " attr(data-chatpane-time);
+  left: 6px;
+  white-space: pre;
+  background: linear-gradient(90deg, var(--n-nr, var(--n-linenr)) 0 3ch, var(--n-time) 3ch);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="them"][data-chatpane-sender-name]::before,
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]::before {
+  left: 92px;
+  width: calc(var(--t-gutter) - 104px);
+}
+
+/* Dates: closed folds, "+--- date ···". */
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span {
+  padding: 0 1ch 0 0 !important;
+  background: var(--t-bg-2) !important;
+  color: var(--t-dim) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span::before {
+  content: "+--- ";
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span::after {
+  content: " \00B7\00B7\00B7\00B7\00B7\00B7";
+}
+
+/* The status line, a bar over the message box: the mode at its left, NORMAL
+   in blue, INSERT in green while you type; the file's details at its right.
+   Both are drawn out of the box's layout, never hit by the pointer. */
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]) {
+  position: relative !important;
+  padding-top: var(--n-status-h) !important;
+  box-shadow: inset 0 var(--n-status-h) 0 var(--n-status-bg) !important;
+}
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"])::before {
+  content: " NORMAL ";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  height: var(--n-status-h);
+  background: var(--t-accent);
+  color: var(--n-mode-fg, var(--n-status-fg));
+  font: 700 12px/22px var(--t-mono);
+  white-space: pre;
+  pointer-events: none;
+}
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]):focus-within::before {
+  content: " INSERT ";
+  background: var(--t-prompt);
+}
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"])::after {
+  content: "messenger.chat   utf-8 \2502 unix \2502 chat ";
+  position: absolute;
+  top: 0;
+  left: 9ch;
+  right: 0;
+  height: var(--n-status-h);
+  overflow: hidden;
+  color: var(--n-status-fg);
+  font: 12px/22px var(--t-mono);
+  text-align: right;
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* The command line: ":" before the message box, in the text's colour. */
+[data-chatpane-ui="composer-field"] {
+  --t-prompt-text: ":";
+}
+[data-chatpane-ui="composer-field"]::before {
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: var(--t-fg);
+  padding-right: 0;
+}
+/* Send writes the buffer. */
+[data-chatpane-ui="composer"] [data-chatpane-ui="send"]::after {
+  content: ":w";
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-time][data-chatpane-line]::after {
+  content: counter(nv-line, nv-line) "  " attr(data-chatpane-time);
+}
+
+/* No drawn block cursor in the message box: only the real typing caret,
+   in the text's colour. (The terminal draws a block where the empty box's
+   placeholder was.) */
+[data-chatpane-ui="composer"] [role="textbox"] + div[aria-hidden="true"] > div::after {
+  content: none !important;
+}
+/* Messenger colours the caret on the field's inner parts too. */
+[data-chatpane-ui="composer"] :is([role="textbox"], [role="textbox"] *) {
+  caret-color: var(--t-cursor) !important;
+}

@@ -23,7 +23,10 @@ use crate::themes::{THEME_MAX_BYTES, ThemeMode, is_hex_color, is_user_theme_id};
 /// The page hooks this Chatpane offers themes. A catalog entry names the
 /// version it needs, and an older Chatpane lists it but can't use it. Raise
 /// it when a release adds or changes a hook (#424, #425).
-pub(crate) const THEME_HOOKS_VERSION: u32 = 1;
+///
+/// 2: list rows' `data-chatpane-row-kind`, messages' `data-chatpane-line`,
+/// the open-chat tabs and the chat list's show/hide button.
+pub(crate) const THEME_HOOKS_VERSION: u32 = 2;
 /// The index format this Chatpane reads.
 const INDEX_FORMAT: u32 = 1;
 /// The most themes Chatpane reads from one index; the rest are left out.

@@ -760,6 +760,7 @@
   "page.window.maximize": "ຂະຫຍາຍເຕັມຈໍ",
   "page.window.restore": "ຄືນຂະໜາດເດີມ",
   "page.window.close": "ປິດ",
+  "page.chat_list_toggle": "ສະແດງ ຫຼື ເຊື່ອງລາຍການແຊັດ",
   "page.thread.open_first": "ເປີດການສົນທະນາກ່ອນ",
   "page.download.saved": "ບັນທຶກໄຟລ໌ດາວໂຫຼດແລ້ວ",
   "page.download.saved_to_downloads": "ບັນທຶກໄວ້ໃນ Downloads ແລ້ວ",

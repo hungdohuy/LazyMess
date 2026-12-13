@@ -769,6 +769,7 @@
   "page.window.maximize": "Розгорнути",
   "page.window.restore": "Відновити",
   "page.window.close": "Закрити",
+  "page.chat_list_toggle": "Показати або сховати список чатів",
   "page.thread.open_first": "Спершу відкрийте розмову",
   "page.download.saved": "Завантаження збережено",
   "page.download.saved_to_downloads": "Збережено в «Завантаження»",

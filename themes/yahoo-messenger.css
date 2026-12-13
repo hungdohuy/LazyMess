@@ -1,0 +1,462 @@
+/* Chatpane theme
+   name: Yahoo Messenger style
+   author: hungdohuy
+   preview: #e6e0f0 #f7f5fb #ffffff #5a1f9e #0a5aa8
+*/
+
+/* Messenger dressed as Yahoo! Messenger's desktop client of the late 2000s
+   (versions 8 to 11): a lavender window, a plain white conversation with no
+   bubbles where each run of messages starts with its sender's name in bold,
+   your name in purple and theirs in blue, a pale purple header band, and a
+   bordered message box on a light toolbar strip. The dark colours are this
+   theme's own: Yahoo! Messenger had no dark mode.
+
+   Yahoo! Messenger was discontinued in 2018, so nothing here was measured in
+   the live app: every colour and size is worked out from how the client
+   looked and is marked UNMEASURED. No logo, smiley or icon of Yahoo's is
+   drawn or traced. Fonts are named, not bundled (Tahoma and Verdana are
+   proprietary). Not affiliated with Yahoo.
+
+   The message lines follow Chatpane's Terminal themes (ported from fMess,
+   MIT, notice in themes/LICENSE-fmess), whose layout this reuses. */
+
+/* Yahoo! Messenger's colours, light and dark. */
+:root {
+  --ym-font: Tahoma, Verdana, Arial, "Helvetica Neue", Helvetica, sans-serif;
+
+  /* UNMEASURED: from memory of Yahoo! Messenger 8 to 11. */
+  --chatpane-wash: #e6e0f0;
+  --chatpane-page: #f7f5fb;
+  --chatpane-chat: #ffffff;
+  --chatpane-field: #ffffff;
+  --chatpane-hover: rgba(90, 31, 158, 0.07);
+  --chatpane-line: #cbc1dd;
+  --chatpane-text: #000000;
+  --chatpane-text-2: #6a6478;
+  --chatpane-icon: #5b5470;
+  --chatpane-brand: #5a1f9e;
+  --chatpane-brand-soft: #e4dcf3;
+  --chatpane-brand-soft-text: #3f146f;
+  --chatpane-out: transparent;
+  --chatpane-in: transparent;
+  --chatpane-in-text: #000000;
+  --chatpane-selection: rgba(90, 31, 158, 0.22);
+
+  /* The names before each run: yours purple, theirs blue. */
+  --ym-me: #5a1f9e;
+  --ym-them: #0a5aa8;
+  /* The header band and the strip under the message box. */
+  --ym-band-top: #f6f3fb;
+  --ym-band-bottom: #e3dbf1;
+  --ym-strip: #efebf7;
+  /* The open chat in the list: Yahoo's pale selection with a border. */
+  --ym-selected: #dcd2f1;
+  --ym-selected-line: #a996d3;
+  /* Field borders and the send button. */
+  --ym-field-line: #a99cc4;
+  --ym-button-top: #ffffff;
+  --ym-button-bottom: #ddd5ec;
+  --ym-scroll: rgba(60, 30, 100, 0.28);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* The theme's own dark colours, in the same purples. */
+    --chatpane-wash: #16121e;
+    --chatpane-page: #1e1929;
+    --chatpane-chat: #131019;
+    --chatpane-field: #241e31;
+    --chatpane-hover: rgba(185, 150, 255, 0.08);
+    --chatpane-line: #392f4d;
+    --chatpane-text: #ece8f4;
+    --chatpane-text-2: #a59cb8;
+    --chatpane-icon: #b3a9c8;
+    --chatpane-brand: #a985ff;
+    --chatpane-brand-soft: #2e2442;
+    --chatpane-brand-soft-text: #d3c2ff;
+    --chatpane-in-text: #ece8f4;
+    --chatpane-selection: rgba(169, 133, 255, 0.3);
+
+    --ym-me: #b996ff;
+    --ym-them: #6fb3ff;
+    --ym-band-top: #262036;
+    --ym-band-bottom: #1e1929;
+    --ym-strip: #1a1624;
+    --ym-selected: #33284b;
+    --ym-selected-line: #5b4a85;
+    --ym-field-line: #4a3f63;
+    --ym-button-top: #2d2640;
+    --ym-button-bottom: #231d33;
+    --ym-scroll: rgba(255, 255, 255, 0.22);
+  }
+}
+
+/* Your messages' text: what --chatpane-out-text would map, written out so the
+   token stays free for an accent chosen in Settings. */
+:root:root,
+[style*="--chat-outgoing-message-bubble-background-color"][style*="--chat-outgoing-message-bubble-background-color"] {
+  --chat-message-text-color: var(--chatpane-text) !important;
+  --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+}
+
+/* Messenger's variables the tokens don't set as Yahoo! Messenger does, on the
+   page, each chat's colour host and the islands that match the mode. The
+   doubled selectors outrank Chatpane's token mapping, which comes after the
+   theme. No bubbles: their shape and padding go. */
+:root:root,
+[style*="--chat-outgoing-message-bubble-background-color"][style*="--chat-outgoing-message-bubble-background-color"] {
+  --chat-bubble-border-radius: 0 !important;
+  --chat-bubble-padding-vertical: 0 !important;
+  --chat-bubble-padding-horizontal: 0 !important;
+  --chat-scrollbar-thumb-color: var(--ym-scroll) !important;
+  --mwp-message-row-background: transparent !important;
+  --mwp-header-background-color: transparent !important;
+  --mwp-header-button-color: var(--chatpane-icon) !important;
+  --chat-composer-background-color: transparent !important;
+  --chat-composer-button-color: var(--chatpane-icon) !important;
+  --reaction-pill-background-color: var(--chatpane-page) !important;
+}
+@media (prefers-color-scheme: light) {
+  .__fb-light-mode.__fb-light-mode {
+    --chat-message-text-color: var(--chatpane-text) !important;
+    --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+    --chat-bubble-border-radius: 0 !important;
+    --chat-bubble-padding-vertical: 0 !important;
+    --chat-bubble-padding-horizontal: 0 !important;
+    --chat-scrollbar-thumb-color: var(--ym-scroll) !important;
+    --mwp-message-row-background: transparent !important;
+    --mwp-header-background-color: transparent !important;
+    --mwp-header-button-color: var(--chatpane-icon) !important;
+    --chat-composer-background-color: transparent !important;
+    --chat-composer-button-color: var(--chatpane-icon) !important;
+    --reaction-pill-background-color: var(--chatpane-page) !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .__fb-dark-mode.__fb-dark-mode {
+    --chat-message-text-color: var(--chatpane-text) !important;
+    --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+    --chat-bubble-border-radius: 0 !important;
+    --chat-bubble-padding-vertical: 0 !important;
+    --chat-bubble-padding-horizontal: 0 !important;
+    --chat-scrollbar-thumb-color: var(--ym-scroll) !important;
+    --mwp-message-row-background: transparent !important;
+    --mwp-header-background-color: transparent !important;
+    --mwp-header-button-color: var(--chatpane-icon) !important;
+    --chat-composer-background-color: transparent !important;
+    --chat-composer-button-color: var(--chatpane-icon) !important;
+    --reaction-pill-background-color: var(--chatpane-page) !important;
+  }
+}
+
+/* Yahoo! Messenger's type: Tahoma, or the nearest the system has. A message
+   font chosen in Settings is more specific and still wins in the chat. */
+html[data-chatpane-chats] [data-chatpane-list],
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"],
+html[data-chatpane-chats] [role="main"] [data-message-id] [dir="auto"],
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] {
+  font-family: var(--ym-font) !important;
+}
+
+/* The contact list: the page colour with a line beside it, and the open chat
+   in Yahoo's pale selection with a thin border. */
+html[data-chatpane-chats] [data-chatpane-list] {
+  background: var(--chatpane-page) !important;
+  border-right: 1px solid var(--chatpane-line) !important;
+}
+
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] {
+  border-radius: 2px !important;
+}
+
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[aria-current="page"],
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[aria-current="page"]:hover {
+  background: var(--ym-selected) !important;
+  box-shadow: inset 0 0 0 1px var(--ym-selected-line) !important;
+  --hover-overlay: transparent !important;
+}
+
+/* An unread chat: a purple count on the preview line in place of Messenger's
+   dot (where Chatpane can't count, the dot stays). */
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-unread-count]:not([data-chatpane-unread-count="•"]) [role="button"][aria-hidden="true"] > span[data-visualcompletion="ignore"] {
+  visibility: hidden !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-unread-count]:not([data-chatpane-unread-count="•"])::after {
+  content: attr(data-chatpane-unread-count);
+  position: absolute;
+  top: 36px;
+  inset-inline-end: 14px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: var(--chatpane-brand);
+  color: #ffffff;
+  font: 700 11px/18px var(--ym-font);
+  text-align: center;
+  pointer-events: none;
+}
+
+/* The list's header: a smaller title, and a bordered search field like
+   Yahoo's "find a contact" box. */
+html[data-chatpane-chats] [data-chatpane-list] [data-chatpane-ui="list-header"] h1 {
+  font-size: 18px !important;
+  font-weight: 700 !important;
+}
+
+html[data-chatpane-chats] [data-chatpane-list] label:has(> input[type="search"]) {
+  height: 28px !important;
+  border-radius: 3px !important;
+  background: var(--chatpane-field) !important;
+  box-shadow: inset 0 0 0 1px var(--ym-field-line) !important;
+}
+
+/* The filters as small flat tabs, the open one in the selection colour. */
+html[data-chatpane-chats] [data-chatpane-list] [role="tablist"] [role="tab"] {
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+html[data-chatpane-chats] [data-chatpane-list] [role="tablist"] [role="tab"][aria-selected="true"] {
+  background: var(--ym-selected) !important;
+  box-shadow: inset 0 0 0 1px var(--ym-selected-line) !important;
+}
+
+html[data-chatpane-chats] [data-chatpane-list] [role="tablist"] [role="tab"] span {
+  font-size: 12px !important;
+}
+
+/* The chat header: Yahoo's pale purple band with a line under it. */
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] {
+  background: linear-gradient(var(--ym-band-top), var(--ym-band-bottom)) !important;
+  border-bottom: 1px solid var(--chatpane-line) !important;
+  box-shadow: none !important;
+}
+
+/* The conversation: plain white, no bubbles. */
+html[data-chatpane-chats] [role="main"] [data-mw-file-dropzone][data-mw-file-dropzone] {
+  background: var(--chatpane-chat) !important;
+}
+
+/* Message lines. Every row starts at the same place a little in from the
+   left; the pictures beside theirs go, as in Yahoo! Messenger's window (Hide
+   Names & Avatars still hides everything it hides). */
+html[data-chatpane-chats] [role="main"] [role="log"] {
+  --ym-gutter: 16px;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > :is([role="presentation"], div:not([role])) {
+  /* A margin, not padding: Messenger places a reply's quote and the reaction
+     pills from the row's edge. */
+  position: relative !important;
+  margin-left: var(--ym-gutter) !important;
+  width: calc(100% - 2 * var(--ym-gutter)) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"] {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] {
+  position: relative !important;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+
+/* Your rows: Messenger lays them out reversed, at the right; here they start
+   at the left like theirs. Their first column is the read receipts'. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"]:has(> [role="presentation"]:first-child > [role="presentation"] > [role="none"]) {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  --ym-own: 1;
+}
+@container style(--ym-own: 1) {
+  html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:first-child {
+    order: 1;
+  }
+  [role="presentation"] {
+    align-items: flex-start !important;
+  }
+}
+/* Their rows' first column is the picture's: it goes. */
+@container not style(--ym-own: 1) {
+  html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:first-child {
+    display: none !important;
+  }
+}
+
+html[data-chatpane-chats] [role="main"] [data-message-id] [role="presentation"] {
+  border-radius: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] [dir="auto"] {
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] a {
+  color: var(--chatpane-brand) !important;
+  text-decoration: underline !important;
+}
+
+/* The start of each run: its sender's name in bold on a line of its own,
+   yours purple and theirs blue, with the time at the right. Names come from
+   Chatpane's marks, which Hide Names & Avatars takes off the page, and with
+   them the names here. A run whose time Chatpane doesn't know shows none. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start] {
+  margin-top: 8px !important;
+  padding-top: 20px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start][data-chatpane-sender="them"][data-chatpane-sender-name]::before,
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start][data-chatpane-sender="me"]::before {
+  content: attr(data-chatpane-sender-name) ":";
+  position: absolute;
+  left: var(--ym-gutter);
+  right: 96px;
+  top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ym-them);
+  font: 700 13px/18px var(--ym-font);
+  pointer-events: none;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start][data-chatpane-sender="me"]::before {
+  content: var(--chatpane-me-name) ":";
+  color: var(--ym-me);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start]::after {
+  content: var(--chatpane-time);
+  position: absolute;
+  right: var(--ym-gutter);
+  top: 2px;
+  color: var(--chatpane-text-2);
+  font: 400 11px/18px var(--ym-font);
+  pointer-events: none;
+}
+
+/* The headings over groups of messages: each run has its sender's name, so
+   they are for screen readers only. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] h4 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* Dates: small grey text, without Messenger's pill. */
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] {
+  padding: 10px 0 4px !important;
+  background: transparent !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span {
+  padding: 0 10px !important;
+  background: var(--chatpane-chat) !important;
+  color: var(--chatpane-text-2) !important;
+  font-size: 11px !important;
+  font-weight: 400 !important;
+}
+
+/* A reply's quote, over the reply at the start of the line: dim, with a bar
+   before it. Messenger tucks it under the reply's bubble and lays yours out
+   from the right. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) {
+  height: auto !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] > [role="presentation"] {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] > [role="presentation"]:first-child {
+  order: 1;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) [role="button"] {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 2px 0 0 var(--ym-field-line) !important;
+  padding-left: 8px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) [role="button"] :is(div, span) {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--chatpane-text-2) !important;
+}
+
+/* Reactions under a line: small bordered boxes. With no bubble, Messenger's
+   pill would sit on the text, so it goes 8px lower and the line leaves room. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-reactions] {
+  padding-bottom: 18px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="button"] > span > div[role="none"]:has(> div > div > span > img) {
+  border: 1px solid var(--chatpane-line) !important;
+  border-radius: 3px !important;
+  background: var(--chatpane-page) !important;
+  box-shadow: none !important;
+  translate: 0 8px;
+}
+
+/* A message's hover actions float over the line at its right, so hovering
+   doesn't move the lines. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="toolbar"] {
+  position: static !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:has(> [role="presentation"] > [role="toolbar"]) {
+  position: static !important;
+}
+html[data-chatpane-chats] [role="main"] [role="toolbar"] > [role="presentation"] > [role="presentation"]:has([role="button"]) {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  translate: 0 -50%;
+  left: auto !important;
+  right: 8px !important;
+  flex-direction: row !important;
+  width: max-content !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  align-items: center !important;
+  padding: 1px !important;
+  border: 1px solid var(--chatpane-line) !important;
+  border-radius: 3px !important;
+  background: var(--chatpane-page) !important;
+}
+
+/* The message box: a light strip with a line over it, the field white and
+   bordered, and the send button raised like Yahoo's Send button. */
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]) {
+  background: var(--ym-strip) !important;
+  box-shadow: inset 0 1px 0 var(--chatpane-line) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer-field"] {
+  border-radius: 2px !important;
+  background: var(--chatpane-field) !important;
+  box-shadow: inset 0 0 0 1px var(--ym-field-line) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer-field"] [contenteditable="true"][role="textbox"] {
+  font-family: var(--ym-font);
+}
+html[data-chatpane-chats] [role="main"] :is([data-chatpane-ui="like"], [data-chatpane-ui="send"]) {
+  border-radius: 3px !important;
+  background: linear-gradient(var(--ym-button-top), var(--ym-button-bottom)) !important;
+  box-shadow: inset 0 0 0 1px var(--ym-field-line) !important;
+}
+
+/* The details beside the chat: the page colour. */
+html[data-chatpane-chats] [data-chatpane-chat-row] > :nth-child(2) {
+  --messenger-card-background: var(--chatpane-page) !important;
+  background: var(--chatpane-page) !important;
+}

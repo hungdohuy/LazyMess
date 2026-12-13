@@ -766,6 +766,7 @@
   "page.window.maximize": "Maximizează",
   "page.window.restore": "Restabilește",
   "page.window.close": "Închide",
+  "page.chat_list_toggle": "Afișează sau ascunde lista de conversații",
   "page.thread.open_first": "Deschide mai întâi o conversație",
   "page.download.saved": "Descărcare salvată",
   "page.download.saved_to_downloads": "Salvat în Descărcări",

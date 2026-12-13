@@ -763,6 +763,7 @@
   "page.window.maximize": "Maksimer",
   "page.window.restore": "Gjenopprett",
   "page.window.close": "Lukk",
+  "page.chat_list_toggle": "Vis eller skjul chattelisten",
   "page.thread.open_first": "Åpne en samtale først",
   "page.download.saved": "Nedlastingen er lagret",
   "page.download.saved_to_downloads": "Lagret i Nedlastinger",

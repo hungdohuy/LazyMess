@@ -3186,8 +3186,8 @@ ${button.innerHTML}`)
     });
     window.addEventListener("visibilitychange", () => renderProbe.reset());
     window.addEventListener("pagehide", () => renderProbe.reset());
-    const isMac4 = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
-    let systemSleeping = isMac4;
+    const isMac5 = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
+    let systemSleeping = isMac5;
     let pending = false;
     let pendingReason = "rate-limit";
     let timer;
@@ -3490,7 +3490,7 @@ ${button.innerHTML}`)
     let replacementReported = false;
     setInterval(() => {
       const tickAt = Date.now();
-      if (!isMac4 && (tickAt - lastHealthTickAt > REALTIME_UNOBSERVED_SETTLE_MS || tickAt < lastHealthTickAt)) {
+      if (!isMac5 && (tickAt - lastHealthTickAt > REALTIME_UNOBSERVED_SETTLE_MS || tickAt < lastHealthTickAt)) {
         silentRecovery.resetSettle();
       }
       lastHealthTickAt = tickAt;
@@ -9774,6 +9774,49 @@ ${time}`;
     );
   }
 
+  // inject/src/messenger/features/ime-clicks.ts
+  var CHAT_LINKS = '[role="navigation"] a[href*="/t/"], [role="grid"] a[href*="/t/"]';
+  var WAIT_MS = 120;
+  var SLOP_PX = 6;
+  var chatLink = (target) => target instanceof Element ? target.closest(CHAT_LINKS) : null;
+  function initImeClicks() {
+    let down = null;
+    let clicked = false;
+    document.addEventListener(
+      "pointerdown",
+      (event) => {
+        const link = event.button === 0 ? chatLink(event.target) : null;
+        down = link ? { link, x: event.clientX, y: event.clientY } : null;
+      },
+      { capture: true, passive: true }
+    );
+    document.addEventListener(
+      "click",
+      () => {
+        clicked = true;
+      },
+      { capture: true, passive: true }
+    );
+    document.addEventListener(
+      "pointerup",
+      (event) => {
+        const pressed = down;
+        down = null;
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+          return;
+        const link = chatLink(event.target);
+        if (!link) return;
+        if (pressed && (pressed.link !== link || Math.hypot(event.clientX - pressed.x, event.clientY - pressed.y) > SLOP_PX))
+          return;
+        clicked = false;
+        setTimeout(() => {
+          if (!clicked && link.isConnected) link.click();
+        }, WAIT_MS);
+      },
+      { capture: true, passive: true }
+    );
+  }
+
   // inject/src/messenger/features/link-handling.ts
   function handleLink(e) {
     const a = e.target?.closest?.("a[href]");
@@ -9911,6 +9954,153 @@ ${time}`;
     window.addEventListener("blur", hide);
   }
 
+  // inject/src/messenger/lib/message-marks.ts
+  var MESSAGE_ROW = '[data-scope="messages_table"]';
+  var OWN_COLUMN = ':scope > [role="presentation"]:first-child > [role="presentation"] > [role="none"]';
+  var SENDER_PICTURE = '[role="button"] > img[style*="border-radius: 50%"]';
+  var REACTION_PILL = '[role="button"] > span > div[role="none"] > div > div > span > img';
+  var BUBBLE = '[role="none"] > div:not([role]) > [role="presentation"]';
+  function clock2(ms) {
+    const at = new Date(ms);
+    return `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`;
+  }
+  function messageMarks(rows, context2) {
+    const marks = rows.map((row) => ({
+      sender: null,
+      name: null,
+      repeat: false,
+      time: null,
+      at: null,
+      receipt: null,
+      newestOwn: false,
+      date: row.date,
+      reactions: false,
+      runStart: false,
+      runEnd: false,
+      picture: null,
+      line: null
+    }));
+    let lines = 0;
+    rows.forEach((row, at) => {
+      if (row.id && !row.date) marks[at].line = ++lines;
+    });
+    const who = rows.map(() => null);
+    let run = [];
+    let runSender = null;
+    let runs = 0;
+    const close = () => {
+      let sender = null;
+      let own = false;
+      let picture = null;
+      for (const at of run) {
+        const row = rows[at];
+        sender ?? (sender = row.id && context2.sent.get(row.id)?.sender || null);
+        own || (own = row.own);
+        picture = row.picture ?? picture;
+      }
+      if (sender !== null && context2.me !== null) own = sender === context2.me;
+      const name = own ? context2.meName : (sender !== null ? context2.names.get(sender) : void 0) ?? picture?.name ?? null;
+      const unknown = `run ${runs++}`;
+      run.forEach((at, index) => {
+        const row = rows[at];
+        const sent = row.id ? context2.sent.get(row.id) : void 0;
+        who[at] = own ? "me" : sent?.sender ?? sender ?? unknown;
+        Object.assign(marks[at], {
+          sender: own ? "me" : "them",
+          name: name || null,
+          time: sent ? clock2(sent.at) : null,
+          at: sent?.at ?? null,
+          reactions: row.reactions,
+          runStart: index === 0,
+          runEnd: index === run.length - 1,
+          picture: index === 0 && !own ? picture?.src ?? null : null
+        });
+      });
+      run = [];
+      runSender = null;
+    };
+    rows.forEach((row, at) => {
+      if (row.date || !row.id) {
+        close();
+        return;
+      }
+      const sender = context2.sent.get(row.id)?.sender ?? (row.own ? context2.me : null);
+      if (row.heading || sender && runSender && sender !== runSender) close();
+      run.push(at);
+      runSender ?? (runSender = sender);
+    });
+    close();
+    rows.forEach((_, at) => {
+      marks[at].repeat = at > 0 && who[at] !== null && who[at] === who[at - 1];
+    });
+    const receipts = context2.receipts;
+    const oldestKnown = rows.findIndex((row) => row.id && context2.sent.has(row.id));
+    let floor = null;
+    let newest = true;
+    for (let at = rows.length - 1; receipts && at >= 0; at--) {
+      const mark = marks[at];
+      if (mark.sender !== "me") continue;
+      mark.newestOwn = newest;
+      newest = false;
+      const id = rows[at].id;
+      const sent = id ? context2.sent.get(id) : void 0;
+      mark.receipt = sent ? receiptFor(sent, receipts) : id && at < oldestKnown && context2.missing?.has(id) ? floor : null;
+      if (RECEIPT_ORDER.indexOf(mark.receipt) > RECEIPT_ORDER.indexOf(floor)) floor = mark.receipt;
+    }
+    return marks;
+  }
+  var RECEIPT_ORDER = [null, "sent", "delivered", "read"];
+  function receiptFor(sent, receipts) {
+    if (sent.state === "sending" || sent.state === "failed" || sent.state === "none") return null;
+    if (!receipts.off && sent.at <= receipts.read) return "read";
+    if (sent.at <= Math.max(receipts.read, receipts.delivered)) return "delivered";
+    return sent.state === "sent" ? "sent" : null;
+  }
+  function sendState(status) {
+    if (status === 1) return "sending";
+    if (status === 2 || status === 6) return "sent";
+    if (status === 4 || status === 5) return "failed";
+    return void 0;
+  }
+  function chatReceipts(members, me, memberCount, off) {
+    const others = members.filter((member) => member.id !== me);
+    if (me === null || !others.length) return null;
+    if (memberCount !== null && members.length < memberCount) return null;
+    return {
+      read: Math.min(...others.map((member) => member.read)),
+      delivered: Math.min(...others.map((member) => Math.max(member.read, member.delivered))),
+      off
+    };
+  }
+  function receiptsOff(chat, account4) {
+    if (chat !== 0) return chat !== 2;
+    return account4 !== 0 && account4 !== 2;
+  }
+  function chatKind(threadType, types) {
+    if (threadType == null || !types) return null;
+    try {
+      if (types.isOneToOne?.(threadType) === true) return "direct";
+      if (types.isGroup?.(threadType) === true) return "group";
+    } catch {
+    }
+    return null;
+  }
+  function reactionBoxes(row) {
+    const pill = row.querySelector(REACTION_PILL);
+    const bubble = row.querySelector(BUBBLE);
+    if (!pill || !bubble) return null;
+    let box = pill;
+    while (box.parentElement && box.parentElement !== row && !box.parentElement.contains(bubble))
+      box = box.parentElement;
+    const bubbleBox = box.parentElement;
+    return bubbleBox && bubbleBox !== row ? { bubbleBox, reactionsBox: box } : null;
+  }
+  function handleFor(username, name) {
+    const plain = username && /^[\w.]+$/.test(username) ? username : null;
+    const fromName = name?.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, "");
+    return (plain ?? fromName)?.slice(0, 24) || null;
+  }
+
   // inject/src/messenger/lib/list-row-marks.ts
   var COUNT_LIMIT = 99;
   function countUnread(newestFirst, readUpTo, me, complete = true) {
@@ -9990,6 +10180,11 @@ ${time}`;
           throw new Error("Messenger thread APIs changed");
         }
         const q = load2("ReQL");
+        let types = null;
+        try {
+          types = load2("LSMessagingThreadTypeUtil") ?? null;
+        } catch {
+        }
         const states = /* @__PURE__ */ new Map();
         for (const id of ids) {
           if (!/^\d+$/.test(id)) continue;
@@ -10026,7 +10221,7 @@ ${time}`;
               whole
             );
           }
-          states.set(id, { unread, activity });
+          states.set(id, { unread, activity, kind: chatKind(thread2.threadType, types) });
         }
         return states;
       },
@@ -10039,6 +10234,7 @@ ${time}`;
   var LIST_ATTR = "data-chatpane-list";
   var COUNT_ATTR = "data-chatpane-unread-count";
   var TIME_VAR = "--chatpane-row-time";
+  var KIND_ATTR = "data-chatpane-row-kind";
   var ROW = '[role="row"]';
   var READ_WAIT_MS = 150;
   var RETRY_MS = 3e3;
@@ -10070,7 +10266,10 @@ ${time}`;
       else if (row.getAttribute(COUNT_ATTR) !== count) row.setAttribute(COUNT_ATTR, count);
       if (time === null) row.style.removeProperty(TIME_VAR);
       else if (row.style.getPropertyValue(TIME_VAR) !== time) row.style.setProperty(TIME_VAR, time);
-      if (count !== null || time !== null) marked.add(row);
+      const kind = state3?.kind ?? null;
+      if (kind === null) row.removeAttribute(KIND_ATTR);
+      else if (row.getAttribute(KIND_ATTR) !== kind) row.setAttribute(KIND_ATTR, kind);
+      if (count !== null || time !== null || kind !== null) marked.add(row);
       else marked.delete(row);
     };
     const read = () => {
@@ -10978,155 +11177,13 @@ ${time}`;
     };
   }
 
-  // inject/src/messenger/lib/message-marks.ts
-  var MESSAGE_ROW = '[data-scope="messages_table"]';
-  var OWN_COLUMN = ':scope > [role="presentation"]:first-child > [role="presentation"] > [role="none"]';
-  var SENDER_PICTURE = '[role="button"] > img[style*="border-radius: 50%"]';
-  var REACTION_PILL = '[role="button"] > span > div[role="none"] > div > div > span > img';
-  var BUBBLE = '[role="none"] > div:not([role]) > [role="presentation"]';
-  function clock2(ms) {
-    const at = new Date(ms);
-    return `${String(at.getHours()).padStart(2, "0")}:${String(at.getMinutes()).padStart(2, "0")}`;
-  }
-  function messageMarks(rows, context2) {
-    const marks = rows.map((row) => ({
-      sender: null,
-      name: null,
-      repeat: false,
-      time: null,
-      at: null,
-      receipt: null,
-      newestOwn: false,
-      date: row.date,
-      reactions: false,
-      runStart: false,
-      runEnd: false,
-      picture: null
-    }));
-    const who = rows.map(() => null);
-    let run = [];
-    let runSender = null;
-    let runs = 0;
-    const close = () => {
-      let sender = null;
-      let own = false;
-      let picture = null;
-      for (const at of run) {
-        const row = rows[at];
-        sender ?? (sender = row.id && context2.sent.get(row.id)?.sender || null);
-        own || (own = row.own);
-        picture = row.picture ?? picture;
-      }
-      if (sender !== null && context2.me !== null) own = sender === context2.me;
-      const name = own ? context2.meName : (sender !== null ? context2.names.get(sender) : void 0) ?? picture?.name ?? null;
-      const unknown = `run ${runs++}`;
-      run.forEach((at, index) => {
-        const row = rows[at];
-        const sent = row.id ? context2.sent.get(row.id) : void 0;
-        who[at] = own ? "me" : sent?.sender ?? sender ?? unknown;
-        Object.assign(marks[at], {
-          sender: own ? "me" : "them",
-          name: name || null,
-          time: sent ? clock2(sent.at) : null,
-          at: sent?.at ?? null,
-          reactions: row.reactions,
-          runStart: index === 0,
-          runEnd: index === run.length - 1,
-          picture: index === 0 && !own ? picture?.src ?? null : null
-        });
-      });
-      run = [];
-      runSender = null;
-    };
-    rows.forEach((row, at) => {
-      if (row.date || !row.id) {
-        close();
-        return;
-      }
-      const sender = context2.sent.get(row.id)?.sender ?? (row.own ? context2.me : null);
-      if (row.heading || sender && runSender && sender !== runSender) close();
-      run.push(at);
-      runSender ?? (runSender = sender);
-    });
-    close();
-    rows.forEach((_, at) => {
-      marks[at].repeat = at > 0 && who[at] !== null && who[at] === who[at - 1];
-    });
-    const receipts = context2.receipts;
-    const oldestKnown = rows.findIndex((row) => row.id && context2.sent.has(row.id));
-    let floor = null;
-    let newest = true;
-    for (let at = rows.length - 1; receipts && at >= 0; at--) {
-      const mark = marks[at];
-      if (mark.sender !== "me") continue;
-      mark.newestOwn = newest;
-      newest = false;
-      const id = rows[at].id;
-      const sent = id ? context2.sent.get(id) : void 0;
-      mark.receipt = sent ? receiptFor(sent, receipts) : id && at < oldestKnown && context2.missing?.has(id) ? floor : null;
-      if (RECEIPT_ORDER.indexOf(mark.receipt) > RECEIPT_ORDER.indexOf(floor)) floor = mark.receipt;
-    }
-    return marks;
-  }
-  var RECEIPT_ORDER = [null, "sent", "delivered", "read"];
-  function receiptFor(sent, receipts) {
-    if (sent.state === "sending" || sent.state === "failed" || sent.state === "none") return null;
-    if (!receipts.off && sent.at <= receipts.read) return "read";
-    if (sent.at <= Math.max(receipts.read, receipts.delivered)) return "delivered";
-    return sent.state === "sent" ? "sent" : null;
-  }
-  function sendState(status) {
-    if (status === 1) return "sending";
-    if (status === 2 || status === 6) return "sent";
-    if (status === 4 || status === 5) return "failed";
-    return void 0;
-  }
-  function chatReceipts(members, me, memberCount, off) {
-    const others = members.filter((member) => member.id !== me);
-    if (me === null || !others.length) return null;
-    if (memberCount !== null && members.length < memberCount) return null;
-    return {
-      read: Math.min(...others.map((member) => member.read)),
-      delivered: Math.min(...others.map((member) => Math.max(member.read, member.delivered))),
-      off
-    };
-  }
-  function receiptsOff(chat, account4) {
-    if (chat !== 0) return chat !== 2;
-    return account4 !== 0 && account4 !== 2;
-  }
-  function chatKind(threadType, types) {
-    if (threadType == null || !types) return null;
-    try {
-      if (types.isOneToOne?.(threadType) === true) return "direct";
-      if (types.isGroup?.(threadType) === true) return "group";
-    } catch {
-    }
-    return null;
-  }
-  function reactionBoxes(row) {
-    const pill = row.querySelector(REACTION_PILL);
-    const bubble = row.querySelector(BUBBLE);
-    if (!pill || !bubble) return null;
-    let box = pill;
-    while (box.parentElement && box.parentElement !== row && !box.parentElement.contains(bubble))
-      box = box.parentElement;
-    const bubbleBox = box.parentElement;
-    return bubbleBox && bubbleBox !== row ? { bubbleBox, reactionsBox: box } : null;
-  }
-  function handleFor(username, name) {
-    const plain = username && /^[\w.]+$/.test(username) ? username : null;
-    const fromName = name?.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, "");
-    return (plain ?? fromName)?.slice(0, 24) || null;
-  }
-
   // inject/src/messenger/features/message-marks.ts
   var HOOKS_ATTR2 = "data-chatpane-theme-hooks";
   var HIDE_NAMES = "data-chatpane-hide-names";
   var HIDE_AVATARS = "data-chatpane-hide-avatars";
   var BUBBLE_BOX = "data-chatpane-bubble-box";
   var REACTIONS_BOX = "data-chatpane-reactions-box";
-  var KIND_ATTR = "data-chatpane-chat-kind";
+  var KIND_ATTR2 = "data-chatpane-chat-kind";
   var ME_VARS = [
     "--chatpane-me-name",
     "--chatpane-me-picture",
@@ -11135,6 +11192,7 @@ ${time}`;
   ];
   var NEWEST = 1e3;
   var READ_EVERY_MS = 3e3;
+  var SOON_MS = [80, 200, 400, 700];
   var READ_TRIES = 3;
   var RECEIPTS_WAIT_MS = 250;
   var RECEIPTS_POLL_MS = 1e4;
@@ -11432,7 +11490,7 @@ ${time}`;
       receipts = null;
       messagesChanged = false;
     };
-    const showKind = () => put(root, KIND_ATTR, hooked() && log?.isConnected && kind ? kind : null);
+    const showKind = () => put(root, KIND_ATTR2, hooked() && log?.isConnected && kind ? kind : null);
     const showMe = () => {
       const on2 = hooked();
       const hideNames = root.hasAttribute(HIDE_NAMES);
@@ -11486,6 +11544,9 @@ ${time}`;
       );
       put(element2, "data-chatpane-run-start", marks?.runStart ? "" : null);
       put(element2, "data-chatpane-run-end", marks?.runEnd ? "" : null);
+      const line = marks?.line != null ? String(marks.line) : null;
+      put(element2, "data-chatpane-line", line);
+      putVar(element2, "--chatpane-line", line);
       putVar(
         element2,
         "--chatpane-sender-picture",
@@ -11569,7 +11630,7 @@ ${time}`;
       log = null;
       for (const element2 of marked) apply2(element2, null);
       for (const name of ME_VARS) root.style.removeProperty(name);
-      root.removeAttribute(KIND_ATTR);
+      root.removeAttribute(KIND_ATTR2);
       unwatchThread();
       thread2 = null;
     };
@@ -11595,6 +11656,21 @@ ${time}`;
       }
     };
     setInterval(watch, 1e3);
+    const soon = () => {
+      if (!hooked()) return;
+      requestAnimationFrame(watch);
+      for (const wait of SOON_MS) setTimeout(watch, wait);
+    };
+    for (const method2 of ["pushState", "replaceState"]) {
+      const original = history[method2];
+      history[method2] = function(...args) {
+        const result = original.apply(this, args);
+        soon();
+        return result;
+      };
+    }
+    window.addEventListener("popstate", soon);
+    document.addEventListener("click", soon, { capture: true, passive: true });
     new MutationObserver(() => {
       if (!hooked()) return clear();
       showMe();
@@ -13622,8 +13698,8 @@ ${time}`;
       });
     };
     const avatarToDataUrl = (url) => facesToDataUrl([url]);
-    const isMac4 = /mac/i.test(navigator.platform);
-    const groupPicture2 = (names) => isMac4 ? names.then(
+    const isMac5 = /mac/i.test(navigator.platform);
+    const groupPicture2 = (names) => isMac5 ? names.then(
       (group) => group?.isGroup && group.picture ? avatarToDataUrl(group.picture) : ""
     ) : Promise.resolve("");
     const withGroupPicture = (sender, picture) => sender?.group && picture ? { ...sender, group_picture: picture } : sender;
@@ -15000,6 +15076,277 @@ ${time}`;
         )
       );
     });
+  }
+
+  // inject/src/messenger/lib/open-chats.ts
+  var MAX_OPEN_CHATS = 8;
+  function openChat(chats, chat) {
+    const at = chats.findIndex((open) => open.id === chat.id);
+    if (at >= 0) {
+      const old = chats[at];
+      const next = { id: old.id, name: chat.name || old.name, kind: chat.kind ?? old.kind };
+      if (next.name === old.name && next.kind === old.kind) return chats;
+      return chats.map((open, i) => i === at ? next : open);
+    }
+    const added = [...chats, chat];
+    return added.length > MAX_OPEN_CHATS ? added.slice(added.length - MAX_OPEN_CHATS) : added;
+  }
+  function closeChat(chats, id, current2) {
+    const at = chats.findIndex((open) => open.id === id);
+    if (at < 0) return { chats: [...chats], next: null };
+    const rest = chats.filter((open) => open.id !== id);
+    if (id !== current2) return { chats: rest, next: null };
+    return { chats: rest, next: (rest[at] ?? rest[at - 1])?.id ?? null };
+  }
+
+  // inject/src/messenger/features/open-chats.ts
+  var HOOKS_ATTR3 = "data-chatpane-theme-hooks";
+  var BAR_ATTR = "data-chatpane-open-chats-bar";
+  var COUNT_ATTR2 = "data-chatpane-open-chats";
+  var KIND_ATTR3 = "data-chatpane-row-kind";
+  var TOGGLE_ATTR = "data-chatpane-list-toggle";
+  var LIST_HIDDEN_ATTR = "data-chatpane-list-hidden";
+  var isMac3 = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
+  var LOOK_AGAIN_MS = [400, 1500, 4e3];
+  var CHAT_LINKS2 = '[role="navigation"] a[href*="/t/"], [role="grid"] a[href*="/t/"]';
+  var kindOf = (value) => value === "direct" || value === "group" ? value : null;
+  function onPress(element2, act) {
+    const plain = (event) => event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+    let pressed = false;
+    element2.addEventListener("pointerdown", (event) => {
+      if (!plain(event)) return;
+      pressed = true;
+      event.preventDefault();
+      event.stopPropagation();
+      act();
+    });
+    element2.addEventListener("pointerup", (event) => {
+      const missed = !pressed && plain(event);
+      pressed = false;
+      if (!missed) return;
+      event.preventDefault();
+      event.stopPropagation();
+      act();
+    });
+    element2.addEventListener("click", (event) => {
+      if (!plain(event)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.detail === 0) act();
+    });
+  }
+  function initOpenChats() {
+    const root = document.documentElement;
+    const hooked = () => root.hasAttribute(HOOKS_ATTR3);
+    let chats = [];
+    let bar = null;
+    let drawn = "";
+    let main2 = null;
+    const resize = new ResizeObserver(() => place());
+    let toggle = null;
+    const showToggle = () => {
+      if (!hooked()) {
+        toggle?.remove();
+        toggle = null;
+        root.removeAttribute(LIST_HIDDEN_ATTR);
+        return;
+      }
+      if (!toggle) {
+        toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.setAttribute(TOGGLE_ATTR, "");
+        toggle.setAttribute("aria-label", t("page.chat_list_toggle"));
+        toggle.title = t("page.chat_list_toggle");
+        onPress(toggle, () => {
+          const hidden = !root.hasAttribute(LIST_HIDDEN_ATTR);
+          root.toggleAttribute(LIST_HIDDEN_ATTR, hidden);
+          toggle?.setAttribute("aria-pressed", String(hidden));
+          requestAnimationFrame(place);
+        });
+      }
+      if (!toggle.isConnected) document.body.append(toggle);
+      if (!toggleShown()) root.removeAttribute(LIST_HIDDEN_ATTR);
+      toggle.setAttribute("aria-pressed", String(root.hasAttribute(LIST_HIDDEN_ATTR)));
+    };
+    const toggleShown = () => !!toggle?.isConnected && getComputedStyle(toggle).display !== "none";
+    setInterval(() => {
+      if (root.hasAttribute(LIST_HIDDEN_ATTR)) showToggle();
+    }, 2e3);
+    const current2 = () => threadIdFromHref(location.pathname);
+    const rowLink = (id) => document.querySelector(`[data-chatpane-list] a[href*="/t/${id}/"]`);
+    const rowName = (link) => {
+      const name = link.querySelector(':scope > div > div > div:nth-child(2) span[dir="auto"]')?.textContent?.replace(/\s+/g, " ").trim();
+      return name ? [...name].slice(0, 60).join("") : chatRowName(link);
+    };
+    const headerName = () => document.querySelector('[role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)')?.textContent?.replace(/\s+/g, " ").trim() ?? "";
+    const look = (id) => {
+      const link = rowLink(id);
+      const showing = id === current2();
+      return {
+        id,
+        name: (link ? rowName(link) : "") || (showing ? headerName() : ""),
+        kind: kindOf(link?.closest('[role="row"]')?.getAttribute(KIND_ATTR3)) ?? (showing ? kindOf(root.getAttribute("data-chatpane-chat-kind")) : null)
+      };
+    };
+    const place = () => {
+      if (!bar) return;
+      const next = document.querySelector('[role="main"]');
+      if (next !== main2) {
+        resize.disconnect();
+        main2 = next;
+        if (main2) resize.observe(main2);
+      }
+      const rect = main2?.getBoundingClientRect();
+      bar.style.setProperty("--chatpane-main-left", `${rect?.left ?? 0}px`);
+      bar.style.setProperty("--chatpane-main-width", `${rect?.width ?? 0}px`);
+    };
+    const go = (id) => {
+      const link = rowLink(id);
+      if (link) link.click();
+      else location.assign(`/messages/t/${id}/`);
+    };
+    const tab = (chat, showing) => {
+      const item = document.createElement("div");
+      item.setAttribute("data-chatpane-open-chat", "");
+      if (showing) item.setAttribute("aria-current", "page");
+      if (chat.kind) item.setAttribute(KIND_ATTR3, chat.kind);
+      const link = document.createElement("a");
+      link.href = `/messages/t/${chat.id}/`;
+      onPress(link, () => {
+        if (chat.id !== current2()) go(chat.id);
+      });
+      const name = document.createElement("span");
+      name.setAttribute("data-chatpane-open-chat-name", "");
+      name.setAttribute("data-chatpane-private-identity", "");
+      name.textContent = chat.name || "…";
+      link.append(name);
+      const close = document.createElement("button");
+      close.type = "button";
+      close.setAttribute("data-chatpane-open-chat-close", "");
+      close.setAttribute("aria-label", t("page.window.close"));
+      close.textContent = "×";
+      onPress(close, () => {
+        const closed = closeChat(chats, chat.id, current2());
+        chats = closed.chats;
+        if (closed.next) go(closed.next);
+        draw();
+      });
+      item.append(link, close);
+      return item;
+    };
+    const draw = () => {
+      const showing = current2();
+      if (!hooked() || chats.length < 2) {
+        bar?.remove();
+        bar = null;
+        drawn = "";
+        resize.disconnect();
+        main2 = null;
+        root.removeAttribute(COUNT_ATTR2);
+        return;
+      }
+      if (!bar) {
+        bar = document.createElement("nav");
+        bar.setAttribute(BAR_ATTR, "");
+      }
+      if (!bar.isConnected) document.body.append(bar);
+      const key = JSON.stringify([showing, chats]);
+      if (key !== drawn) {
+        drawn = key;
+        bar.replaceChildren(...chats.map((chat) => tab(chat, chat.id === showing)));
+      }
+      root.setAttribute(COUNT_ATTR2, String(chats.length));
+      place();
+    };
+    const sync2 = () => {
+      showToggle();
+      if (!hooked()) {
+        chats = [];
+        draw();
+        return;
+      }
+      for (const chat of chats) if (!chat.name || !chat.kind) chats = openChat(chats, look(chat.id));
+      draw();
+    };
+    const keep2 = (id) => {
+      if (!id || !hooked()) return;
+      chats = openChat(chats, look(id));
+      draw();
+      for (const wait of LOOK_AGAIN_MS) setTimeout(sync2, wait);
+    };
+    document.addEventListener(
+      "dblclick",
+      (event) => {
+        const link = event.target instanceof Element ? event.target.closest(CHAT_LINKS2) : null;
+        if (link) keep2(threadIdFromHref(link.getAttribute("href")));
+      },
+      { capture: true, passive: true }
+    );
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (event.key !== "Enter" || event.shiftKey || event.isComposing) return;
+        const box = event.target instanceof Element ? event.target.closest('[role="main"] [role="textbox"][contenteditable="true"]') : null;
+        if (box?.textContent?.trim()) keep2(current2());
+      },
+      { capture: true, passive: true }
+    );
+    document.addEventListener(
+      "click",
+      (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-chatpane-ui="send"], [data-chatpane-ui="like"]') : null;
+        if (button) keep2(current2());
+      },
+      { capture: true, passive: true }
+    );
+    window.addEventListener(
+      "keydown",
+      (event) => {
+        if (!hooked() || event.altKey || event.shiftKey) return;
+        if (!(isMac3 ? event.metaKey : event.ctrlKey)) return;
+        if (event.key === "k" && root.hasAttribute(LIST_HIDDEN_ATTR)) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          root.removeAttribute(LIST_HIDDEN_ATTR);
+          toggle?.setAttribute("aria-pressed", "false");
+          requestAnimationFrame(() => {
+            place();
+            if (!focusChatSearch()) setTimeout(focusChatSearch, 100);
+          });
+          return;
+        }
+        if (!/^[1-9]$/.test(event.key) || !bar || getComputedStyle(bar).display === "none") return;
+        const chat = chats[Number(event.key) - 1];
+        if (!chat) return;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        if (chat.id !== current2()) go(chat.id);
+      },
+      true
+    );
+    let last = null;
+    const opened = () => {
+      sync2();
+      const id = current2();
+      if (id === last) return;
+      last = id;
+      for (const wait of LOOK_AGAIN_MS) setTimeout(sync2, wait);
+    };
+    for (const method2 of ["pushState", "replaceState"]) {
+      const original = history[method2];
+      history[method2] = function(...args) {
+        const result = original.apply(this, args);
+        opened();
+        return result;
+      };
+    }
+    window.addEventListener("popstate", opened);
+    window.addEventListener("resize", place);
+    new MutationObserver(() => {
+      last = null;
+      opened();
+    }).observe(root, { attributes: true, attributeFilter: [HOOKS_ATTR3] });
+    opened();
   }
 
   // inject/src/messenger/lib/pane-resize.ts
@@ -16736,7 +17083,7 @@ ${text2}`)) {
   }
 
   // inject/src/messenger/features/scrollbars.ts
-  var KIND_ATTR2 = "data-chatpane-scrollbars";
+  var KIND_ATTR4 = "data-chatpane-scrollbars";
   var INDICATOR_ID = "chatpane-scroll-indicator";
   var CHATS_ATTR = "data-chatpane-chats";
   var COVER_CHECK_MS = 250;
@@ -16755,7 +17102,7 @@ ${text2}`)) {
   function initScrollbars() {
     const html = document.documentElement;
     const overlay = drawsOverlayScrollbars(html);
-    html.setAttribute(KIND_ATTR2, overlay ? "overlay" : "classic");
+    html.setAttribute(KIND_ATTR4, overlay ? "overlay" : "classic");
     if (overlay) return;
     const indicator = document.createElement("div");
     indicator.id = INDICATOR_ID;
@@ -17335,7 +17682,7 @@ ${text2}`)) {
 
   // inject/src/messenger/features/title-bar.ts
   var INSET_VAR = "--chatpane-title-bar-inset";
-  var KIND_ATTR3 = "data-chatpane-title-bar";
+  var KIND_ATTR5 = "data-chatpane-title-bar";
   var STRIP_CLICKS_ATTR = "data-chatpane-strip-clicks";
   var COLUMN_ATTR = "data-chatpane-list-column";
   var LIST_SELECTOR = ':is([role="main"] ~ [role="navigation"], [role="navigation"]:has(~ [role="main"]))';
@@ -17478,8 +17825,8 @@ ${text2}`)) {
     if (!root) return;
     root.style.setProperty(INSET_VAR, `${next.inset}px`);
     const kind = next.inset > 0 ? next.controls ?? "macos" : null;
-    if (kind) root.setAttribute(KIND_ATTR3, kind);
-    else root.removeAttribute(KIND_ATTR3);
+    if (kind) root.setAttribute(KIND_ATTR5, kind);
+    else root.removeAttribute(KIND_ATTR5);
     root.toggleAttribute(STRIP_CLICKS_ATTR, kind === "macos");
     markListColumn();
     reportStripControls();
@@ -17523,7 +17870,7 @@ ${text2}`)) {
     const root = document.documentElement;
     if (root) {
       root.style.setProperty(INSET_VAR, `${initial.inset}px`);
-      if (initial.inset > 0) root.setAttribute(KIND_ATTR3, initial.controls ?? "macos");
+      if (initial.inset > 0) root.setAttribute(KIND_ATTR5, initial.controls ?? "macos");
       root.toggleAttribute(STRIP_CLICKS_ATTR, initial.inset > 0 && !initial.controls);
     }
     const start = () => apply(state2 ?? initial);
@@ -17620,8 +17967,8 @@ ${text2}`)) {
   }
 
   // inject/src/messenger/features/shortcuts.ts
-  var isMac3 = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
-  var accel = (e) => !e.altKey && (isMac3 ? e.metaKey : e.ctrlKey);
+  var isMac4 = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
+  var accel = (e) => !e.altKey && (isMac4 ? e.metaKey : e.ctrlKey);
   var shortcuts = {
     "[": () => stepConversation(-1),
     "]": () => stepConversation(1),
@@ -17673,7 +18020,7 @@ ${text2}`)) {
         } else if (e.key === "F2") {
           e.preventDefault();
           window.__chatpaneCheckUpdates?.();
-        } else if (e.key === "F11" && !isMac3) {
+        } else if (e.key === "F11" && !isMac4) {
           e.preventDefault();
           if (!e.repeat) windowControl("toggle-fullscreen");
         } else if ((e.metaKey || e.ctrlKey) && !e.shiftKey && !e.altKey && /^[1-9]$/.test(e.key)) {
@@ -18418,12 +18765,12 @@ ${text2}`)) {
   }
 
   // inject/src/messenger/features/theme-marks.ts
-  var HOOKS_ATTR3 = "data-chatpane-theme-hooks";
+  var HOOKS_ATTR4 = "data-chatpane-theme-hooks";
   var LIST_ATTR2 = "data-chatpane-list";
   var PASS_MS = 1e3;
   function initThemeMarks() {
     const root = document.documentElement;
-    const hooked = () => root.hasAttribute(HOOKS_ATTR3);
+    const hooked = () => root.hasAttribute(HOOKS_ATTR4);
     const clear = () => {
       for (const element2 of document.querySelectorAll(`[${UI_ATTR}]`))
         element2.removeAttribute(UI_ATTR);
@@ -18458,6 +18805,21 @@ ${text2}`)) {
       applyMarks(marks, document.querySelectorAll(`[${UI_ATTR}]`));
     };
     setInterval(pass, PASS_MS);
+    const soon = () => {
+      if (!hooked()) return;
+      requestAnimationFrame(pass);
+      setTimeout(pass, 150);
+      setTimeout(pass, 450);
+    };
+    for (const method2 of ["pushState", "replaceState"]) {
+      const original = history[method2];
+      history[method2] = function(...args) {
+        const result = original.apply(this, args);
+        soon();
+        return result;
+      };
+    }
+    window.addEventListener("popstate", soon);
     document.addEventListener(
       "click",
       () => {
@@ -18486,7 +18848,7 @@ ${text2}`)) {
     );
     new MutationObserver(() => hooked() ? pass() : clear()).observe(root, {
       attributes: true,
-      attributeFilter: [HOOKS_ATTR3]
+      attributeFilter: [HOOKS_ATTR4]
     });
   }
 
@@ -18751,7 +19113,7 @@ ${text2}`)) {
     };
     let last = null;
     let lastDockError = false;
-    const isMac4 = /mac/i.test(navigator.platform);
+    const isMac5 = /mac/i.test(navigator.platform);
     let filteredUnreadBaseline = null;
     const knownMutedUnreads = new MutedUnreadStore(
       accountStorageKey ? unreadStorage : null,
@@ -18764,13 +19126,13 @@ ${text2}`)) {
       else document.documentElement.removeAttribute("data-chatpane-unread");
     };
     const setBadge = (n, force) => {
-      const dockError = isMac4 && rateLimitRemainingMs() > 0;
+      const dockError = isMac5 && rateLimitRemainingMs() > 0;
       if (n === last && dockError === lastDockError && !force) return;
       last = n;
       lastDockError = dockError;
       const dot = window.__CHATPANE_SETTINGS__?.badge_mode === "dot";
-      const command = isMac4 ? "plugin:window|set_badge_label" : "plugin:window|set_badge_count";
-      const value = isMac4 ? dockError ? "ERR" : n > 0 ? dot ? "•" : String(n) : null : n > 0 && !dot ? n : null;
+      const command = isMac5 ? "plugin:window|set_badge_label" : "plugin:window|set_badge_count";
+      const value = isMac5 ? dockError ? "ERR" : n > 0 ? dot ? "•" : String(n) : null : n > 0 && !dot ? n : null;
       invoke(command, { value })?.catch?.(() => diag("badge.set", "badge update failed"));
       invoke("plugin:event|emit", { event: "chatpane:unread", payload: n })?.catch?.(
         () => diag("badge.emit", "chatpane:unread emit failed")
@@ -18809,7 +19171,7 @@ ${text2}`)) {
       );
       const ready2 = conv ? conversations.ready : document.readyState === "complete" && (document.title || "").trim().length > 0;
       if (n === null || n === 0 && !ready2) {
-        if (isMac4 && rateLimitRemainingMs() > 0) setBadge(last ?? 0, force);
+        if (isMac5 && rateLimitRemainingMs() > 0) setBadge(last ?? 0, force);
         else if (last !== null) markUnread(last);
         return;
       }
@@ -19083,6 +19445,7 @@ ${text2}`)) {
     initFeature("function-keys", initFunctionKeys);
     initFeature("shortcut-registry", initShortcutRegistry);
     initFeature("link-handling", initLinkHandling);
+    initFeature("ime-clicks", initImeClicks);
     initFeature("context-menu", initContextMenu);
     initFeature("download-anchors", initDownloadAnchors);
     initFeature("spellcheck", initSpellcheck);
@@ -19114,6 +19477,7 @@ ${text2}`)) {
     initFeature("theme-marks", initThemeMarks);
     initFeature("message-marks", initMessageMarks);
     initFeature("list-row-marks", initListRowMarks);
+    initFeature("open-chats", initOpenChats);
     initFeature("system-emoji", initSystemEmoji);
     initFeature("media-permissions", initMediaPermissionWarning);
     initFeature("linux-call-notice", initLinuxCallNotice);

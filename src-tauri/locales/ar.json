@@ -775,6 +775,7 @@
   "page.window.maximize": "تكبير",
   "page.window.restore": "استعادة",
   "page.window.close": "إغلاق",
+  "page.chat_list_toggle": "إظهار قائمة الدردشات أو إخفاؤها",
   "page.thread.open_first": "افتح محادثة أولًا",
   "page.download.saved": "تم حفظ التنزيل",
   "page.download.saved_to_downloads": "تم الحفظ في «التنزيلات»",

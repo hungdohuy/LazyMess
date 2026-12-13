@@ -1,0 +1,533 @@
+/* Chatpane theme
+   name: mIRC style
+   author: hungdohuy
+   preview: #d4d0c8 #d4d0c8 #ffffff #9c009c #00007f
+*/
+
+/* Messenger dressed as mIRC, the Windows IRC client, in its classic look: grey
+   Windows 98 chrome with bevelled edges, the chat list as mIRC's switchbar
+   (names only, the open chat in navy, unread ones in red), and the chat as a
+   channel window: every line "[14:32] <nick> text" in a fixed-width font, no
+   bubbles, and dates as "***" lines in green. Light is mIRC's default white
+   window; dark is a black window in mIRC's own colours, as many users set it.
+
+   Colours come from mIRC's standard 16-colour palette and the Windows 98
+   system colours. Sizes and spacing are UNMEASURED: worked out from how mIRC
+   looks, not measured in it. No mIRC logo or icon is drawn.
+   Fixedsys is named, not bundled. Not affiliated with mIRC Co. Ltd.
+
+   The line layout follows Chatpane's Terminal themes (ported from fMess, MIT,
+   notice in themes/LICENSE-fmess). */
+
+:root {
+  /* mIRC's chat font, then the closest fixed-width fonts each system has. */
+  --m-mono: Fixedsys, "Fixedsys Excelsior 3.01", Consolas, "Lucida Console", Menlo, "DejaVu Sans Mono", monospace;
+  /* Windows 98's interface font. */
+  --m-ui: "MS Sans Serif", Tahoma, Verdana, "Segoe UI", system-ui, sans-serif;
+
+  --chatpane-wash: #d4d0c8;
+  --chatpane-page: #d4d0c8;
+  --chatpane-chat: #ffffff;
+  --chatpane-field: #ffffff;
+  --chatpane-hover: rgba(0, 0, 128, 0.08);
+  --chatpane-line: #808080;
+  --chatpane-text: #000000;
+  --chatpane-text-2: #4a4a4a;
+  --chatpane-icon: #000000;
+  --chatpane-brand: #000080;
+  --chatpane-brand-soft: #b9bfdf;
+  --chatpane-brand-soft-text: #000080;
+  --chatpane-out: transparent;
+  --chatpane-in: transparent;
+  --chatpane-in-text: #000000;
+  --chatpane-selection: rgba(0, 0, 128, 0.3);
+
+  /* Windows 98's bevels: highlight, light, shadow, dark shadow. */
+  --m-hi: #ffffff;
+  --m-light: #dfdfdf;
+  --m-shadow: #808080;
+  --m-dark: #404040;
+  --m-face: #d4d0c8;
+  /* The selected item: Windows' navy with white text. */
+  --m-sel-bg: #000080;
+  --m-sel-fg: #ffffff;
+  /* mIRC palette: your nick purple (6), theirs navy (2), the time grey (14),
+     "***" lines green (3), unread chats red (4, darkened for the grey). */
+  --m-me: #9c009c;
+  --m-them: #00007f;
+  --m-time: #7f7f7f;
+  --m-event: #009300;
+  --m-unread: #c00000;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chatpane-wash: #202020;
+    --chatpane-page: #2d2d2d;
+    --chatpane-chat: #000000;
+    --chatpane-field: #000000;
+    --chatpane-hover: rgba(255, 255, 255, 0.07);
+    --chatpane-line: #5a5a5a;
+    --chatpane-text: #d2d2d2;
+    --chatpane-text-2: #9a9a9a;
+    --chatpane-icon: #d2d2d2;
+    --chatpane-brand: #4a8cff;
+    --chatpane-brand-soft: #24305a;
+    --chatpane-brand-soft-text: #c8d4ff;
+    --chatpane-in-text: #d2d2d2;
+    --chatpane-selection: rgba(74, 140, 255, 0.35);
+
+    --m-hi: #5a5a5a;
+    --m-light: #404040;
+    --m-shadow: #1a1a1a;
+    --m-dark: #000000;
+    --m-face: #2d2d2d;
+    --m-sel-bg: #000080;
+    --m-sel-fg: #ffffff;
+    /* On black, mIRC's bright colours: pink (13), cyan (11), light green (9),
+       and a softened red (4). */
+    --m-me: #ff66ff;
+    --m-them: #3fd0ff;
+    --m-time: #7f7f7f;
+    --m-event: #33d633;
+    --m-unread: #ff5050;
+  }
+}
+
+/* Bevels, raised and sunken, as Windows 98 draws them. */
+:root {
+  --m-raised: inset -1px -1px 0 var(--m-dark), inset 1px 1px 0 var(--m-hi), inset -2px -2px 0 var(--m-shadow), inset 2px 2px 0 var(--m-light);
+  --m-sunken: inset 1px 1px 0 var(--m-shadow), inset -1px -1px 0 var(--m-hi), inset 2px 2px 0 var(--m-dark), inset -2px -2px 0 var(--m-light);
+}
+
+/* Messenger's variables the tokens don't set as mIRC does, on the page, each
+   chat's colour host and the islands that match the mode. The doubled
+   selectors outrank Chatpane's token mapping, which comes after the theme.
+   Your text is the main text; no bubbles, square everything. */
+:root:root,
+[style*="--chat-outgoing-message-bubble-background-color"][style*="--chat-outgoing-message-bubble-background-color"] {
+  --chat-message-text-color: var(--chatpane-text) !important;
+  --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+  --chat-bubble-border-radius: 0 !important;
+  --chat-bubble-padding-vertical: 0 !important;
+  --chat-bubble-padding-horizontal: 0 !important;
+  --chat-scrollbar-thumb-color: var(--m-shadow) !important;
+  --mwp-message-row-background: transparent !important;
+  --mwp-header-background-color: transparent !important;
+  --mwp-header-button-color: var(--chatpane-icon) !important;
+  --chat-composer-background-color: transparent !important;
+  --chat-composer-input-background-color: transparent !important;
+  --chat-composer-button-color: var(--chatpane-icon) !important;
+  --reaction-pill-background-color: var(--m-face) !important;
+}
+@media (prefers-color-scheme: light) {
+  .__fb-light-mode.__fb-light-mode {
+    --chat-message-text-color: var(--chatpane-text) !important;
+    --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+    --chat-bubble-border-radius: 0 !important;
+    --chat-bubble-padding-vertical: 0 !important;
+    --chat-bubble-padding-horizontal: 0 !important;
+    --chat-scrollbar-thumb-color: var(--m-shadow) !important;
+    --mwp-message-row-background: transparent !important;
+    --mwp-header-background-color: transparent !important;
+    --mwp-header-button-color: var(--chatpane-icon) !important;
+    --chat-composer-background-color: transparent !important;
+    --chat-composer-input-background-color: transparent !important;
+    --chat-composer-button-color: var(--chatpane-icon) !important;
+    --reaction-pill-background-color: var(--m-face) !important;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .__fb-dark-mode.__fb-dark-mode {
+    --chat-message-text-color: var(--chatpane-text) !important;
+    --chat-outgoing-message-text-color: var(--chatpane-text) !important;
+    --chat-bubble-border-radius: 0 !important;
+    --chat-bubble-padding-vertical: 0 !important;
+    --chat-bubble-padding-horizontal: 0 !important;
+    --chat-scrollbar-thumb-color: var(--m-shadow) !important;
+    --mwp-message-row-background: transparent !important;
+    --mwp-header-background-color: transparent !important;
+    --mwp-header-button-color: var(--chatpane-icon) !important;
+    --chat-composer-background-color: transparent !important;
+    --chat-composer-input-background-color: transparent !important;
+    --chat-composer-button-color: var(--chatpane-icon) !important;
+    --reaction-pill-background-color: var(--m-face) !important;
+  }
+}
+
+/* Type: the interface in Windows 98's font, the chat in the fixed-width one.
+   A message font chosen in Settings is more specific and still wins in the
+   chat. */
+html[data-chatpane-chats] [data-chatpane-list],
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] {
+  font-family: var(--m-ui) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] [dir="auto"],
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"],
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer"] [role="textbox"] {
+  font-family: var(--m-mono) !important;
+}
+
+/* The switchbar: the chat list on the window's grey, names only, one line
+   each. */
+html[data-chatpane-chats] [data-chatpane-list] {
+  background: var(--m-face) !important;
+  box-shadow: inset -1px 0 0 var(--m-shadow) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] h1,
+html[data-chatpane-chats] [data-chatpane-list] h1 span {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] :is([data-chatpane-ui="list-menu"], a[href="/messages/new/"]) {
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: var(--m-raised) !important;
+}
+/* The search: a sunken white field. */
+html[data-chatpane-chats] [data-chatpane-list] label:has(> input[type="search"]) {
+  height: 26px !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: var(--chatpane-field) !important;
+  box-shadow: var(--m-sunken) !important;
+}
+/* The filters as Windows buttons; the open one pressed in. */
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"] {
+  height: 24px !important;
+  box-sizing: border-box !important;
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: var(--m-raised) !important;
+  --primary-deemphasized-button-text: var(--chatpane-text) !important;
+  --primary-text: var(--chatpane-text) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"][aria-selected="true"] {
+  box-shadow: var(--m-sunken) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="tab"] span {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+}
+
+/* The rows: a name each, no pictures, the open chat in navy. */
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] {
+  padding-inline: 4px !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] {
+  position: relative !important;
+  border-radius: 0 !important;
+  --m-row: 1;
+  --hover-overlay: transparent !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] > div {
+  min-height: 26px !important;
+  margin: 0 !important;
+  --x-paddingBlock: 3px !important;
+  --x-paddingInline: 8px !important;
+  padding: 3px 8px !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] > div > div > div:first-child {
+  display: none !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] > div > div > div:nth-child(2) > div {
+  padding: 0 !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:hover {
+  background: var(--chatpane-hover) !important;
+}
+/* Unread chats: mIRC's switchbar shows them in red. Messenger's unread dot
+   is the row's only button. */
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:has([role="button"]) {
+  --primary-text: var(--m-unread) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"],
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"]:hover {
+  background: var(--m-sel-bg) !important;
+  --primary-text: var(--m-sel-fg) !important;
+  --secondary-text: var(--m-sel-fg) !important;
+  --primary-icon: var(--m-sel-fg) !important;
+  --accent: var(--m-sel-fg) !important;
+}
+@container style(--m-row: 1) {
+  span[dir="auto"] {
+    font-size: 12px !important;
+    line-height: 16px !important;
+  }
+  div > span[dir="auto"]:first-child,
+  div > span[dir="auto"]:first-child span {
+    font-size: 13px !important;
+    line-height: 18px !important;
+  }
+  /* Just the name: no line 2 (the latest message and its time). */
+  div[style*="height: 8px"],
+  div[style*="height: 8px"] + div {
+    display: none !important;
+  }
+}
+/* Hide Names & Avatars finds a row's name to the right of its picture;
+   without pictures the name starts at the row's edge, so it is blurred here
+   as Chatpane blurs names. */
+html[data-chatpane-chats][data-chatpane-hide-names] [data-chatpane-list] [role="row"] a[role="link"] span[dir="auto"] {
+  filter: blur(6px) !important;
+}
+
+/* The chat header: the channel window's grey bar, a bevel under it. */
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] {
+  background: var(--m-face) !important;
+  border-bottom: 0 !important;
+  box-shadow: inset 0 -1px 0 var(--m-shadow), inset 0 -2px 0 var(--m-light) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3) span {
+  font-size: 13px !important;
+  font-weight: 700 !important;
+}
+html[data-chatpane-chats] [role="main"] :is([data-chatpane-ui="audio-call"], [data-chatpane-ui="video-call"], [data-chatpane-ui="info"]) {
+  border-radius: 0 !important;
+}
+
+/* The channel window. */
+html[data-chatpane-chats] [role="main"] [data-mw-file-dropzone][data-mw-file-dropzone] {
+  background: var(--chatpane-chat) !important;
+  --messenger-card-background: transparent !important;
+}
+html[data-chatpane-chats] [role="main"] [data-mw-file-dropzone] [style*="background-image"]:has([role="log"]) {
+  background: transparent !important;
+}
+
+/* Lines: "[14:32] <nick> text". Every row starts at the same place, after a
+   column for the time and one for the nicks (right-aligned). Unlike a
+   terminal, mIRC names every line. The columns take up to 220px, less in a
+   chat narrower than 550px (cqw: hundredths of the log's width). */
+html[data-chatpane-chats] [role="main"] [role="log"] {
+  container-type: inline-size;
+  --m-gutter: clamp(120px, 40cqw, 220px);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > :is([role="presentation"], div:not([role])) {
+  /* Moved with a margin, not padding: Messenger places a reply's quote and
+     the reaction pills from the row's edge. */
+  position: relative !important;
+  margin-left: var(--m-gutter) !important;
+  width: calc(100% - var(--m-gutter)) !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"] {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+/* Their nick, or yours. Hide Names & Avatars takes both off the page, and
+   with them the nicks here. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="them"][data-chatpane-sender-name]::before,
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]::before {
+  content: "<" attr(data-chatpane-sender-name) ">";
+  position: absolute;
+  left: 64px;
+  top: 1px;
+  width: calc(var(--m-gutter) - 72px);
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--m-them);
+  font: 13px/18px var(--m-mono);
+  pointer-events: none;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]::before {
+  content: "<" var(--chatpane-me-handle) ">";
+  color: var(--m-me);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-time]::after {
+  content: "[" attr(data-chatpane-time) "]";
+  position: absolute;
+  left: 8px;
+  top: 1px;
+  color: var(--m-time);
+  font: 12px/18px var(--m-mono);
+  pointer-events: none;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] {
+  position: relative !important;
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+/* A line with reactions leaves room under it for their pills. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-reactions] {
+  padding-bottom: 18px !important;
+}
+/* Your rows: Messenger lays them out reversed, at the right; here they are
+   turned back to the left. Their first column is the read receipts'. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"]:has(> [role="presentation"]:first-child > [role="presentation"] > [role="none"]) {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  --m-own: 1;
+}
+@container style(--m-own: 1) {
+  html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:first-child {
+    order: 1;
+  }
+  [role="presentation"] {
+    align-items: flex-start !important;
+  }
+}
+/* No pictures beside lines: the nick says who. Their rows' first column is
+   the picture's; yours is the read receipt's, which stays. */
+@container not style(--m-own: 1) {
+  html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:first-child {
+    display: none !important;
+  }
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] [role="presentation"] {
+  border-radius: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] [dir="auto"] {
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] a {
+  color: var(--chatpane-brand) !important;
+  text-decoration: underline !important;
+}
+/* The headings over groups of messages: each line has its nick, so they are
+   for screen readers only. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] h4 {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+}
+
+/* Dates: an event line, "*** date", in mIRC's green, reaching back over the
+   time and nick columns. */
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] {
+  margin: 0 0 0 calc(-1 * var(--m-gutter)) !important;
+  padding: 6px 0 !important;
+  background: transparent !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span {
+  display: inline-block !important;
+  padding: 0 !important;
+  background: transparent !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 18px !important;
+  white-space: nowrap !important;
+  color: var(--m-event) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span::before {
+  content: "*** ";
+}
+
+/* A reply's quote, over the reply, at the start of the line like the text:
+   dim, with a bar before it. Messenger tucks it under the reply's bubble and
+   lays yours out from the right. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) {
+  height: auto !important;
+  max-height: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] {
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  margin: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] > [role="presentation"] {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) > [role="presentation"] > [role="presentation"]:first-child {
+  order: 1;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) [role="button"] {
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: inset 2px 0 0 var(--m-time) !important;
+  padding-left: 8px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > div:not([role]) [role="button"] :is(div, span) {
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--m-time) !important;
+}
+
+/* Reactions under a line: small raised boxes, 8px lower than Messenger puts
+   them, clear of the text. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="button"] > span > div[role="none"]:has(> div > div > span > img) {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: var(--m-raised) !important;
+  translate: 0 8px;
+}
+
+/* A message's hover actions float over the line at its right, a raised grey
+   box, so hovering doesn't move the lines. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="toolbar"] {
+  position: static !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:has(> [role="presentation"] > [role="toolbar"]) {
+  position: static !important;
+}
+html[data-chatpane-chats] [role="main"] [role="toolbar"] > [role="presentation"] > [role="presentation"]:has([role="button"]) {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 50% !important;
+  translate: 0 -50%;
+  left: auto !important;
+  right: 8px !important;
+  flex-direction: row !important;
+  width: max-content !important;
+  max-width: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  align-items: center !important;
+  padding: 2px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: var(--m-raised) !important;
+}
+
+/* The editbox: a sunken field across the bottom on the window's grey; the
+   buttons square, the send button raised. */
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]) {
+  background: var(--m-face) !important;
+  box-shadow: inset 0 1px 0 var(--m-hi) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer-field"] {
+  border-radius: 0 !important;
+  background: var(--chatpane-field) !important;
+  box-shadow: var(--m-sunken) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer"] [role="textbox"] {
+  font-size: 13px !important;
+  line-height: 18px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer-tools"] [role="button"],
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer"] [data-chatpane-ui="emoji"] {
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer"] :is([data-chatpane-ui="like"], [data-chatpane-ui="send"]) {
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: var(--m-raised) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer-bar"] {
+  border-radius: 0 !important;
+  background: var(--m-face) !important;
+  box-shadow: inset 2px 0 0 var(--m-sel-bg) !important;
+}
+
+/* The details beside the chat: the window's grey. */
+html[data-chatpane-chats] [data-chatpane-chat-row] > :nth-child(2) {
+  --messenger-card-background: var(--m-face) !important;
+  background: var(--m-face) !important;
+}

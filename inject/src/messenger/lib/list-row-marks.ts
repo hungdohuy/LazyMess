@@ -2,10 +2,12 @@
 // What layout themes show on each chat-list row that Messenger draws its own
 // way: how many messages are unread (WhatsApp's green count, where Messenger
 // draws a dot) and when the chat was last active (Messages' "9:41",
-// "Yesterday", where Messenger says "1h"). Both come from Messenger's
-// database, never from the row's text.
+// "Yesterday", where Messenger says "1h"), and whether the chat is a group
+// (a folder in an explorer-style list, where Messenger draws only faces).
+// All come from Messenger's database, never from the row's text.
 
 import { exportHistory } from "./conversation-export";
+import { type ChatKind, chatKind, type ThreadTypes } from "./message-marks";
 import { type Load, readMessengerDatabase } from "./messenger-db";
 import { messengerMillis, pageId } from "./page-notifications";
 
@@ -18,6 +20,8 @@ export interface RowState {
   unread: number | null | false;
   /** The chat's last activity, in milliseconds since 1970. */
   activity: number | null;
+  /** One-to-one or a group, by Messenger's own thread types; null for neither. */
+  kind: ChatKind | null;
 }
 
 /** A message as counting needs it. */
@@ -182,6 +186,12 @@ export function readRowStates(
         throw new Error("Messenger thread APIs changed");
       }
       const q = load("ReQL") as Queries;
+      // Without Messenger's thread-type tests the kinds are unknown, and the
+      // rest still reads.
+      let types: ThreadTypes | null = null;
+      try {
+        types = (load("LSMessagingThreadTypeUtil") as ThreadTypes | undefined) ?? null;
+      } catch {}
       const states = new Map<string, RowState>();
       for (const id of ids) {
         if (!/^\d+$/.test(id)) continue;
@@ -189,6 +199,7 @@ export function readRowStates(
         const thread = (await db.tables.threads.get(key)) as {
           lastActivityTimestampMs?: unknown;
           lastReadWatermarkTimestampMs?: unknown;
+          threadType?: unknown;
         } | null;
         if (!thread || typeof thread !== "object") continue;
         const activity = messengerMillis(thread.lastActivityTimestampMs, load) || null;
@@ -229,7 +240,7 @@ export function readRowStates(
             whole,
           );
         }
-        states.set(id, { unread, activity });
+        states.set(id, { unread, activity, kind: chatKind(thread.threadType, types) });
       }
       return states;
     },

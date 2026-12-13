@@ -1,0 +1,45 @@
+/* Chatpane theme
+   name: Neovim
+   author: hungdohuy
+   mode: dark
+   preview: #07080d #07080d #14161b #b3f6c0 #2c2e33
+*/
+{{include:base.css}}
+/* Neovim, in its default dark colour scheme (0.10 and later): the terminal
+   layout with Neovim's greys and pastels, numbered lines, the chat list as
+   a file explorer, syntax colours, the open chat as the cursor line, dates
+   as folds, a status line over the message box showing NORMAL or
+   INSERT, the message box as the command line (":"), and send as ":w".
+   Colours are the NvimDark and NvimLight palette; spacing is UNMEASURED. No
+   Neovim logo is drawn. Not affiliated with the Neovim project. */
+:root {
+  --t-bg: #14161b;
+  --t-bg-2: #07080d;
+  --t-fg: #e0e2ea;
+  /* Your messages: strings. */
+  --t-cmd: #b3f6c0;
+  --t-dim: #9b9ea4;
+  --t-prompt: #b3f6c0;
+  --t-accent: #a6dbff;
+  --t-name: #8cf8f7;
+  --t-warn: #fce094;
+  --t-cursor: #e0e2ea;
+  --t-line: #2c2e33;
+  --t-hover: #ffffff0d;
+  --t-hl: #4f5258;
+  --t-selection: #4f5258;
+  --t-sel-bg: #e0e2ea;
+  --t-sel-fg: #07080d;
+  --t-shadow: #000000;
+  /* StatusLine: Neovim's light bar with dark text. */
+  --n-status-bg: #c4c6cd;
+  --n-status-fg: #14161b;
+  --n-status-h: 22px;
+  /* LineNr, the time beside it, the explorer, keywords. */
+  --n-linenr: #4f5258;
+  --n-time: #9b9ea4;
+  --n-sidebar: #0e1015;
+  --n-keyword: #ffcaff;
+}
+
+{{include:editor.css}}

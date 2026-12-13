@@ -763,6 +763,7 @@
   "page.window.maximize": "Μεγιστοποίηση",
   "page.window.restore": "Επαναφορά",
   "page.window.close": "Κλείσιμο",
+  "page.chat_list_toggle": "Εμφάνιση ή απόκρυψη της λίστας συνομιλιών",
   "page.thread.open_first": "Άνοιξε πρώτα μια συνομιλία",
   "page.download.saved": "Η λήψη αποθηκεύτηκε",
   "page.download.saved_to_downloads": "Αποθηκεύτηκε στις Λήψεις",

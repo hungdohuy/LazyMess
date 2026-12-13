@@ -760,6 +760,7 @@
   "page.window.maximize": "အကြီးချဲ့ရန်",
   "page.window.restore": "မူလအရွယ် ပြန်ထားရန်",
   "page.window.close": "ပိတ်ရန်",
+  "page.chat_list_toggle": "ချတ်စာရင်းကို ပြရန် သို့မဟုတ် ဝှက်ရန်",
   "page.thread.open_first": "စကားဝိုင်းတစ်ခုကို အရင်ဖွင့်ပါ",
   "page.download.saved": "ဒေါင်းလုဒ် သိမ်းပြီးပါပြီ",
   "page.download.saved_to_downloads": "Downloads ထဲ သိမ်းပြီးပါပြီ",
