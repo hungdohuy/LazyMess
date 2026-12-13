@@ -44,6 +44,8 @@ import {
   type ThreadTypes,
 } from "../lib/message-marks";
 import { readMessengerDatabase } from "../lib/messenger-db";
+import { nicknameMode, showNicknames } from "../lib/nicknames";
+import { readConversationNotificationNames } from "../lib/notification-names";
 import { messengerMillis, pageId } from "../lib/page-notifications";
 import { accountId, threadIdFromHref } from "../lib/threads";
 
@@ -123,6 +125,34 @@ export function initMessageMarks() {
   let reading = false;
   const names = new Map<string, string>();
   const namesAsked = new Set<string>();
+  // The open chat's nicknames by person, read once per chat, shown where
+  // Settings' Nicknames choice shows them (as the chat list does).
+  let nicknames = new Map<string, string>();
+  let nicknamesThread: string | null = null;
+  let nicknamesGroup: boolean | undefined;
+  const showingNicknames = () =>
+    nicknames.size > 0 && showNicknames(nicknameMode(window.__CHATPANE_SETTINGS__), nicknamesGroup);
+  /** Contact names, with nicknames over them where they show. */
+  const shownNames = (): ReadonlyMap<string, string> => {
+    if (!showingNicknames()) return names;
+    const shown = new Map(names);
+    for (const [id, nickname] of nicknames) shown.set(id, nickname);
+    return shown;
+  };
+  const readNicknames = async (id: string, load: Load) => {
+    const read = await readConversationNotificationNames(id, load, 2000);
+    if (thread !== id) return;
+    const found = new Map<string, string>();
+    if (read) {
+      nicknamesGroup = read.isGroup;
+      for (const person of read.participants) {
+        const nickname = person.nickname.trim();
+        if (person.id && nickname && !VAULTED.test(nickname)) found.set(person.id, nickname);
+      }
+    }
+    nicknames = found;
+    schedule();
+  };
   let me: {
     id: string | null;
     name: string | null;
@@ -571,6 +601,9 @@ export function initMessageMarks() {
       readAt = 0;
       kind = null;
       kindAsked = false;
+      nicknames = new Map();
+      nicknamesThread = null;
+      nicknamesGroup = undefined;
       unwatchThread();
     }
     showKind();
@@ -579,14 +612,18 @@ export function initMessageMarks() {
     const rows = elements.map(readRow);
     const marks = messageMarks(rows, {
       me: me.id,
-      meName: me.name,
+      meName: (showingNicknames() && me.id ? nicknames.get(me.id) : undefined) ?? me.name,
       sent,
-      names,
+      names: shownNames(),
       receipts,
       missing,
     });
     elements.forEach((element, at) => apply(element, marks[at] ?? null));
     if (!id || !load) return;
+    if (nicknamesThread !== id) {
+      nicknamesThread = id;
+      readNicknames(id, load).catch(() => {});
+    }
     if (!kindAsked) {
       kindAsked = true;
       readThread(id, load).catch(() => {});
@@ -660,6 +697,8 @@ export function initMessageMarks() {
     }
   };
   setInterval(watch, 1000);
+  // Settings' Nicknames choice changed: the names follow.
+  window.addEventListener("chatpane:settings", () => schedule());
   // A chat just opened (a click, or Facebook changing the address) is
   // looked for at once and a few times shortly after, so its marks don't
   // wait for the next second's look.

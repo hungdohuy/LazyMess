@@ -51,6 +51,7 @@ setting_changes! {
     ColorTheme => color_theme: String,
     AccentColor => accent_color: String,
     MessageFont => message_font: String,
+    AppFont => app_font: String,
     TranslucentWindow => translucent_window: bool,
     WindowEffect => window_effect: WindowEffect,
     AppIcon => app_icon: String,

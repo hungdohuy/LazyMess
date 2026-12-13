@@ -169,8 +169,12 @@ pub(crate) struct Settings {
     pub(crate) color_theme: String,
     /// Accent color as "#rrggbb", or empty to use the theme's own accent.
     pub(crate) accent_color: String,
-    /// Font family for messages and the conversation list; empty = default.
+    /// Font family for messages and the message box; empty follows the app
+    /// font, else the theme's.
     pub(crate) message_font: String,
+    /// Font family for the whole window, over the theme's; empty follows the
+    /// theme.
+    pub(crate) app_font: String,
     /// Let the desktop show through Messenger windows while the theme has a
     /// translucent design (see backdrop.rs). Off by default.
     pub(crate) translucent_window: bool,
@@ -350,6 +354,9 @@ impl Settings {
         if self.message_font.len() > 100 || self.message_font.chars().any(char::is_control) {
             self.message_font = String::new();
         }
+        if self.app_font.len() > 100 || self.app_font.chars().any(char::is_control) {
+            self.app_font = String::new();
+        }
         if self.app_icon_style.is_some() || self.app_icon_variant.is_some() {
             (self.app_icon, self.app_icon_dark) = crate::app_icon::migrate_style_and_variant(
                 self.app_icon_style.take().as_deref(),
@@ -414,6 +421,7 @@ impl Default for Settings {
             color_theme: crate::themes::DEFAULT_THEME.into(),
             accent_color: String::new(),
             message_font: String::new(),
+            app_font: String::new(),
             translucent_window: false,
             window_effect: WindowEffect::default(),
             app_icon: crate::app_icon::DEFAULT_APP_ICON.into(),
@@ -1619,8 +1627,16 @@ mod tests {
         assert_eq!(s.focus_composer_on_return, new.focus_composer_on_return);
         assert_eq!(s.notifications_paused_until, None);
         assert_eq!(
-            (s.accent_color.as_str(), s.message_font.as_str()),
-            (new.accent_color.as_str(), new.message_font.as_str())
+            (
+                s.accent_color.as_str(),
+                s.message_font.as_str(),
+                s.app_font.as_str()
+            ),
+            (
+                new.accent_color.as_str(),
+                new.message_font.as_str(),
+                new.app_font.as_str()
+            )
         );
         assert_eq!(
             (s.app_icon.as_str(), s.app_icon_dark.as_str()),

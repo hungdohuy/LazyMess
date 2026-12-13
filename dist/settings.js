@@ -674,7 +674,7 @@
       icon: ICONS.appearance,
       cards: [
         "theme_section",
-        ["accent", "font", "system_emoji"],
+        ["accent", "app_font", "font", "system_emoji"],
         ["zoom", "nickname_scope"],
         "app_icon"
       ]
@@ -1960,12 +1960,26 @@
     );
     return box;
   }
+  function appFontPicker() {
+    return fontRow(
+      "app_font",
+      settingsText("settings.appearance.app_font.label"),
+      settingsText("settings.appearance.app_font.hint")
+    );
+  }
   function fontPicker() {
+    return fontRow(
+      "message_font",
+      settingsText("settings.appearance.font.label"),
+      settingsText("settings.appearance.font.hint")
+    );
+  }
+  function fontRow(key, label, hint) {
     const box = el("label", "row");
     const select = document.createElement("select");
-    select.setAttribute("aria-label", settingsText("settings.appearance.font.label"));
-    const current2 = settings.message_font || "";
-    const options = [["", settingsText("settings.appearance.font.default")]];
+    select.setAttribute("aria-label", label);
+    const current2 = settings[key] || "";
+    const options = [["", settingsText("settings.appearance.font.follow_theme")]];
     for (const family of fonts || []) options.push([family, family]);
     if (current2 && !(fonts || []).includes(current2)) options.push([current2, current2]);
     for (const [value, text2] of options) {
@@ -1982,11 +1996,8 @@
         render();
       }).catch((e) => console.error(e));
     }
-    select.onchange = () => persist({ key: "message_font", value: select.value });
-    box.append(
-      rowText(settingsText("settings.appearance.font.label"), settingsText("settings.appearance.font.hint")),
-      select
-    );
+    select.onchange = () => persist({ key, value: select.value });
+    box.append(rowText(label, hint), select);
     return box;
   }
   var APP_ICONS = [
@@ -2663,6 +2674,7 @@
     theme_section: themeSection,
     app_icon: appIconSection,
     accent: accentPicker,
+    app_font: appFontPicker,
     font: fontPicker,
     zoom: zoomRow,
     badge_mode: badgeModeRow,

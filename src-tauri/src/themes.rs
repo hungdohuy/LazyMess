@@ -995,15 +995,40 @@ fn accent_css(accent: &str) -> String {
 /// Font names come from Settings, but quote them defensively anyway.
 /// The message font: the messages of the open conversation and the message
 /// box, not the chat list, headers or menus.
-fn font_css(font: &str) -> String {
+/// `font` quoted for CSS, or None when it is empty or unsafe.
+fn quoted_font(font: &str) -> Option<String> {
     let font = font.trim();
     if font.is_empty() || font.len() > 100 || font.chars().any(char::is_control) {
-        return String::new();
+        return None;
     }
-    let quoted = font.replace('\\', "\\\\").replace('"', "\\\"");
-    format!(
-        "[role=\"main\"] :is([role=\"log\"], [contenteditable=\"true\"][role=\"textbox\"]) :is(div, span, a, p, li),\n[role=\"main\"] [contenteditable=\"true\"][role=\"textbox\"] {{\n  font-family: \"{quoted}\", -apple-system, \"Segoe UI\", system-ui, sans-serif !important;\n}}\n"
-    )
+    Some(font.replace('\\', "\\\\").replace('"', "\\\""))
+}
+
+/// The CSS for Settings' fonts. Both win over any theme's font: the selectors
+/// carry IDs no page element has (`#chatpane-nest`), which outrank a theme's
+/// catch-all rules. The app font covers the whole window, decorations
+/// included, and becomes the Terminal themes' `--t-mono`; it leaves system
+/// emoji and the Windows caption glyphs their own fonts. The message font,
+/// more specific still, covers messages and the message box.
+fn font_css(app: &str, message: &str) -> String {
+    const FALLBACK: &str = "-apple-system, \"Segoe UI\", system-ui, sans-serif";
+    let mut css = String::new();
+    if let Some(app) = quoted_font(app) {
+        let boost = "html:not(#chatpane-nest#chatpane-nest#chatpane-nest)";
+        let skip = ":not([data-chatpane-system-emoji-glyph], #chatpane-window-controls span)";
+        css.push_str(&format!(
+            ":root {{\n  --chatpane-app-font: \"{app}\", {FALLBACK};\n  --t-mono: var(--chatpane-app-font);\n}}\n\
+             {boost} body,\n{boost} body *{skip},\n{boost} body *{skip}::before,\n{boost} body *{skip}::after {{\n  font-family: var(--chatpane-app-font) !important;\n}}\n"
+        ));
+    }
+    if let Some(message) = quoted_font(message) {
+        let boost =
+            "html:not(#chatpane-nest#chatpane-nest#chatpane-nest#chatpane-nest#chatpane-nest)";
+        css.push_str(&format!(
+            "{boost} [role=\"main\"] :is([role=\"log\"], [contenteditable=\"true\"][role=\"textbox\"]) :is(div, span, a, p, li),\n{boost} [role=\"main\"] [contenteditable=\"true\"][role=\"textbox\"] {{\n  font-family: \"{message}\", {FALLBACK} !important;\n}}\n"
+        ));
+    }
+    css
 }
 
 #[derive(Debug, Serialize, PartialEq)]
@@ -1026,7 +1051,7 @@ fn appearance_payload(
     AppearancePayload {
         theme: theme.map(page_theme_css).unwrap_or_default(),
         accent: accent_css(&s.accent_color),
-        font: font_css(&s.message_font),
+        font: font_css(&s.app_font, &s.message_font),
         translucent,
         hooks: theme.is_some_and(uses_hooks),
     }
@@ -1843,9 +1868,26 @@ mod tests {
         assert!(accent.contains("--chatpane-out-text: #ffffff"));
         assert!(accent_css("#0f9d9a").contains("--chatpane-out-text: #000000"));
 
-        assert!(font_css("").is_empty());
-        assert!(font_css("Bad\nFont").is_empty());
-        assert!(font_css("A \"quoted\" font").contains(r#""A \"quoted\" font""#));
+        assert!(font_css("", "").is_empty());
+        assert!(font_css("Bad\nFont", "Bad\nFont").is_empty());
+        assert!(font_css("", "A \"quoted\" font").contains(r#""A \"quoted\" font""#));
+        // The app font reaches the whole window, over the theme's.
+        let app = font_css("Fira Code", "");
+        assert!(app.contains("--chatpane-app-font: \"Fira Code\""));
+        assert!(app.contains("--t-mono: var(--chatpane-app-font)"));
+        assert!(app.contains(
+            "body *:not([data-chatpane-system-emoji-glyph], #chatpane-window-controls span)::before"
+        ));
+        assert!(!app.contains("[role=\"log\"]"));
+        // The message font's rules are more specific than the app font's.
+        let both = font_css("Fira Code", "Iosevka");
+        let ids = |rule: &str| rule.matches("#chatpane-nest").count();
+        let message_rule = both
+            .lines()
+            .find(|line| line.contains("Iosevka") || line.contains("[role=\"log\"]"))
+            .unwrap();
+        let app_rule = both.lines().find(|line| line.contains("body *")).unwrap();
+        assert!(ids(message_rule) > ids(app_rule) + 1);
     }
 
     #[test]

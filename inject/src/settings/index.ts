@@ -257,7 +257,7 @@ const TABS: Tab[] = [
     icon: ICONS.appearance,
     cards: [
       "theme_section",
-      ["accent", "font", "system_emoji"],
+      ["accent", "app_font", "font", "system_emoji"],
       ["zoom", "nickname_scope"],
       "app_icon",
     ],
@@ -1783,12 +1783,30 @@ function accentPicker() {
   return box;
 }
 
+// A font row: the first choice, empty, follows the theme (the message font
+// follows the app font first).
+function appFontPicker() {
+  return fontRow(
+    "app_font",
+    t("settings.appearance.app_font.label"),
+    t("settings.appearance.app_font.hint"),
+  );
+}
+
 function fontPicker() {
+  return fontRow(
+    "message_font",
+    t("settings.appearance.font.label"),
+    t("settings.appearance.font.hint"),
+  );
+}
+
+function fontRow(key: "message_font" | "app_font", label: string, hint: string) {
   const box = el("label", "row");
   const select = document.createElement("select");
-  select.setAttribute("aria-label", t("settings.appearance.font.label"));
-  const current = settings.message_font || "";
-  const options: [string, string][] = [["", t("settings.appearance.font.default")]];
+  select.setAttribute("aria-label", label);
+  const current = settings[key] || "";
+  const options: [string, string][] = [["", t("settings.appearance.font.follow_theme")]];
   for (const family of fonts || []) options.push([family, family]);
   if (current && !(fonts || []).includes(current)) options.push([current, current]);
   for (const [value, text] of options) {
@@ -1807,11 +1825,8 @@ function fontPicker() {
       })
       .catch((e) => console.error(e));
   }
-  select.onchange = () => persist({ key: "message_font", value: select.value });
-  box.append(
-    rowText(t("settings.appearance.font.label"), t("settings.appearance.font.hint")),
-    select,
-  );
+  select.onchange = () => persist({ key, value: select.value });
+  box.append(rowText(label, hint), select);
   return box;
 }
 
@@ -2624,6 +2639,7 @@ const CUSTOM_ROWS = {
   theme_section: themeSection,
   app_icon: appIconSection,
   accent: accentPicker,
+  app_font: appFontPicker,
   font: fontPicker,
   zoom: zoomRow,
   badge_mode: badgeModeRow,

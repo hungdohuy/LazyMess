@@ -9861,7 +9861,7 @@ ${time}`;
       (name) => isRenderedBy(button, moduleExport(load, name), load)
     );
   }
-  var ISSUE_URL = "https://github.com/hungdohuy/macmess/issues/345";
+  var ISSUE_URL = "https://github.com/hungdohuy/LazyMess/issues/345";
   var WIDTH = 280;
   var GAP = 8;
   var inside = (rect, x, y) => x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
@@ -11232,6 +11232,30 @@ ${time}`;
     let reading = false;
     const names = /* @__PURE__ */ new Map();
     const namesAsked = /* @__PURE__ */ new Set();
+    let nicknames = /* @__PURE__ */ new Map();
+    let nicknamesThread = null;
+    let nicknamesGroup;
+    const showingNicknames = () => nicknames.size > 0 && showNicknames(nicknameMode(window.__CHATPANE_SETTINGS__), nicknamesGroup);
+    const shownNames = () => {
+      if (!showingNicknames()) return names;
+      const shown = new Map(names);
+      for (const [id, nickname] of nicknames) shown.set(id, nickname);
+      return shown;
+    };
+    const readNicknames = async (id, load) => {
+      const read = await readConversationNotificationNames(id, load, 2e3);
+      if (thread2 !== id) return;
+      const found = /* @__PURE__ */ new Map();
+      if (read) {
+        nicknamesGroup = read.isGroup;
+        for (const person of read.participants) {
+          const nickname = person.nickname.trim();
+          if (person.id && nickname && !VAULTED2.test(nickname)) found.set(person.id, nickname);
+        }
+      }
+      nicknames = found;
+      schedule();
+    };
     let me = { id: null, name: null, username: null, picture: null };
     let profileRead = false;
     let readingMe = false;
@@ -11576,6 +11600,9 @@ ${time}`;
         readAt = 0;
         kind = null;
         kindAsked = false;
+        nicknames = /* @__PURE__ */ new Map();
+        nicknamesThread = null;
+        nicknamesGroup = void 0;
         unwatchThread();
       }
       showKind();
@@ -11584,14 +11611,19 @@ ${time}`;
       const rows = elements.map(readRow2);
       const marks = messageMarks(rows, {
         me: me.id,
-        meName: me.name,
+        meName: (showingNicknames() && me.id ? nicknames.get(me.id) : void 0) ?? me.name,
         sent,
-        names,
+        names: shownNames(),
         receipts,
         missing
       });
       elements.forEach((element2, at) => apply2(element2, marks[at] ?? null));
       if (!id || !load) return;
+      if (nicknamesThread !== id) {
+        nicknamesThread = id;
+        readNicknames(id, load).catch(() => {
+        });
+      }
       if (!kindAsked) {
         kindAsked = true;
         readThread(id, load).catch(() => {
@@ -11656,6 +11688,7 @@ ${time}`;
       }
     };
     setInterval(watch, 1e3);
+    window.addEventListener("chatpane:settings", () => schedule());
     const soon = () => {
       if (!hooked()) return;
       requestAnimationFrame(watch);

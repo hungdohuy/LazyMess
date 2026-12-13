@@ -53,6 +53,19 @@
   --lv-tabs-h: 28px;
 }
 {{include:editor.css}}
+/* JetBrainsMono Nerd Font when it is installed (it isn't bundled: it is
+   large and most people who want it have it), else the bundled Source Code
+   Pro. Settings' App font and Message font still replace it. */
+:root {
+  --t-mono: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrainsMono Nerd Font Mono", "JetBrainsMono NFM", "LazyMess Source Code Pro", "Chatpane JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Links in messages: bold in the accent colour, never underlined. */
+html[data-chatpane-chats] [role="main"] [data-message-id] a,
+html[data-chatpane-chats] [role="main"] [data-message-id] a * {
+  text-decoration: none !important;
+  font-weight: 700 !important;
+}
 /* ------------------------------ LazyVim ------------------------------ */
 
 /* Icons: Tokyo Night's blue folders; every one-to-one chat a Rust file. (These come after the editor's rules, which they replace.) */

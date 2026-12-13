@@ -137,8 +137,9 @@ Keep these in mind:
   blur or show names and pictures anywhere else.
 
 What the user picks in Settings comes after the theme: the accent color
-replaces `--chatpane-brand` and your bubble colors, and a message font
-replaces the theme's message font. `custom.css` (Settings → Advanced) applies
+replaces `--chatpane-brand` and your bubble colors, an app font replaces the
+theme's font across the window (and the Terminal themes' `--t-mono`), and a
+message font replaces it in messages and the message box. `custom.css` (Settings → Advanced) applies
 last of all.
 
 ## Translucent windows
