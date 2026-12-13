@@ -18,7 +18,7 @@
 <h2 align="center">Download</h2>
 
 <p align="center">
-  <a href="https://github.com/hungdohuy/LazyMess/releases/download/v1.1.1/LazyMess_1.1.1_aarch64.dmg">
+  <a href="https://github.com/hungdohuy/LazyMess/releases/download/v1.1.2/LazyMess_1.1.2_aarch64.dmg">
     <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
     <strong>Download for macOS</strong><br>
     <sub>Apple Silicon &middot; .dmg</sub>
