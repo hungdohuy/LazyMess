@@ -123,7 +123,7 @@ interface GitHubRelease {
 
 /** This version's release (its draft while the workflow builds it) and every published one before it. */
 async function githubReleases(version: string): Promise<Release[]> {
-  const repo = process.env.GITHUB_REPOSITORY ?? "hungdohuy/macmess";
+  const repo = process.env.GITHUB_REPOSITORY ?? "hungdohuy/LazyMess";
   const token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN;
   const today = new Date().toISOString().slice(0, 10);
   const releases: Release[] = [];

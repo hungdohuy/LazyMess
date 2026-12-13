@@ -11,14 +11,14 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/hungdohuy/macmess/releases/latest"><img src="https://img.shields.io/github/v/release/hungdohuy/macmess?label=latest&style=flat-square" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/hungdohuy/macmess?style=flat-square" alt="MIT license"></a>
+  <a href="https://github.com/hungdohuy/LazyMess/releases/latest"><img src="https://img.shields.io/github/v/release/hungdohuy/LazyMess?label=latest&style=flat-square" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/hungdohuy/LazyMess?style=flat-square" alt="MIT license"></a>
 </p>
 
 <h2 align="center">Download</h2>
 
 <p align="center">
-  <a href="https://github.com/hungdohuy/macmess/releases/download/v1.0.0/LazyMess_1.0.0_aarch64.dmg">
+  <a href="https://github.com/hungdohuy/LazyMess/releases/download/v1.0.0/LazyMess_1.0.0_aarch64.dmg">
     <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
     <strong>Download for macOS</strong><br>
     <sub>Apple Silicon &middot; .dmg</sub>
@@ -239,7 +239,7 @@ replacement for the Messenger service. Meta's own data handling still applies.
 ## Install options
 
 The primary downloads above cover Apple Silicon macOS, x64 Windows, and x64
-Linux. The [latest release](https://github.com/hungdohuy/macmess/releases/latest)
+Linux. The [latest release](https://github.com/hungdohuy/LazyMess/releases/latest)
 also includes:
 
 | Platform | Architectures | Packages |
@@ -337,7 +337,7 @@ Requires [Rust](https://rustup.rs), [Bun](https://bun.sh), and the
 [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
 
 ```bash
-git clone https://github.com/hungdohuy/macmess.git
+git clone https://github.com/hungdohuy/LazyMess.git
 cd Chatpane
 bun install
 bun run dev
@@ -350,11 +350,11 @@ and bundled into single document-start scripts with `bun run build:inject`.
 ## Support and contributing
 
 If Facebook changed something, a feature stopped working, or you have an idea,
-[open an issue](https://github.com/hungdohuy/macmess/issues). Include your
+[open an issue](https://github.com/hungdohuy/LazyMess/issues). Include your
 operating system and Chatpane version when reporting a problem.
 
 If Chatpane is useful to you, consider
-[starring the repository](https://github.com/hungdohuy/macmess). It helps other
+[starring the repository](https://github.com/hungdohuy/LazyMess). It helps other
 people looking for a Messenger desktop client find the project.
 
 ## Disclaimer

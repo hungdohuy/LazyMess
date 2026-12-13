@@ -241,7 +241,7 @@ describe("hand-maintained injected assets", () => {
       expect(updateAnswer).toContain(conditionalPhrase);
       expect(repairAnswer).toContain(conditionalPhrase);
       expect(trustAnswer).toContain("SmartScreen");
-      expect(repairAnswer).toContain("https://github.com/hungdohuy/macmess/issues");
+      expect(repairAnswer).toContain("https://github.com/hungdohuy/LazyMess/issues");
       expect(staleQuietHours.some((phrase) => notificationCopy.includes(phrase))).toBe(false);
     }
   });

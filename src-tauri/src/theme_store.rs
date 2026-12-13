@@ -41,7 +41,7 @@ use crate::themes::{
 };
 
 const CHATPANE_ID: &str = "chatpane";
-const CHATPANE_CATALOG: &str = "https://raw.githubusercontent.com/hungdohuy/macmess/main/themes/";
+const CHATPANE_CATALOG: &str = "https://raw.githubusercontent.com/hungdohuy/LazyMess/main/themes/";
 pub(crate) const INDEX_MAX_BYTES: u64 = 256 * 1024;
 const INDEX_MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const CATALOGS_DIR: &str = "catalogs";

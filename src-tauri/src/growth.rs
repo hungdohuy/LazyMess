@@ -17,7 +17,7 @@ use crate::settings::{AppState, SaveOutcome, save_settings};
 
 /// The landing page; the link people share.
 pub(crate) const SITE_URL: &str = "https://chatpane.app/";
-pub(crate) const REPO_URL: &str = "https://github.com/hungdohuy/macmess";
+pub(crate) const REPO_URL: &str = "https://github.com/hungdohuy/LazyMess";
 
 const STAR_PROMPT_DAYS_USED: u32 = 14;
 const STAR_PROMPT_MIN_AGE_DAYS: i32 = 21;

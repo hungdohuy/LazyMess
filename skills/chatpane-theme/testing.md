@@ -170,7 +170,7 @@ Do it on macOS and Linux when you can; WebKit differs between them.
 
 ### Every chat kind
 
-[#436](https://github.com/hungdohuy/macmess/issues/436) adds a chat check
+[#436](https://github.com/hungdohuy/LazyMess/issues/436) adds a chat check
 that runs every theme across chat kinds, Messenger chat themes and light/dark,
 and checks the pixels. Until it lands, go through the matrix by hand, in light
 and dark: an encrypted chat, a chat that isn't encrypted, a group chat, a chat

@@ -138,7 +138,7 @@ if (a[0] === "api") {
       expect(attestations).toContain("build.json");
       expect(attestations).toContain(`--source-digest\t${info.revision}`);
       expect(attestations).toContain(
-        "--signer-workflow\thungdohuy/macmess/.github/workflows/debug.yml",
+        "--signer-workflow\thungdohuy/LazyMess/.github/workflows/debug.yml",
       );
       // A withdrawn draft must not be installed from the cached pending manifest.
       await writeFile(withdrawn, "");
