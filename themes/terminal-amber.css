@@ -473,8 +473,46 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-
 /* Hide Names & Avatars finds a row's name to the right of its picture;
    without pictures the name starts at the row's edge, so it is blurred here
    as LazyMess blurs names. */
-html[data-chatpane-chats][data-chatpane-hide-names] [data-chatpane-list] [role="row"] a[role="link"] span[dir="auto"] {
+html[data-chatpane-chats][data-chatpane-hide-names] [data-chatpane-list] [role="row"] a[role="link"] span[dir="auto"],
+html[data-chatpane-chats][data-chatpane-hide-names] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] span[dir] {
   filter: blur(6px) !important;
+}
+
+/* Search results: Messenger draws them as a list of its own over the chat
+   list. Each is drawn like a chat in the list: no picture, its name only,
+   on a row of the same height. */
+html[data-chatpane-chats] ul[role="listbox"] > li[role="none"] {
+  padding-inline: 4px !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] {
+  padding: 0 !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a {
+  position: relative !important;
+  min-height: 30px !important;
+  padding: 4px 8px 4px 14px !important;
+  border-radius: 0 !important;
+  --t-row: 1;
+  --hover-overlay: transparent !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:hover,
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"][aria-selected="true"] > a {
+  background: var(--t-hover) !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a > div > div:first-child {
+  display: none !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a > div > div:nth-child(2) {
+  padding: 0 !important;
+}
+/* Just the name: no second line under it. */
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a > div > div:nth-child(2) > div > div > div:not(:first-child) {
+  display: none !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a span[dir],
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a span[dir] span {
+  font-size: 13px !important;
+  line-height: 18px !important;
 }
 
 /* The chat: the terminal's screen. */
@@ -702,7 +740,10 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="but
   translate: 0 8px;
 }
 /* A message's hover actions (react, reply, more) float over the line at its
-   right, a flat box with a hard shadow, so hovering doesn't move the lines. */
+   right, a flat box with a hard shadow, so hovering doesn't move the lines.
+   The box is taller than a line: it sits on the line's bottom and reaches
+   up over the line before, never below, so on the newest message it never
+   makes the chat taller (which scrolled it up and back on every hover). */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="toolbar"] {
   position: static !important;
 }
@@ -712,8 +753,9 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="p
 html[data-chatpane-chats] [role="main"] [role="toolbar"] > [role="presentation"] > [role="presentation"]:has([role="button"]) {
   position: absolute !important;
   z-index: 2 !important;
-  top: 50% !important;
-  translate: 0 -50%;
+  top: auto !important;
+  bottom: 0 !important;
+  translate: none;
   left: auto !important;
   right: 8px !important;
   flex-direction: row !important;

@@ -3506,9 +3506,119 @@
     return listRows;
   }
 
+  // The chat list and its search results: roles, attributes and nesting,
+  // no text, names or links.
+  function listShapeProbe() {
+    var list = document.querySelector("[data-chatpane-list]");
+    var nav = document.querySelector('[role="navigation"]');
+    var root = list || nav;
+    if (!root) return null;
+    var search = document.querySelector('input[type="search"]');
+    var chain = function (el, stop) {
+      var parts = [];
+      for (var n = el; n && n !== stop && parts.length < 14; n = n.parentElement) {
+        var at = Array.prototype.map.call(n.attributes, function (x) {
+          if (x.name === "class" || x.name === "style" || x.name === "href" || x.name === "aria-label" || x.name === "alt" || x.name === "src" || x.name === "id") return x.name;
+          if (x.name.indexOf("data-chatpane") === 0 || x.name === "role" || x.name.indexOf("aria-") === 0) return x.name + "=" + x.value.slice(0, 20);
+          return x.name;
+        }).join(" ");
+        parts.push(n.tagName.toLowerCase() + "[" + at + "]");
+      }
+      return parts.reverse().join(" > ");
+    };
+    var pick = function (sel) {
+      var els = (list ? list : document).querySelectorAll(sel);
+      var out = [];
+      for (var i = 0; i < els.length && out.length < 4; i++) {
+        var r = els[i].getBoundingClientRect();
+        if (r.width === 0) continue;
+        var cs = getComputedStyle(els[i]);
+        out.push({
+          box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+          bg: cs.backgroundColor,
+          font: cs.fontFamily.slice(0, 30) + " " + cs.fontSize,
+          imgs: els[i].querySelectorAll("img, svg image").length,
+          chain: chain(els[i], document.body).slice(-700),
+        });
+      }
+      return { count: els.length, sample: out };
+    };
+    return {
+      inList: !!(search && list && list.contains(search)),
+      searchFocused: document.activeElement === search,
+      searchLen: search ? search.value.length : -1,
+      rows: pick('[role="row"] a[role="link"]'),
+      options: pick('[role="option"]'),
+      listboxes: pick('[role="listbox"]'),
+      gridcells: pick('[role="gridcell"]'),
+      links: pick('a[role="link"]:not([role="row"] a)'),
+      buttons: pick('[role="button"]:not([role="row"] [role="button"])'),
+      // What is drawn at points down the list column (search results may
+      // cover the list).
+      atPoint: [200, 260, 320, 380].map(function (y) {
+        var el = document.elementFromPoint(120, y);
+        if (!el) return null;
+        var cs = getComputedStyle(el);
+        return { y: y, font: cs.fontFamily.slice(0, 24) + " " + cs.fontSize, color: cs.color, chain: chain(el, document.body).slice(-900) };
+      }),
+      // The first search result and the group heading before it, as shapes:
+      // tags, roles, boxes, display, text lengths. No text or links.
+      optionShape: (function () {
+        var bx = function (n) { var r = n.getBoundingClientRect(); return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)]; };
+        var sh = function (node, depth) {
+          if (depth > 14) return "…";
+          var marks = [];
+          for (var i = 0; i < node.attributes.length; i++) {
+            var n = node.attributes[i].name;
+            if (n === "class" || n === "style" || n === "id" || n === "aria-label" || n === "alt" || n === "src" || n === "href" || n === "aria-describedby" || n === "xlink:href" || n === "d") continue;
+            marks.push(n === "role" || n.indexOf("data-chatpane") === 0 ? n + "=" + String(node.attributes[i].value).slice(0, 14) : n);
+          }
+          var text = [];
+          for (var c = 0; c < node.childNodes.length; c++)
+            if (node.childNodes[c].nodeType === 3 && node.childNodes[c].textContent.trim()) text.push(node.childNodes[c].textContent.trim().length);
+          var cs = getComputedStyle(node);
+          var out = { t: node.tagName.toLowerCase(), m: marks.join(" "), box: bx(node), d: cs.display + (cs.display.indexOf("flex") >= 0 ? " " + cs.flexDirection : ""), fs: cs.fontSize, pad: cs.padding };
+          if (text.length) out.text = text;
+          var kids = [];
+          for (var k = 0; k < node.children.length; k++) kids.push(sh(node.children[k], depth + 1));
+          if (kids.length) out.k = kids;
+          return out;
+        };
+        var lb = document.querySelector('ul[role="listbox"]');
+        if (!lb) return null;
+        var opt = lb.querySelector('[role="option"]');
+        var group = opt ? opt.parentElement : null;
+        var heading = group && group.getAttribute("aria-labelledby") ? document.getElementById(group.getAttribute("aria-labelledby")) : null;
+        var cs = getComputedStyle(lb);
+        var pane = lb.closest("[data-interactable]");
+        return {
+          listboxBg: cs.backgroundColor,
+          paneBg: pane ? getComputedStyle(pane).backgroundColor : null,
+          groups: lb.querySelectorAll('[role="group"]').length,
+          options: lb.querySelectorAll('[role="option"]').length,
+          heading: heading ? sh(heading, 0) : null,
+          headingParent: heading ? sh(heading.parentElement, 10) : null,
+          firstLi: sh(lb.firstElementChild, 8),
+          option: opt ? sh(opt, 0) : null,
+          optionA: opt && opt.firstElementChild ? getComputedStyle(opt.firstElementChild).backgroundColor + " " + getComputedStyle(opt.firstElementChild).borderRadius : null,
+        };
+      })(),
+      docOptions: (function () {
+        var els = document.querySelectorAll('[role="option"], [role="listbox"], ul[role], li[role]');
+        var out = [];
+        for (var i = 0; i < els.length && out.length < 4; i++) {
+          var r = els[i].getBoundingClientRect();
+          if (r.width === 0) continue;
+          out.push({ box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)], chain: chain(els[i], document.body).slice(-600) });
+        }
+        return { count: els.length, sample: out };
+      })(),
+    };
+  }
+
   function logProbe() {
     var log = document.querySelector('[role="main"] [role="log"]');
-    if (!log) return { log: false, listRows: listRowsProbe() };
+    if (!log) return { log: false, listRows: listRowsProbe(), listShape: listShapeProbe() };
     var box = function (el) {
       var r = el.getBoundingClientRect();
       return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
@@ -3592,6 +3702,7 @@
       scrollers: scrollers,
       rows: rows.length,
       listRows: listRows,
+      listShape: listShapeProbe(),
       // Reply rows: does the reply's text take the corner? Shapes only.
       replies: (function () {
         var out = [];

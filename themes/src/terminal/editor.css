@@ -262,6 +262,55 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]::afte
   background: var(--n-file) center / contain no-repeat;
   pointer-events: none;
 }
+/* Search results, like the list's rows: a file icon before the name. */
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a {
+  min-height: 24px !important;
+  padding: 2px 8px 2px 36px !important;
+  --primary-text: var(--t-fg) !important;
+  --secondary-text: var(--t-fg) !important;
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="0/"], [href$="0"]) {
+  --n-file: var(--n-icon-js);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="1/"], [href$="1"]) {
+  --n-file: var(--n-icon-py);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="2/"], [href$="2"]) {
+  --n-file: var(--n-icon-rs);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="3/"], [href$="3"]) {
+  --n-file: var(--n-icon-ts);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="4/"], [href$="4"]) {
+  --n-file: var(--n-icon-go);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="5/"], [href$="5"]) {
+  --n-file: var(--n-icon-rb);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="6/"], [href$="6"]) {
+  --n-file: var(--n-icon-kt);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="7/"], [href$="7"]) {
+  --n-file: var(--n-icon-cpp);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="8/"], [href$="8"]) {
+  --n-file: var(--n-icon-php);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a:is([href$="9/"], [href$="9"]) {
+  --n-file: var(--n-icon-lua);
+}
+html[data-chatpane-chats] [role="group"][aria-labelledby^="chatSearchListHeading"] > [role="option"] > a::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  width: 16px;
+  height: 16px;
+  translate: 0 -50%;
+  background: var(--n-file) center / contain no-repeat;
+  pointer-events: none;
+}
+
 /* Unread: a modified file, its name yellow with a dot before its icon.
    Messenger's unread dot is the row's only button. */
 html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:has([role="button"]) {
@@ -404,6 +453,28 @@ html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"])
   text-align: right;
   white-space: pre;
   pointer-events: none;
+}
+
+/* A slim command line: one line under the status line, the tools as small
+   as the text. A gap stays between the newest message and the status line. */
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]) {
+  padding-bottom: 0 !important;
+  margin-top: 8px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="composer"] {
+  min-height: 30px !important;
+  padding: 1px 8px !important;
+}
+[data-chatpane-ui="composer-tools"] [role="button"],
+[data-chatpane-ui="composer"] :is([data-chatpane-ui="emoji"], [data-chatpane-ui="like"]) {
+  width: 28px !important;
+  height: 28px !important;
+}
+[data-chatpane-ui="composer"] [data-chatpane-ui="send"] {
+  height: 24px !important;
+}
+[data-chatpane-ui="composer"] [data-chatpane-ui="send"]::after {
+  line-height: 24px !important;
 }
 
 /* The command line: ":" before the message box, in the text's colour. */
