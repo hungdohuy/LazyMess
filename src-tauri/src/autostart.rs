@@ -315,8 +315,8 @@ mod platform {
             Ok(())
         };
         match result {
-            Ok(()) => log::info!("Start on System Startup now opens Chatpane"),
-            Err(e) => log::warn!("couldn't move Start on System Startup to Chatpane: {e}"),
+            Ok(()) => log::info!("Start on System Startup now opens LazyMess"),
+            Err(e) => log::warn!("couldn't move Start on System Startup to LazyMess: {e}"),
         }
     }
 

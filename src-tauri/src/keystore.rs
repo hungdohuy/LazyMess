@@ -1,25 +1,37 @@
 //! Secrets in the OS credential store: the macOS Keychain, the Windows
 //! Credential Manager, or a Secret Service keyring (GNOME Keyring, KWallet)
-//! on Linux. Each secret is one item named by `name`, under Chatpane's
+//! on Linux. Each secret is one item named by `name`, under LazyMess's
 //! identifier. Used for the key that encrypts kept unsent messages
 //! (unsent_messages.rs), so the key never sits next to the data it protects.
 
-/// Every item lives under this service, so the OS lists them as Chatpane's.
+/// Every item lives under this service, so the OS lists them as LazyMess's.
 const SERVICE: &str = crate::identity::IDENTIFIER;
+/// Chatpane's service: its secrets move to LazyMess's when first read.
+const PREVIOUS_SERVICE: &str = crate::identity::PREVIOUS;
 
-/// The secret named `name`, or None when there is none.
+/// The secret named `name`, or None when there is none. One Chatpane kept
+/// is moved under LazyMess's identifier the first time.
 pub(crate) fn read(name: &str) -> Result<Option<Vec<u8>>, String> {
-    platform::read(name)
+    if let Some(secret) = platform::read(SERVICE, name)? {
+        return Ok(Some(secret));
+    }
+    let Ok(Some(secret)) = platform::read(PREVIOUS_SERVICE, name) else {
+        return Ok(None);
+    };
+    if platform::write(SERVICE, name, &secret).is_ok() {
+        let _ = platform::delete(PREVIOUS_SERVICE, name);
+    }
+    Ok(Some(secret))
 }
 
 /// Store `secret` as `name`, replacing any earlier one.
 pub(crate) fn write(name: &str, secret: &[u8]) -> Result<(), String> {
-    platform::write(name, secret)
+    platform::write(SERVICE, name, secret)
 }
 
 /// Delete the secret named `name`. Deleting one that doesn't exist succeeds.
 pub(crate) fn delete(name: &str) -> Result<(), String> {
-    platform::delete(name)
+    platform::delete(SERVICE, name)
 }
 
 #[cfg(target_os = "macos")]
@@ -29,20 +41,20 @@ mod platform {
     /// errSecItemNotFound
     const NOT_FOUND: i32 = -25300;
 
-    pub(super) fn read(name: &str) -> Result<Option<Vec<u8>>, String> {
-        match passwords::get_generic_password(super::SERVICE, name) {
+    pub(super) fn read(service: &str, name: &str) -> Result<Option<Vec<u8>>, String> {
+        match passwords::get_generic_password(service, name) {
             Ok(secret) => Ok(Some(secret)),
             Err(error) if error.code() == NOT_FOUND => Ok(None),
             Err(error) => Err(error.to_string()),
         }
     }
 
-    pub(super) fn write(name: &str, secret: &[u8]) -> Result<(), String> {
-        passwords::set_generic_password(super::SERVICE, name, secret).map_err(|e| e.to_string())
+    pub(super) fn write(service: &str, name: &str, secret: &[u8]) -> Result<(), String> {
+        passwords::set_generic_password(service, name, secret).map_err(|e| e.to_string())
     }
 
-    pub(super) fn delete(name: &str) -> Result<(), String> {
-        match passwords::delete_generic_password(super::SERVICE, name) {
+    pub(super) fn delete(service: &str, name: &str) -> Result<(), String> {
+        match passwords::delete_generic_password(service, name) {
             Err(error) if error.code() != NOT_FOUND => Err(error.to_string()),
             _ => Ok(()),
         }
@@ -57,9 +69,9 @@ mod platform {
         CredReadW, CredWriteW,
     };
 
-    /// "app.chatpane.Chatpane/<name>", NUL-terminated UTF-16.
-    fn target(name: &str) -> Vec<u16> {
-        format!("{}/{name}", super::SERVICE)
+    /// "<service>/<name>", NUL-terminated UTF-16.
+    fn target(service: &str, name: &str) -> Vec<u16> {
+        format!("{service}/{name}")
             .encode_utf16()
             .chain(Some(0))
             .collect()
@@ -70,8 +82,8 @@ mod platform {
         format!("{call} failed ({})", unsafe { GetLastError() })
     }
 
-    pub(super) fn read(name: &str) -> Result<Option<Vec<u8>>, String> {
-        let target = target(name);
+    pub(super) fn read(service: &str, name: &str) -> Result<Option<Vec<u8>>, String> {
+        let target = target(service, name);
         let mut credential: *mut CREDENTIALW = std::ptr::null_mut();
         // SAFETY: `target` is NUL-terminated and outlives the call; on success
         // `credential` points to a block the system allocated, freed below.
@@ -98,8 +110,8 @@ mod platform {
         Ok(Some(secret))
     }
 
-    pub(super) fn write(name: &str, secret: &[u8]) -> Result<(), String> {
-        let mut target = target(name);
+    pub(super) fn write(service: &str, name: &str, secret: &[u8]) -> Result<(), String> {
+        let mut target = target(service, name);
         let mut blob = secret.to_vec();
         let credential = CREDENTIALW {
             Type: CRED_TYPE_GENERIC,
@@ -116,8 +128,8 @@ mod platform {
         Ok(())
     }
 
-    pub(super) fn delete(name: &str) -> Result<(), String> {
-        let target = target(name);
+    pub(super) fn delete(service: &str, name: &str) -> Result<(), String> {
+        let target = target(service, name);
         // SAFETY: `target` is NUL-terminated and outlives the call.
         if unsafe { CredDeleteW(target.as_ptr(), CRED_TYPE_GENERIC, 0) } == 0
             // SAFETY: as in `last_error`.
@@ -182,8 +194,8 @@ mod platform {
             Proxy::new(&self.connection, BUS, path, interface).map_err(error)
         }
 
-        fn attributes(name: &str) -> HashMap<&str, &str> {
-            HashMap::from([("application", super::SERVICE), ("name", name)])
+        fn attributes<'a>(service: &'a str, name: &'a str) -> HashMap<&'a str, &'a str> {
+            HashMap::from([("application", service), ("name", name)])
         }
 
         /// Wait for the user to answer a prompt; false when they dismissed it.
@@ -209,10 +221,10 @@ mod platform {
         }
 
         /// Unlocked items named `name`, asking to unlock locked ones.
-        fn items(&self, name: &str) -> Result<Vec<OwnedObjectPath>, String> {
+        fn items(&self, service: &str, name: &str) -> Result<Vec<OwnedObjectPath>, String> {
             let service = self.proxy(SERVICE_PATH, SERVICE_IFACE)?;
             let (unlocked, locked): (Vec<OwnedObjectPath>, Vec<OwnedObjectPath>) = service
-                .call("SearchItems", &(Self::attributes(name),))
+                .call("SearchItems", &(Self::attributes(service, name),))
                 .map_err(error)?;
             if locked.is_empty() {
                 return Ok(unlocked);
@@ -223,16 +235,16 @@ mod platform {
                 if !self.prompt(&prompt)? {
                     return Err("Secret Service: the keyring stayed locked".into());
                 }
-                return self.items(name);
+                return self.items(service, name);
             }
             opened.extend(unlocked);
             Ok(opened)
         }
     }
 
-    pub(super) fn read(name: &str) -> Result<Option<Vec<u8>>, String> {
+    pub(super) fn read(service: &str, name: &str) -> Result<Option<Vec<u8>>, String> {
         let session = Session::open()?;
-        let Some(item) = session.items(name)?.into_iter().next() else {
+        let Some(item) = session.items(service, name)?.into_iter().next() else {
             return Ok(None);
         };
         let secret: Secret = session
@@ -242,10 +254,10 @@ mod platform {
         Ok(Some(secret.value))
     }
 
-    pub(super) fn write(name: &str, value: &[u8]) -> Result<(), String> {
+    pub(super) fn write(service: &str, name: &str, value: &[u8]) -> Result<(), String> {
         let session = Session::open()?;
-        let label = format!("Chatpane ({name})");
-        let attributes = Session::attributes(name);
+        let label = format!("LazyMess ({name})");
+        let attributes = Session::attributes(service, name);
         let properties = HashMap::from([
             ("org.freedesktop.Secret.Item.Label", Value::from(label)),
             (
@@ -279,15 +291,15 @@ mod platform {
         }
         // A prompted creation reports its item only in the prompt's result,
         // so check that it landed.
-        if prompt.as_str() != "/" && session.items(name)?.is_empty() {
+        if prompt.as_str() != "/" && session.items(service, name)?.is_empty() {
             return Err("Secret Service: the key was not saved".into());
         }
         Ok(())
     }
 
-    pub(super) fn delete(name: &str) -> Result<(), String> {
+    pub(super) fn delete(service: &str, name: &str) -> Result<(), String> {
         let session = Session::open()?;
-        for item in session.items(name)? {
+        for item in session.items(service, name)? {
             let prompt: OwnedObjectPath = session
                 .proxy(item.as_str(), ITEM_IFACE)?
                 .call("Delete", &())

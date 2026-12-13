@@ -876,7 +876,7 @@ fn install_macos_dmg_update(bytes: &[u8]) -> Result<std::path::PathBuf, String> 
         std::env::temp_dir().join(format!("chatpane-update-{}-{nonce}", std::process::id()));
     let result = (|| {
         fs::create_dir_all(&work_dir).map_err(|e| e.to_string())?;
-        let dmg_path = work_dir.join("Chatpane-update.dmg");
+        let dmg_path = work_dir.join("LazyMess-update.dmg");
         fs::write(&dmg_path, bytes).map_err(|e| e.to_string())?;
 
         let mountpoint = work_dir.join("mount");
@@ -966,7 +966,7 @@ fn find_app_bundle(mountpoint: &std::path::Path) -> Result<std::path::PathBuf, S
     for entry in std::fs::read_dir(mountpoint).map_err(|e| e.to_string())? {
         let path = entry.map_err(|e| e.to_string())?.path();
         if path.extension().is_some_and(|ext| ext == "app") {
-            if path.file_name().is_some_and(|name| name == "Chatpane.app") {
+            if path.file_name().is_some_and(|name| name == "LazyMess.app") {
                 return Ok(path);
             }
             fallback = Some(path);
@@ -983,7 +983,7 @@ fn replace_app_bundle(
 ) -> Result<(), String> {
     let backup_dir = work_dir.join("backup");
     std::fs::create_dir(&backup_dir).map_err(|e| e.to_string())?;
-    let backup_app = backup_dir.join("Chatpane.app");
+    let backup_app = backup_dir.join("LazyMess.app");
 
     match std::fs::rename(destination_app, &backup_app) {
         Ok(()) => {
@@ -1077,7 +1077,7 @@ fn navigate_to_messenger(window: &WebviewWindow) -> MessengerLoadStatus {
         },
         Err(e) => MessengerLoadStatus::unexpected(
             t("page.offline.cannot_open_title"),
-            format!("Chatpane has an invalid Messenger URL: {e}"),
+            format!("LazyMess has an invalid Messenger URL: {e}"),
         ),
     }
 }
@@ -1316,7 +1316,7 @@ mod tests {
     fn macos_relauncher_waits_for_exit_and_opens_the_installed_bundle() {
         use std::{ffi::OsStr, path::Path};
 
-        let command = macos_relaunch_command(42, Path::new("/Applications/Chatpane Beta.app"));
+        let command = macos_relaunch_command(42, Path::new("/Applications/LazyMess Beta.app"));
         assert_eq!(command.get_program(), OsStr::new("/bin/sh"));
         assert_eq!(
             command.get_args().collect::<Vec<_>>(),
@@ -1325,7 +1325,7 @@ mod tests {
                 OsStr::new(MACOS_RELAUNCH_SCRIPT),
                 OsStr::new("chatpane-update-relaunch"),
                 OsStr::new("42"),
-                OsStr::new("/Applications/Chatpane Beta.app"),
+                OsStr::new("/Applications/LazyMess Beta.app"),
             ]
         );
     }
@@ -1348,7 +1348,7 @@ mod tests {
             serde_json::to_value(&paru).unwrap(),
             serde_json::json!({
                 "kind": "manual",
-                "buttonLabel": "Open Chatpane on AUR",
+                "buttonLabel": "Open LazyMess on AUR",
                 "instructions": "Run paru -S chatpane to update."
             })
         );
@@ -1393,7 +1393,7 @@ mod tests {
         #[cfg(unix)]
         assert!(appimage_runtime_paths_match(
             std::path::Path::new("/tmp/.mount_Chatpa/usr/bin/chatpane"),
-            std::path::Path::new("/home/user/Applications/Chatpane.AppImage"),
+            std::path::Path::new("/home/user/Applications/LazyMess.AppImage"),
             std::path::Path::new("/tmp/.mount_Chatpa"),
             std::path::Path::new("/tmp"),
         ));
@@ -1416,7 +1416,7 @@ mod tests {
         #[cfg(unix)]
         assert!(!appimage_runtime_paths_match(
             std::path::Path::new("/usr/bin/chatpane"),
-            std::path::Path::new("/home/user/Chatpane.AppImage"),
+            std::path::Path::new("/home/user/LazyMess.AppImage"),
             std::path::Path::new("/tmp/.mount_Chatpa"),
             std::path::Path::new("/tmp"),
         ));

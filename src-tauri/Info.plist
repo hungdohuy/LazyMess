@@ -4,14 +4,14 @@
 <plist version="1.0">
 <dict>
   <key>NSCameraUsageDescription</key>
-  <string>Chatpane needs camera access for Messenger video calls.</string>
+  <string>LazyMess needs camera access for Messenger video calls.</string>
   <key>NSMicrophoneUsageDescription</key>
-  <string>Chatpane needs microphone access for Messenger voice and video calls.</string>
+  <string>LazyMess needs microphone access for Messenger voice and video calls.</string>
   <!-- Saving Messenger media lands in ~/Downloads, which macOS protects via TCC
        (Files and Folders) even for non-sandboxed apps. This purpose string is the
        message shown in the permission prompt macOS raises on the first save. -->
   <key>NSDownloadsFolderUsageDescription</key>
-  <string>Chatpane saves photos, videos, and files you download from Messenger to your Downloads folder.</string>
+  <string>LazyMess saves photos, videos, and files you download from Messenger to your Downloads folder.</string>
   <!-- Chatpane's text is localized in src-tauri/locales (zh-Hans is zh-CN).
        Listing the languages lets macOS's own UI, such as file panels and
        the context menus WebKit adds, follow the user's language too. -->
@@ -59,12 +59,12 @@
     <string>INSendMessageIntent</string>
   </array>
   <!-- LaunchServices delivers chatpane:// automation URLs and share-extension
-       handoffs to the running instance, or launches Chatpane when needed. -->
+       handoffs to the running instance, or launches LazyMess when needed. -->
   <key>CFBundleURLTypes</key>
   <array>
     <dict>
       <key>CFBundleURLName</key>
-      <string>app.chatpane.Chatpane</string>
+      <string>app.lazymess.LazyMess</string>
       <key>CFBundleTypeRole</key>
       <string>Viewer</string>
       <key>CFBundleURLSchemes</key>

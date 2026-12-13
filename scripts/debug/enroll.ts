@@ -14,7 +14,7 @@ const root = join(
   mac ? "Library/Application Support/ChatpaneDebug" : ".local/share/chatpane-debug",
 );
 const binary = mac
-  ? "/Applications/Chatpane.app/Contents/MacOS/chatpane"
+  ? "/Applications/Chatpane.app/Contents/MacOS/lazymess"
   : join(home, ".local/bin/chatpane");
 const config = mac
   ? join(home, "Library/Application Support")

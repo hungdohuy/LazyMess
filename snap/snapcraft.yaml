@@ -91,6 +91,6 @@ parts:
       set -eu
       /usr/bin/rustup default stable
       /usr/bin/cargo build --locked --release --manifest-path src-tauri/Cargo.toml
-      install -Dm755 src-tauri/target/release/chatpane "$CRAFT_PART_INSTALL/bin/chatpane"
+      install -Dm755 src-tauri/target/release/lazymess "$CRAFT_PART_INSTALL/bin/chatpane"
       install -Dm644 snap/gui/chatpane.desktop "$CRAFT_PART_INSTALL/usr/share/applications/chatpane.desktop"
       install -Dm644 src-tauri/icons/icon.png "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/chatpane.png"

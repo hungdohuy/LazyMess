@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Tidak dapat menambahkan {file}: sudah terlalu banyak suara dengan nama yang sama.",
   "sound.error.io": "Tidak dapat menambahkan {file}: {error}",
   "theme.name.default": "Bawaan",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

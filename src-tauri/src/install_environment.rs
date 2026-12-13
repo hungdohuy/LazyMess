@@ -29,6 +29,6 @@ pub(crate) fn linux_desktop_id() -> String {
         let instance = std::env::var("SNAP_INSTANCE_NAME").unwrap_or_else(|_| app.clone());
         format!("{instance}_{app}")
     } else {
-        "Chatpane".into()
+        "LazyMess".into()
     }
 }

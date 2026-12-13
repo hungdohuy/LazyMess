@@ -988,9 +988,9 @@ const DEFAULT_MCP_SOCKET: &str = "/tmp/tauri-mcp.sock";
 /// Window/app title. Debug builds are marked so a dev build (e.g. the
 /// tauri-mcp one) isn't mistaken for a release install.
 const APP_TITLE: &str = if cfg!(debug_assertions) {
-    "Chatpane (debug)"
+    "LazyMess (debug)"
 } else {
-    "Chatpane"
+    "LazyMess"
 };
 
 /// Injected assets (see `inject/`).
@@ -2095,7 +2095,7 @@ pub fn run() {
             context.config_mut().identifier = identity::current().into();
             context
         })
-        .expect("error while building Chatpane")
+        .expect("error while building LazyMess")
         .run(move |app, event| {
             // `tray_icon_size` follows Windows' DPI-aware small-icon metric.
             // Re-render on the native scale event even when Messenger is idle

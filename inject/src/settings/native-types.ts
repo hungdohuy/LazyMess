@@ -58,7 +58,8 @@ ignore_muted_conversations: boolean,
 muted_conversations: string | null, theme: ThemeChoice, 
 /**
  * The color theme on top of light/dark: a built-in id or an imported
- * theme's id (see themes.rs). "default" is Messenger's own look.
+ * theme's id (see themes.rs). "default" is LazyMess's own look,
+ * "messenger" Messenger's.
  */
 color_theme: string, 
 /**

@@ -85,7 +85,7 @@ pub(crate) fn explain_missing_runtime() {
         IDOK, MB_ICONWARNING, MB_OKCANCEL, MessageBoxW,
     };
     let text = wide(crate::i18n::t("dialog.webview2_missing.message"));
-    let title = wide("Chatpane");
+    let title = wide("LazyMess");
     // SAFETY: both strings are NUL-terminated UTF-16 that outlive the call; a
     // null owner window is allowed.
     let choice = unsafe {

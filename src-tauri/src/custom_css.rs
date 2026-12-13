@@ -30,7 +30,7 @@ pub(crate) fn custom_css_path(app: &tauri::AppHandle) -> Result<PathBuf, String>
     app.path()
         .app_config_dir()
         .map(|dir| dir.join(CUSTOM_CSS_FILE))
-        .map_err(|error| format!("could not locate Chatpane's config folder: {error}"))
+        .map_err(|error| format!("could not locate LazyMess's config folder: {error}"))
 }
 
 fn ensure_custom_css_at(path: &Path) -> Result<(), String> {
@@ -83,7 +83,7 @@ pub(crate) fn upgrade_css_file(path: &Path, css: String) -> String {
         return css;
     };
     match std::fs::write(path, &converted) {
-        Ok(()) => log::info!("converted {} to Chatpane's CSS names", path.display()),
+        Ok(()) => log::info!("converted {} to LazyMess's CSS names", path.display()),
         Err(error) => log::warn!("couldn't save converted {}: {error}", path.display()),
     }
     converted

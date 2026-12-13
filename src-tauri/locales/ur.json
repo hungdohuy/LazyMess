@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} کو شامل نہیں کیا جا سکا: اس نام کی پہلے ہی بہت سی آوازیں موجود ہیں۔",
   "sound.error.io": "{file} کو شامل نہیں کیا جا سکا: {error}",
   "theme.name.default": "ڈیفالٹ",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

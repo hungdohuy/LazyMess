@@ -38,7 +38,7 @@ const root = join(
 );
 const builds = join(root, "builds");
 const target = mac ? "/Applications/Chatpane.app" : join(home, ".local/bin/chatpane");
-const binary = (path: string) => (mac ? join(path, "Contents/MacOS/chatpane") : path);
+const binary = (path: string) => (mac ? join(path, "Contents/MacOS/lazymess") : path);
 const args = process.argv.slice(2);
 const apply = args.includes("--apply");
 const automatic = args.includes("--automatic");

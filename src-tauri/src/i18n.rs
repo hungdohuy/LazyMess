@@ -23,7 +23,7 @@ use std::sync::OnceLock;
 use serde::Serialize;
 
 /// The product name every `{app}` placeholder becomes.
-pub(crate) const APP_NAME: &str = "Chatpane";
+pub(crate) const APP_NAME: &str = "LazyMess";
 
 /// The `Settings::language` value that follows the OS's preferred languages.
 pub(crate) const SYSTEM: &str = "system";

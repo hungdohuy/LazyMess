@@ -164,7 +164,8 @@ pub(crate) struct Settings {
     #[serde(deserialize_with = "or_default")]
     pub(crate) theme: ThemeChoice,
     /// The color theme on top of light/dark: a built-in id or an imported
-    /// theme's id (see themes.rs). "default" is Messenger's own look.
+    /// theme's id (see themes.rs). "default" is LazyMess's own look,
+    /// "messenger" Messenger's.
     pub(crate) color_theme: String,
     /// Accent color as "#rrggbb", or empty to use the theme's own accent.
     pub(crate) accent_color: String,
@@ -912,7 +913,7 @@ pub(crate) fn clear_pending_webview_data(app: &tauri::AppHandle) {
     };
     let mut paths = webview_data_paths(app);
     if kind == ACCOUNT_RESET {
-        log::info!("resetting Chatpane's account data");
+        log::info!("resetting LazyMess's account data");
         paths.extend(account_data_paths(app));
     }
 
@@ -928,7 +929,7 @@ pub(crate) fn clear_pending_webview_data(app: &tauri::AppHandle) {
     if failures.is_empty() {
         if started.elapsed() > CLEAR_RETRY_INTERVAL {
             log::info!(
-                "cleared Chatpane's data after waiting {} ms for files in use",
+                "cleared LazyMess's data after waiting {} ms for files in use",
                 started.elapsed().as_millis()
             );
         }
@@ -1205,7 +1206,7 @@ mod tests {
         );
         assert!(
             !s.tray_notice_shown,
-            "the first hide-to-tray should explain where Chatpane went"
+            "the first hide-to-tray should explain where LazyMess went"
         );
         assert!(!s.system_emoji, "system_emoji should default to false");
         assert!(

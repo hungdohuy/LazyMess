@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} नहीं जोड़ी जा सकी: इस नाम की बहुत सारी साउंड पहले से मौजूद हैं।",
   "sound.error.io": "{file} नहीं जोड़ी जा सकी: {error}",
   "theme.name.default": "डिफ़ॉल्ट",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

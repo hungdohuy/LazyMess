@@ -2,12 +2,12 @@
 
 use std::path::PathBuf;
 
-pub(crate) const UPDATE_INSTRUCTIONS: &str = "This debug installation receives debug drafts through chatpane-debug-update. Release updates are blocked. New debug builds install only while Chatpane is quit.";
+pub(crate) const UPDATE_INSTRUCTIONS: &str = "This debug installation receives debug drafts through chatpane-debug-update. Release updates are blocked. New debug builds install only while LazyMess is quit.";
 
 fn install_dir() -> Option<PathBuf> {
     let home = PathBuf::from(std::env::var_os("HOME")?);
     Some(if cfg!(target_os = "macos") {
-        home.join("Library/Application Support/ChatpaneDebug")
+        home.join("Library/Application Support/LazyMessDebug")
     } else {
         home.join(".local/share/chatpane-debug")
     })
@@ -54,14 +54,14 @@ pub(crate) fn spawn_staged_build_notices(app: tauri::AppHandle) {
             }
             let short = build.revision.get(..12).unwrap_or(&build.revision);
             log::info!(
-                "debug build {} {short} is staged until Chatpane quits",
+                "debug build {} {short} is staged until LazyMess quits",
                 build.version
             );
             crate::notifications::show_app_notice(
                 &app,
-                "Chatpane debug update ready".into(),
+                "LazyMess debug update ready".into(),
                 format!(
-                    "Chatpane {} debug ({short}) is staged. Quit Chatpane to install it; the updater runs every five minutes while Chatpane is closed.",
+                    "LazyMess {} debug ({short}) is staged. Quit LazyMess to install it; the updater runs every five minutes while LazyMess is closed.",
                     build.version
                 ),
             );
@@ -99,7 +99,7 @@ pub(crate) fn startup() -> bool {
     if let Some(dir) = install_dir() {
         if dir.join("debug-only").exists() && !cfg!(feature = "diagnostics") {
             eprintln!(
-                "Chatpane: this machine requires a diagnostics debug build. Run chatpane-debug-update."
+                "LazyMess: this machine requires a diagnostics debug build. Run chatpane-debug-update."
             );
             std::process::exit(1);
         }
@@ -137,7 +137,7 @@ pub(crate) fn startup() -> bool {
             let lock = match lock {
                 Ok(lock) => lock,
                 Err(error) => {
-                    eprintln!("Chatpane debug install lock: {error}");
+                    eprintln!("LazyMess debug install lock: {error}");
                     std::process::exit(if exclusive { 75 } else { 1 });
                 }
             };
@@ -166,19 +166,19 @@ pub(crate) fn startup() -> bool {
     crate::identity::migrate();
     #[cfg(all(unix, debug_assertions))]
     if let Err(error) = capture_native_output() {
-        eprintln!("Chatpane could not capture native diagnostics: {error}");
+        eprintln!("LazyMess could not capture native diagnostics: {error}");
     }
     if cfg!(debug_assertions) {
         let previous = std::panic::take_hook();
         std::panic::set_hook(Box::new(move |info| {
             eprintln!(
-                "Chatpane panic: {info}\n{}",
+                "LazyMess panic: {info}\n{}",
                 std::backtrace::Backtrace::force_capture()
             );
             previous(info);
         }));
         eprintln!(
-            "Chatpane debug {} revision={} diagnostics={}",
+            "LazyMess debug {} revision={} diagnostics={}",
             env!("CARGO_PKG_VERSION"),
             env!("CHATPANE_BUILD_REVISION"),
             cfg!(feature = "diagnostics")

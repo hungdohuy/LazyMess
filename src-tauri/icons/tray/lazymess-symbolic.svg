@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 14 80 74">
+  <!-- LazyMess tray icon (template): chat bubble with the prompt and block cursor cut out -->
+  <defs><mask id="cut"><rect x="0" y="0" width="100" height="100" fill="#fff"/>
+    <path d="M29 36.5 L38.5 45 L29 53.5" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="45" y="36" width="10" height="18" rx="1.6" fill="#000"/></mask></defs>
+  <path d="M30 20 H70 A14 14 0 0 1 84 34 V56 A14 14 0 0 1 70 70 H44 L27 82 L30 70 A14 14 0 0 1 16 56 V34 A14 14 0 0 1 30 20 Z" fill="#000" mask="url(#cut)"/>
+</svg>

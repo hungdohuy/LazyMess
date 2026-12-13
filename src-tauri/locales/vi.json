@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Không thể thêm {file}: đã có quá nhiều âm thanh trùng tên.",
   "sound.error.io": "Không thể thêm {file}: {error}",
   "theme.name.default": "Mặc định",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

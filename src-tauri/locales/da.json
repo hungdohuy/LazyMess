@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Kunne ikke tilføje {file}: For mange lyde har allerede samme navn.",
   "sound.error.io": "Kunne ikke tilføje {file}: {error}",
   "theme.name.default": "Standard",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

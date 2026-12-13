@@ -115,7 +115,7 @@ Linux software centers show release notes from the AppStream metadata. The
 release workflow copies the draft's opening paragraph, **What's New** and
 **Bug Fixes** into the packaged metainfo (`scripts/release/metainfo.ts`), so
 don't add `<release>` entries to
-`src-tauri/linux/app.chatpane.Chatpane.metainfo.xml` by hand.
+`src-tauri/linux/app.lazymess.LazyMess.metainfo.xml` by hand.
 
 `.github/workflows/release.yml` requires a non-empty curated draft, builds 6
 targets, signs + notarizes macOS, attaches artifacts without rewriting the title

@@ -1,6 +1,6 @@
 {
   "name": "chatpane",
-  "version": "3.4.1",
+  "version": "1.0.0",
   "description": "An unofficial desktop app for Facebook Messenger, built with Tauri.",
   "license": "MIT",
   "type": "module",

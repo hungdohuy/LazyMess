@@ -341,6 +341,7 @@
   "sound.error.name_taken": "تعذّرت إضافة {file}: توجد أصوات كثيرة جدًا تحمل الاسم نفسه.",
   "sound.error.io": "تعذّرت إضافة {file}: {error}",
   "theme.name.default": "افتراضي",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

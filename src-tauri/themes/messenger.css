@@ -1,0 +1,35 @@
+/* LazyMess theme
+   name: Messenger
+   translucent: yes
+*/
+
+/* Messenger's own look. It sets no colors: every rule here is for a
+   translucent window only, so a solid window stays exactly Messenger's.
+   The panes mix Messenger's own card color (#ffffff light, #242526 dark). */
+html[data-chatpane-translucent] {
+  --chatpane-list-opacity: 0.4;
+  --chatpane-chat-opacity: 0.75;
+}
+/* Where only the tinted wallpaper shows through, the panes can be lighter. */
+html[data-chatpane-translucent="wallpaper"] {
+  --chatpane-list-opacity: 0.25;
+  --chatpane-chat-opacity: 0.6;
+}
+
+/* Gray text moves 40% toward the main text, so it stays readable over what
+   shows through (light #65686c → #404244, dark #b0b3b8 → #c4c7cc). Facebook
+   declares these again on its light and dark islands. */
+html[data-chatpane-translucent]:not([data-chatpane-dark]),
+html[data-chatpane-translucent] .__fb-light-mode {
+  --secondary-text: #404244;
+  --secondary-icon: #404244;
+  --placeholder-text: #404244;
+  --placeholder-icon: #404244;
+}
+html[data-chatpane-translucent][data-chatpane-dark],
+html[data-chatpane-translucent] .__fb-dark-mode {
+  --secondary-text: #c4c7cc;
+  --secondary-icon: #c4c7cc;
+  --placeholder-text: #c4c7cc;
+  --placeholder-icon: #c4c7cc;
+}

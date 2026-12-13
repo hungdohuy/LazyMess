@@ -41,8 +41,7 @@ use crate::themes::{
 };
 
 const CHATPANE_ID: &str = "chatpane";
-const CHATPANE_CATALOG: &str =
-    "https://raw.githubusercontent.com/hungdohuy/macmess/main/themes/";
+const CHATPANE_CATALOG: &str = "https://raw.githubusercontent.com/hungdohuy/macmess/main/themes/";
 pub(crate) const INDEX_MAX_BYTES: u64 = 256 * 1024;
 const INDEX_MAX_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const CATALOGS_DIR: &str = "catalogs";
@@ -104,7 +103,7 @@ impl Catalog {
 
     fn chatpane() -> Self {
         Self::new(CHATPANE_ID, APP_NAME, CHATPANE_CATALOG, "index.json")
-            .expect("Chatpane's catalog is an HTTPS folder")
+            .expect("LazyMess's catalog is an HTTPS folder")
     }
 
     /// A collection added from a link; None when its record is unusable.
@@ -415,7 +414,7 @@ impl Fetcher {
             .https_only(catalog.base.scheme() == "https")
             .connect_timeout(Duration::from_secs(15))
             .timeout(Duration::from_secs(60))
-            .user_agent(concat!("Chatpane/", env!("CARGO_PKG_VERSION")))
+            .user_agent(concat!("LazyMess/", env!("CARGO_PKG_VERSION")))
             .build()
             .map_err(|error| StoreError::Unreadable(error.to_string()))?;
         Ok(Self {

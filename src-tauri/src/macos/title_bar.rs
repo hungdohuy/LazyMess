@@ -109,7 +109,7 @@ fn drag_view_class() -> &'static AnyClass {
     static CLASS: OnceLock<&'static AnyClass> = OnceLock::new();
     CLASS.get_or_init(|| {
         let superclass = AnyClass::get(c"NSView").expect("AppKit has NSView");
-        let mut builder = ClassBuilder::new(c"ChatpaneTitleBarDragView", superclass)
+        let mut builder = ClassBuilder::new(c"LazyMessTitleBarDragView", superclass)
             .expect("the drag view class is registered once");
         // SAFETY: each method matches its selector's Objective-C signature.
         unsafe {

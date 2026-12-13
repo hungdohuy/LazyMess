@@ -341,6 +341,7 @@
   "sound.error.name_taken": "ເພີ່ມ {file} ບໍ່ໄດ້: ມີສຽງທີ່ໃຊ້ຊື່ດຽວກັນຫຼາຍເກີນໄປແລ້ວ.",
   "sound.error.io": "ເພີ່ມ {file} ບໍ່ໄດ້: {error}",
   "theme.name.default": "ຄ່າເລີ່ມຕົ້ນ",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

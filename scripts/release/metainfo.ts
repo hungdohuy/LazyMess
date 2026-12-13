@@ -4,7 +4,7 @@
 // bundling and doesn't commit the result.
 // Usage: bun scripts/release/metainfo.ts <version>
 
-const METAINFO = "src-tauri/linux/app.chatpane.Chatpane.metainfo.xml";
+const METAINFO = "src-tauri/linux/app.lazymess.LazyMess.metainfo.xml";
 /** Sections written for people using the app; Internal and the like are left out. */
 const USER_SECTIONS = new Set(["What's New", "Bug Fixes"]);
 

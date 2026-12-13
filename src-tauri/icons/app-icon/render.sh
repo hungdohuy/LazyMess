@@ -13,9 +13,12 @@ for svg in "$here"/*.svg; do
   rsvg-convert -w 256 -h 256 "$svg" -o "$here/$name-256.png"
   rsvg-convert -w 96 -h 96 "$svg" -o "$root/dist/app-icons/$name.png"
 done
-source=$(mktemp -t chatpane-icon-XXXXXX.png)
-set=$(mktemp -d -t chatpane-icon-set-XXXXXX)
-trap 'rm -rf "$source" "$set"' EXIT
+# One temporary folder: macOS's mktemp adds its own suffix after a template,
+# so a file template would lose its .png extension.
+work=$(mktemp -d "${TMPDIR:-/tmp}/lazymess-icon.XXXXXX")
+source="$work/source.png"
+set="$work/set"
+trap 'rm -rf "$work"' EXIT
 # Windows shows a chosen icon through its shortcuts, which take .ico files
 # (windows/taskbar_icon.rs). color-light is the installed icon.
 for name in color-dark mono-light mono-dark; do

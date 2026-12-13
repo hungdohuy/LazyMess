@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Nem adható hozzá: {file}. Már túl sok hang viseli ugyanezt a nevet.",
   "sound.error.io": "Nem adható hozzá: {file} – {error}",
   "theme.name.default": "Alapértelmezett",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

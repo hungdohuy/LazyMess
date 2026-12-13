@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} যোগ করা যায়নি: এই নামে আগে থেকেই অনেকগুলো সাউন্ড আছে।",
   "sound.error.io": "{file} যোগ করা যায়নি: {error}",
   "theme.name.default": "ডিফল্ট",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

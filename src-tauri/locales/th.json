@@ -341,6 +341,7 @@
   "sound.error.name_taken": "เพิ่ม {file} ไม่ได้: มีเสียงที่ใช้ชื่อเดียวกันอยู่มากเกินไปแล้ว",
   "sound.error.io": "เพิ่ม {file} ไม่ได้: {error}",
   "theme.name.default": "ค่าเริ่มต้น",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

@@ -1,65 +1,62 @@
 <p align="center">
-  <img src="app-icon.png" width="128" height="128" alt="Chatpane app icon">
+  <img src="app-icon.png" width="128" height="128" alt="LazyMess app icon">
 </p>
 
-<h1 align="center">Chatpane for Messenger</h1>
+<h1 align="center">LazyMess</h1>
 
 <p align="center">
-  <strong>Facebook Messenger without the Facebook clutter.</strong><br>
-  A free, open-source desktop app for macOS, Windows, and Linux, in 30 languages.
+  <strong>Facebook Messenger as a terminal editor.</strong><br>
+  A free, open-source desktop app for Messenger with a LazyVim-style look: chats
+  as files in an explorer, tabs for open chats, numbered lines and a status line.
 </p>
 
 <p align="center">
   <a href="https://github.com/hungdohuy/macmess/releases/latest"><img src="https://img.shields.io/github/v/release/hungdohuy/macmess?label=latest&style=flat-square" alt="Latest release"></a>
-  <a href="https://github.com/hungdohuy/macmess/actions/workflows/ci.yml"><img src="https://github.com/hungdohuy/macmess/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/hungdohuy/macmess?style=flat-square" alt="MIT license"></a>
-</p>
-
-<p align="center">
-  <a href="https://chatpane.app/">
-    <img src="docs/chatpane-screenshot.png" alt="Chatpane showing Messenger in a focused desktop window" width="860">
-  </a>
 </p>
 
 <h2 align="center">Download</h2>
 
-<table align="center">
-  <tr>
-    <td align="center" width="220">
-      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_mac_arm.dmg">
-        <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
-        <strong>Download for macOS</strong><br>
-        <sub>Apple Silicon &middot; .dmg</sub>
-      </a>
-    </td>
-    <td align="center" width="220">
-      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_win_x64_setup.exe">
-        <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
-        <strong>Download for Windows</strong><br>
-        <sub>64-bit installer &middot; .exe</sub>
-      </a>
-    </td>
-    <td align="center" width="220">
-      <a href="https://github.com/hungdohuy/macmess/releases/download/v3.4.1/Chatpane_3.4.1_lin_x64.AppImage">
-        <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
-        <strong>Download for Linux</strong><br>
-        <sub>AppImage &middot; x64</sub>
-      </a>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <a href="https://github.com/hungdohuy/macmess/releases/download/v1.0.0/LazyMess_1.0.0_aarch64.dmg">
+    <img src="docs/icons/download.svg" width="56" height="56" alt=""><br>
+    <strong>Download for macOS</strong><br>
+    <sub>Apple Silicon &middot; .dmg</sub>
+  </a>
+</p>
 
 <p align="center">
   <sub>
-    Intel Mac, Windows ARM, Linux ARM, portable Windows, <code>.deb</code>, or <code>.rpm</code>?
-    <a href="https://github.com/hungdohuy/macmess/releases/latest">See every download →</a>
+    The macOS build isn't signed with an Apple Developer ID yet. After moving
+    LazyMess to Applications, run
+    <code>xattr -dr com.apple.quarantine /Applications/LazyMess.app</code>
+    once, or right-click it and choose Open. Linux builds will follow.
   </sub>
 </p>
 
-<p align="center">
-  <code>brew install --cask kristofferR/tap/chatpane</code><br>
-  <code>winget install chatpane</code>
-</p>
+## Thanks to Chatpane
+
+LazyMess is a fork of [Chatpane](https://github.com/kristofferR/Chatpane) by
+[Kristoffer Risanger (kristofferR)](https://github.com/kristofferR). Nearly
+everything that makes it work, from the native window and notifications to
+the theme system, the 30 translations and the careful Messenger integration,
+is Chatpane's, and it stays under Chatpane's MIT license. Thank you, Kris,
+for building it so well and sharing it openly. If you want the original app,
+with signed builds for every platform, get it at
+[chatpane.app](https://chatpane.app/).
+
+What LazyMess adds:
+
+- **A LazyVim look as the default theme**: chats as Rust files and groups as
+  folders in an explorer you can hide, tabs for the chats you keep open
+  (double-click or send a message), numbered lines, a NORMAL/INSERT status line.
+- **Shortcuts**: Cmd+1–9 switch tabs; Cmd+K opens the hidden chat list at its search.
+- **Typing Vietnamese (Telex)**: a chat or tab opens on the first click, not the second.
+- **New themes**: Neovim, mIRC and Yahoo Messenger styles.
+- **A new name and icon**. On first launch LazyMess moves over an existing
+  Chatpane install's sign-in, settings and themes.
+
+The rest of this page describes the app as Chatpane documents it.
 
 ---
 

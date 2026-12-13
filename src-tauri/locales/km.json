@@ -341,6 +341,7 @@
   "sound.error.name_taken": "មិនអាចបន្ថែម {file} បានទេ៖ មានសំឡេងច្រើនពេកដែលប្រើឈ្មោះដូចគ្នារួចហើយ។",
   "sound.error.io": "មិនអាចបន្ថែម {file} បានទេ៖ {error}",
   "theme.name.default": "លំនាំដើម",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

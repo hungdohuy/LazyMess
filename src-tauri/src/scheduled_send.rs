@@ -155,7 +155,7 @@ impl Store {
     fn persist(&self, items: &[Message]) -> Result<(), String> {
         if self.unavailable {
             return Err(
-                "Scheduled messages could not be loaded. Restart Chatpane to retry.".into(),
+                "Scheduled messages could not be loaded. Restart LazyMess to retry.".into(),
             );
         }
         let parent = self.path.parent().ok_or("No schedule directory")?;

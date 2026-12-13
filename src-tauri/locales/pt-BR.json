@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Não foi possível adicionar {file}: já existem sons demais com esse nome.",
   "sound.error.io": "Não foi possível adicionar {file}: {error}",
   "theme.name.default": "Padrão",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

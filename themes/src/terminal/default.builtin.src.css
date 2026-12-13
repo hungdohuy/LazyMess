@@ -1,0 +1,421 @@
+/* LazyMess theme
+   name: Default
+   author: hungdohuy
+   mode: dark
+   preview: #1a1b29 #1a1b29 #1d1f2e #c3e88d #282b41
+*/
+{{include:base.css}}
+/* LazyMess's own look, built into the app as its Default theme
+   (src-tauri/themes/default.css). Neovim set up as LazyVim, in its default
+   colour scheme (Tokyo Night,
+   moon): the explorer at the left in a rounded orange box, every chat a
+   Rust file named in PascalCase ("HoiBanhLong.rs"; groups are
+   folders), a button to show and hide it, tabs over the chat for the chats
+   opened in this window (two or more, named the same way), numbered lines
+   kept tight, your messages at the right and theirs at the left, and a
+   lualine-style status line.
+
+   Colours are Tokyo Night's (moon) palette; spacing is UNMEASURED. No
+   LazyVim or Neovim logo is drawn. Not affiliated with LazyVim, Neovim or
+   Tokyo Night. The tabs and the folders need Chatpane's open-chats and
+   row-kind hooks, the button Chatpane's list-toggle hook. */
+:root {
+  /* Tokyo Night (moon), its backgrounds 15% darker. */
+  --t-bg: #1d1f2e;
+  --t-bg-2: #1a1b29;
+  --t-fg: #c8d3f5;
+  /* Your messages: strings. */
+  --t-cmd: #c3e88d;
+  --t-dim: #636da6;
+  --t-prompt: #c3e88d;
+  --t-accent: #82aaff;
+  --t-name: #86e1fc;
+  --t-warn: #ffc777;
+  --t-cursor: #c8d3f5;
+  --t-line: #282b41;
+  --t-hover: #282b4199;
+  --t-hl: #263664;
+  --t-selection: #263664;
+  --t-sel-bg: #82aaff;
+  --t-sel-fg: #171925;
+  --t-shadow: #151723;
+  --n-status-bg: #1a1b29;
+  --n-status-fg: #828bb8;
+  --n-status-h: 22px;
+  --n-mode-fg: #171925;
+  --n-linenr: #323852;
+  --n-time: #636da6;
+  --n-sidebar: #1a1b29;
+  --n-keyword: #c099ff;
+  --n-cursor-nr: #ff966c;
+  /* The explorer's border, the tabs' height. */
+  --lv-orange: #ff966c;
+  --lv-tabs-h: 28px;
+}
+{{include:editor.css}}
+/* ------------------------------ LazyVim ------------------------------ */
+
+/* Icons: Tokyo Night's blue folders; every one-to-one chat a Rust file. (These come after the editor's rules, which they replace.) */
+:root {
+  --n-icon-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2382aaff' d='M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8z'/%3E%3C/svg%3E");
+  --n-icon-folder-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2382aaff' d='M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z'/%3E%3Cpath fill='%23b4c6ff' d='M4 10h18l-2 10H2z'/%3E%3C/svg%3E");
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"]:is([href]) {
+  --n-file: var(--n-icon-rs);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-row-kind="group"] a[role="link"] {
+  --n-file: var(--n-icon-folder);
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-row-kind="group"] a[role="link"][aria-current="page"] {
+  --n-file: var(--n-icon-folder-open);
+}
+
+/* The explorer: the title as the open folder in orange, the search in a
+   rounded orange box with "Explorer" on its border. */
+html[data-chatpane-chats] [data-chatpane-list] h1,
+html[data-chatpane-chats] [data-chatpane-list] h1 span {
+  color: var(--lv-orange) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] label:has(input[type="search"]) {
+  position: relative !important;
+  overflow: visible !important;
+  border: 1px solid var(--lv-orange) !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] label:has(input[type="search"]):focus-within {
+  box-shadow: none !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] label:has(input[type="search"])::before {
+  content: " Explorer ";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  translate: -50% 0;
+  background: var(--n-sidebar);
+  color: var(--lv-orange);
+  font: 12px/14px var(--t-mono);
+  white-space: pre;
+  pointer-events: none;
+}
+html[data-chatpane-chats] [data-chatpane-list] label > span:has(> svg)::after {
+  content: ">";
+  color: var(--t-accent);
+}
+html[data-chatpane-chats] [data-chatpane-list] input[type="search"] {
+  caret-color: var(--t-fg) !important;
+}
+html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-current="page"] {
+  box-shadow: none !important;
+}
+
+/* Names in TypeScript's PascalCase: words joined, each capitalised, and
+   ".rs" after a person's name. Accents stay. Hide Names & Avatars blurs
+   these too. */
+@container style(--t-row: 1) {
+  div > span[dir="auto"]:first-child {
+    display: flex !important;
+    min-width: 0 !important;
+    text-transform: capitalize !important;
+    word-spacing: -1ch !important;
+  }
+  div > span[dir="auto"]:first-child > span {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+  }
+  [role="row"]:not([data-chatpane-row-kind="group"]) div > span[dir="auto"]:first-child::after {
+    content: ".rs";
+    flex: none;
+    color: var(--t-dim);
+    font-weight: 400;
+    text-transform: none;
+  }
+}
+
+/* Tabs over the chat, one per chat opened in this window, while there are
+   two or more: an icon, the chat's name as its file and a close button; the chat
+   showing lit, italic, with a blue bar at its left. Chatpane draws the bar
+   outside Facebook's page and says where the chat is. */
+html[data-chatpane-chats][data-chatpane-open-chats]:not([data-chatpane-media]) [data-chatpane-open-chats-bar] {
+  display: flex;
+  position: fixed;
+  z-index: 2147482500;
+  top: var(--chatpane-title-bar-inset, 0px);
+  left: var(--chatpane-main-left, 0px);
+  width: var(--chatpane-main-width, 0px);
+  height: var(--lv-tabs-h);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  background: var(--t-bg-2);
+  box-shadow: inset 0 -1px 0 var(--t-line);
+}
+html[data-chatpane-chats][data-chatpane-open-chats]:not([data-chatpane-title-bar="macos"]) [role="main"] {
+  margin-top: var(--lv-tabs-h) !important;
+}
+html[data-chatpane-chats][data-chatpane-open-chats][data-chatpane-title-bar="macos"] [role="main"] {
+  margin-top: calc(var(--chatpane-title-bar-inset, 0px) + var(--lv-tabs-h)) !important;
+}
+[data-chatpane-open-chat] {
+  display: flex;
+  flex: none;
+  align-items: center;
+  max-width: 240px;
+  padding: 0 6px 0 12px;
+  box-shadow: inset -1px 0 0 var(--t-line);
+  color: var(--t-dim);
+  font: 13px/1 var(--t-mono);
+  --lv-tab-icon: var(--n-icon-rs);
+}
+[data-chatpane-open-chat][data-chatpane-row-kind="group"] {
+  --lv-tab-icon: var(--n-icon-folder);
+}
+[data-chatpane-open-chat][aria-current="page"] {
+  background: var(--t-bg);
+  box-shadow: inset 2px 0 0 var(--t-accent), inset -1px 0 0 var(--t-line);
+  color: var(--t-fg);
+  font-style: italic;
+  font-weight: 700;
+}
+[data-chatpane-open-chat] > a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: var(--lv-tabs-h);
+  color: inherit;
+  text-decoration: none;
+}
+[data-chatpane-open-chat] > a::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  background: var(--lv-tab-icon) center / contain no-repeat;
+}
+[data-chatpane-open-chat-name] {
+  display: inline-block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+  word-spacing: -1ch;
+}
+[data-chatpane-open-chat]:not([data-chatpane-row-kind="group"]) > a::after {
+  content: ".rs";
+  flex: none;
+}
+[data-chatpane-open-chat-close] {
+  flex: none;
+  margin-left: 8px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
+  color: var(--t-dim);
+  font: 14px/1 var(--t-mono);
+  cursor: pointer;
+}
+[data-chatpane-open-chat-close]:hover {
+  color: #ff757f;
+}
+
+/* Dates: folds, in the comments' italic. */
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] > span > span {
+  font-style: italic !important;
+}
+
+/* The status line as lualine draws it: the mode in a blue block with an
+   arrow at its end (green while you type), the file's details at the
+   right on the dark bar. */
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"])::before {
+  padding-right: 10px;
+  clip-path: polygon(0 0, calc(100% - 9px) 0, 100% 50%, calc(100% - 9px) 100%, 0 100%);
+}
+html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"])::after {
+  content: "messenger/chat.rs   utf-8 \2502 rust \2502 Top ";
+  left: 11ch;
+}
+
+/* The explorer's button, in the strip at the top left (after the window
+   buttons on a Mac): a sidebar icon, blue while the explorer is hidden. */
+:root {
+  --lv-icon-sidebar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23828bb8' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3C/svg%3E");
+  --lv-icon-sidebar-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2382aaff' stroke-width='2'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Cpath d='M9 4v16'/%3E%3C/svg%3E");
+}
+html[data-chatpane-chats]:not([data-chatpane-media]) [data-chatpane-list-toggle] {
+  display: block;
+  position: fixed;
+  z-index: 2147483002;
+  top: 0;
+  left: 8px;
+  width: 28px;
+  height: max(var(--chatpane-title-bar-inset, 0px), 24px);
+  padding: 0;
+  border: 0;
+  background: var(--lv-icon-sidebar) center / 16px no-repeat;
+  cursor: pointer;
+}
+html[data-chatpane-chats][data-chatpane-title-bar="macos"] [data-chatpane-list-toggle] {
+  left: 78px;
+}
+html[data-chatpane-chats] [data-chatpane-list-toggle][aria-pressed="true"] {
+  background-image: var(--lv-icon-sidebar-on);
+}
+html[data-chatpane-chats][data-chatpane-list-hidden] [data-chatpane-list] {
+  display: none !important;
+}
+
+/* Your messages at the right, theirs at the left; the line numbers, times
+   and names stay in the gutter. Messenger lays yours out reversed, at the
+   right: the terminal turned them back, and this turns them again. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"]:has(> [role="presentation"]:first-child > [role="presentation"] > [role="none"]) {
+  flex-direction: row-reverse !important;
+}
+@container style(--t-own: 1) {
+  html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > [role="presentation"] > [role="presentation"]:first-child {
+    order: 0;
+  }
+  [role="presentation"] {
+    align-items: flex-end !important;
+  }
+}
+/* A reply's quote over your message: at the right, its bar on that side. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"] > div:not([role]) > [role="presentation"] {
+  flex-direction: row-reverse !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"] > div:not([role]) > [role="presentation"] > [role="presentation"]:first-child {
+  order: 0;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"] > div:not([role]) [role="button"] {
+  box-shadow: inset -2px 0 0 var(--t-dim) !important;
+  padding-left: 0 !important;
+  padding-right: 8px !important;
+}
+/* Your message's actions on hover go to its left, clear of the text. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"] [role="toolbar"] > [role="presentation"] > [role="presentation"]:has([role="button"]) {
+  left: 8px !important;
+  right: auto !important;
+}
+
+/* Tight lines: 18px each, 1px apart, a new sender 4px further. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] {
+  padding-top: 1px !important;
+  padding-bottom: 1px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender]:not([data-chatpane-sender-repeat]) {
+  margin-top: 4px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-message-id] [dir="auto"] {
+  line-height: 18px !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="them"][data-chatpane-sender-name]::before,
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"]::before,
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-time]::after {
+  top: 1px;
+  line-height: 18px;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="date_break"] {
+  padding: 4px 0 !important;
+}
+
+/* The same PascalCase over the chat: the header's name (".rs" after a
+   person's). */
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3) {
+  display: flex !important;
+  align-items: center !important;
+  min-width: 0 !important;
+  text-transform: capitalize !important;
+  word-spacing: -1ch !important;
+}
+html[data-chatpane-chats][data-chatpane-chat-kind="direct"] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)::after {
+  content: ".rs";
+  flex: none;
+  color: var(--t-dim);
+  font-weight: 400;
+  text-transform: none;
+}
+
+/* Names over the messages, not in the gutter: once over each sender's run
+   of messages, on a line of their own, theirs at the left and yours at the
+   right like the messages, in PascalCase. The gutter keeps the line number
+   and the time, on the message's line. Hide Names & Avatars takes the
+   names away, and these lines with them. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender]::before {
+  content: none !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])::before {
+  content: attr(data-chatpane-sender-name) !important;
+  display: block;
+  position: static;
+  width: auto;
+  margin-left: var(--t-gutter);
+  padding: 0 4px 0 0;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-transform: capitalize;
+  word-spacing: -1ch;
+  color: var(--t-name);
+  font: 700 13px/18px var(--t-mono);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])::before {
+  text-align: right;
+  color: var(--n-keyword);
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])[data-chatpane-time]::after {
+  top: 19px;
+}
+
+/* Even sides: with the names over the messages the gutter only holds the
+   line number and the time, so it narrows to them (96px), leaving 16px
+   before their messages; yours stop the same 16px short of the right edge,
+   and your name lines up with them. */
+html[data-chatpane-chats] [role="main"] [role="log"] {
+  --t-gutter: 96px;
+  --lv-edge: 8px;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] > :is([role="presentation"], div:not([role])) {
+  width: calc(100% - var(--t-gutter) - var(--lv-edge)) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])::before {
+  padding-right: calc(var(--lv-edge) + 9px);
+}
+
+/* The conversation drawn in towards the middle: the same space on both
+   sides (--lv-side, 7% of the chat's width, 11px to 112px), so the
+   eye moves less between theirs at the left and yours at the right. The
+   messages sit 2 characters in from their sender's name: right of it for
+   theirs, left of it for yours. */
+html[data-chatpane-chats] [role="main"] [role="log"] {
+  --lv-side: clamp(11px, 7cqw, 112px);
+  --lv-indent: 2ch;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="them"] > :is([role="presentation"], div:not([role])) {
+  margin-left: calc(var(--t-gutter) + var(--lv-side) + var(--lv-indent)) !important;
+  width: calc(100% - var(--t-gutter) - 2 * var(--lv-side) - var(--lv-indent)) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"] > :is([role="presentation"], div:not([role])) {
+  margin-left: calc(var(--t-gutter) + var(--lv-side)) !important;
+  width: calc(100% - var(--t-gutter) - 2 * var(--lv-side) - var(--lv-indent)) !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])::before {
+  margin-left: calc(var(--t-gutter) + var(--lv-side));
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender="me"][data-chatpane-sender-name][data-chatpane-run-start]:not([data-chatpane-sender-repeat])::before {
+  padding-right: calc(var(--lv-side) + 9px);
+}
+
+/* One icon per chat wherever it shows: the explorer, its tab and the
+   chat's header. A person is a TypeScript file; a group a folder, open
+   while it is the chat showing. */
+html[data-chatpane-chats] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)::before {
+  background-image: var(--n-icon-rs);
+}
+html[data-chatpane-chats][data-chatpane-chat-kind="group"] [role="main"] [data-chatpane-ui="chat-header"] :is(h1, h2, h3)::before {
+  background-image: var(--n-icon-folder-open);
+}
+[data-chatpane-open-chat][aria-current="page"][data-chatpane-row-kind="group"] {
+  --lv-tab-icon: var(--n-icon-folder-open);
+}

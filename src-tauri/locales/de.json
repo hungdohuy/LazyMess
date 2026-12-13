@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} konnte nicht hinzugefügt werden: Zu viele Töne haben bereits diesen Namen.",
   "sound.error.io": "{file} konnte nicht hinzugefügt werden: {error}",
   "theme.name.default": "Standard",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

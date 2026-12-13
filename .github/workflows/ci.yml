@@ -68,7 +68,7 @@ jobs:
           set -euo pipefail
           validation_tmp=$(mktemp -d)
           trap 'rm -rf "$validation_tmp"' EXIT
-          metadata=src-tauri/linux/app.chatpane.Chatpane.metainfo.xml
+          metadata=src-tauri/linux/app.lazymess.LazyMess.metainfo.xml
           if [[ "$(appstreamcli validate --help)" == *"--strict"* ]]; then
             appstreamcli validate --no-net --strict "$metadata"
           else
@@ -90,10 +90,10 @@ jobs:
             -e '/{{\/if}}/d' \
             -e 's/{{categories}}/Network;/' \
             -e 's/{{comment}}/Unofficial desktop app for Facebook Messenger/' \
-            -e 's/{{exec}}/chatpane/g' \
-            -e 's/{{icon}}/chatpane/g' \
-            -e 's/{{name}}/Chatpane/g' \
-            src-tauri/linux/chatpane.desktop.hbs > "$rendered"
+            -e 's/{{exec}}/lazymess/g' \
+            -e 's/{{icon}}/lazymess/g' \
+            -e 's/{{name}}/LazyMess/g' \
+            src-tauri/linux/lazymess.desktop.hbs > "$rendered"
           desktop-file-validate "$rendered"
 
       - name: Reject private contact details in packaging

@@ -60,7 +60,7 @@ fn share_and_star_items(
 
 fn about_metadata(version: &str) -> AboutMetadata<'static> {
     AboutMetadata {
-        name: Some("Chatpane".into()),
+        name: Some("LazyMess".into()),
         version: Some(version.into()),
         authors: Some(vec!["kristofferR".into()]),
         comments: Some(t("menu.about_comments").into()),
@@ -1628,7 +1628,7 @@ mod tests {
     fn about_dialog_has_visible_product_metadata() {
         let metadata = about_metadata("1.12.0");
 
-        assert_eq!(metadata.name.as_deref(), Some("Chatpane"));
+        assert_eq!(metadata.name.as_deref(), Some("LazyMess"));
         assert_eq!(metadata.version.as_deref(), Some("1.12.0"));
         assert_eq!(metadata.authors, Some(vec!["kristofferR".into()]));
         assert_eq!(metadata.license.as_deref(), Some("MIT"));

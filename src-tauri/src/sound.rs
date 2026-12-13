@@ -56,8 +56,8 @@ const MAX_SOUND_BYTES: u64 = 10 * 1024 * 1024;
 
 /// Messenger's sound, copied from the page. Settings lists it as Messenger,
 /// never under this name.
-const MESSENGER_SOUND: &str = "Chatpane Messenger";
-const MESSENGER_SOUND_FILE: &str = "Chatpane Messenger.wav";
+const MESSENGER_SOUND: &str = "LazyMess Messenger";
+const MESSENGER_SOUND_FILE: &str = "LazyMess Messenger.wav";
 /// Messenger's sound is about 200 KB; the page sends at most ten seconds.
 const MAX_MESSENGER_SOUND_BYTES: usize = 4 * 1024 * 1024;
 

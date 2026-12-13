@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>app.chatpane.Chatpane</id>
+  <id>app.lazymess.LazyMess</id>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
-  <name>Chatpane</name>
+  <name>LazyMess</name>
   <summary>Unofficial desktop app for Facebook Messenger</summary>
   <description>
     <p>
-      Chatpane wraps Messenger in a small native desktop window and removes the
+      LazyMess wraps Messenger in a small native desktop window and removes the
       surrounding Facebook feed, Reels, Marketplace, and other distractions.
     </p>
     <p>
@@ -16,11 +16,11 @@
     </p>
     <p>
       A Facebook account is required. Voice and video calls are not yet
-      available on Linux. Chatpane is an independent project and is not
+      available on Linux. LazyMess is an independent project and is not
       affiliated with or endorsed by Meta.
     </p>
   </description>
-  <launchable type="desktop-id">Chatpane.desktop</launchable>
+  <launchable type="desktop-id">LazyMess.desktop</launchable>
   <categories>
     <category>Network</category>
     <category>Chat</category>
@@ -33,7 +33,7 @@
     <keyword>Message</keyword>
   </keywords>
   <provides>
-    <binary>chatpane</binary>
+    <binary>lazymess</binary>
   </provides>
   <url type="homepage">https://chatpane.app/</url>
   <url type="bugtracker">https://github.com/hungdohuy/macmess/issues</url>

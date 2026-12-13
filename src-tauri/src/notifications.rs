@@ -1500,7 +1500,7 @@ fn show_linux_notification<F>(
         return;
     }
     let mut notification = notify_rust::Notification::new();
-    notification.appname("Chatpane").summary(title);
+    notification.appname("LazyMess").summary(title);
     if !body.is_empty() {
         notification.body(body);
     }
@@ -1963,8 +1963,8 @@ fn eval_hidden_page_action(
 fn show_action_failure_notification(_app: &tauri::AppHandle, body: &str) {
     let mut notification = notify_rust::Notification::new();
     notification
-        .appname("Chatpane")
-        .summary("Chatpane")
+        .appname("LazyMess")
+        .summary("LazyMess")
         .body(body)
         .hint(notify_rust::Hint::SuppressSound(true));
     if let Err(error) = notification.show() {
@@ -1975,7 +1975,7 @@ fn show_action_failure_notification(_app: &tauri::AppHandle, body: &str) {
 #[cfg(target_os = "macos")]
 fn show_action_failure_notification(_app: &tauri::AppHandle, body: &str) {
     deliver_notification_macos(
-        "Chatpane",
+        "LazyMess",
         body,
         0,
         None,
@@ -1990,7 +1990,7 @@ fn show_action_failure_notification(app: &tauri::AppHandle, body: &str) {
     crate::windows::toast::deliver_notification_windows(
         app,
         crate::windows::toast::WindowsToastOptions {
-            title: "Chatpane".into(),
+            title: "LazyMess".into(),
             body: body.into(),
             avatar: None,
             image: None,
@@ -2892,7 +2892,7 @@ pub(crate) fn show_sync_alert(app: tauri::AppHandle, source: SyncAlertSource, ki
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_nanos() as u64)
         .unwrap_or(1);
-    let title = "Chatpane";
+    let title = "LazyMess";
     let body = body.to_string();
 
     #[cfg(target_os = "macos")]
@@ -3010,7 +3010,7 @@ pub(crate) fn show_app_notice(app: &tauri::AppHandle, title: String, body: Strin
 
 fn deliver_app_notice(app: &tauri::AppHandle, id: u64, title: String, body: String) {
     if let Err(error) = deliver_plain_notice(app, id, title, body, Sound::Silent) {
-        log::warn!("failed to present a Chatpane notice: {error}");
+        log::warn!("failed to present a LazyMess notice: {error}");
     }
 }
 
@@ -3140,7 +3140,7 @@ mod tests {
         assert!(
             macos_blocker_message(1, 2)
                 .unwrap()
-                .contains("turned off for Chatpane")
+                .contains("turned off for LazyMess")
         );
         assert!(
             macos_blocker_message(0, 0)

@@ -80,7 +80,7 @@ describe("hand-maintained injected assets", () => {
     const info = await repoAsset("src-tauri/Info.plist");
 
     expect(info).toContain("<key>NSDownloadsFolderUsageDescription</key>");
-    expect(info).toContain("Chatpane saves photos, videos, and files");
+    expect(info).toContain("LazyMess saves photos, videos, and files");
   });
 
   test("release builds bundle the pre-signed macOS share extension", async () => {

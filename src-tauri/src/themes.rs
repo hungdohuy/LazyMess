@@ -43,13 +43,17 @@ use crate::settings::{AppState, Settings};
 use crate::url_rules::is_messenger_web_url;
 
 pub(crate) const DEFAULT_THEME: &str = "default";
+/// Messenger's own look, with rules only for a translucent window.
+pub(crate) const MESSENGER_THEME: &str = "messenger";
 const THEMES_DIR: &str = "themes";
 pub(crate) const THEME_MAX_BYTES: u64 = 2 * 1024 * 1024;
 
-/// Built-in themes, in gallery order. Default is Messenger's own look: its file
-/// only has rules for a translucent window.
+/// Built-in themes, in gallery order. Default is LazyMess's own look (built
+/// from themes/src/terminal/default.builtin.src.css); Messenger is
+/// Messenger's own, whose file only has rules for a translucent window.
 const BUILT_IN: &[(&str, &str)] = &[
     (DEFAULT_THEME, include_str!("../themes/default.css")),
+    (MESSENGER_THEME, include_str!("../themes/messenger.css")),
     ("oled-black", include_str!("../themes/oled-black.css")),
     ("terminal", include_str!("../themes/terminal.css")),
     ("graphite", include_str!("../themes/graphite.css")),
@@ -1157,6 +1161,7 @@ pub(crate) fn apply_appearance_everywhere(app: &tauri::AppHandle) {
 fn built_in_name(id: &str) -> Option<&'static str> {
     Some(match id {
         DEFAULT_THEME => t("theme.name.default"),
+        MESSENGER_THEME => t("theme.name.messenger"),
         "oled-black" => t("theme.name.oled_black"),
         "terminal" => t("theme.name.terminal"),
         "graphite" => t("theme.name.graphite"),
@@ -1624,20 +1629,29 @@ mod tests {
     fn built_in_themes_have_headers_and_pass_the_checks() {
         for (id, css) in BUILT_IN {
             let header = parse_header(css).unwrap_or_else(|e| panic!("{id}: {e:?}"));
-            // Settings draws Default's card from Messenger's own colors.
+            // Settings draws Messenger's card from Messenger's own colors.
             assert!(
-                *id == DEFAULT_THEME || header.preview.is_some(),
+                *id == MESSENGER_THEME || header.preview.is_some(),
                 "{id} needs a preview for its card"
             );
             check_css(css).unwrap_or_else(|e| panic!("{id}: {e:?}"));
-            // OLED Black stays solid: solid black is its purpose.
-            assert_eq!(header.translucent, *id != "oled-black", "{id}");
+            // OLED Black stays solid: solid black is its purpose. Default,
+            // LazyMess's editor look, is solid too.
+            assert_eq!(
+                header.translucent,
+                *id != "oled-black" && *id != DEFAULT_THEME,
+                "{id}"
+            );
         }
     }
 
     #[test]
-    fn default_changes_nothing_while_the_window_is_solid() {
-        let css = BUILT_IN[0].1;
+    fn messenger_changes_nothing_while_the_window_is_solid() {
+        let css = BUILT_IN
+            .iter()
+            .find(|(id, _)| *id == MESSENGER_THEME)
+            .unwrap()
+            .1;
         // No palette tokens, so no mapping onto Messenger's colors…
         assert!(defined_tokens(css).is_empty());
         assert_eq!(page_theme_css(css), css);

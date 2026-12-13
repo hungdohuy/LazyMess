@@ -341,6 +341,7 @@
   "sound.error.name_taken": "Δεν ήταν δυνατή η προσθήκη του {file}: υπάρχουν ήδη πάρα πολλοί ήχοι με το ίδιο όνομα.",
   "sound.error.io": "Δεν ήταν δυνατή η προσθήκη του {file}: {error}",
   "theme.name.default": "Προεπιλογή",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

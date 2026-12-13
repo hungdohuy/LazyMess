@@ -839,7 +839,7 @@ fn build_app_window_with_render_budget(
                 tauri::async_runtime::spawn_blocking(move || {
                     let denied = folder.is_some_and(|folder| is_folder_access_denied(&folder));
                     if denied {
-                        log::warn!("a download failed because Chatpane may not access its folder");
+                        log::warn!("a download failed because LazyMess may not access its folder");
                     }
                     notify_download_finished(&handle, &webview, &download_id, &url, false, denied);
                 });
@@ -1356,7 +1356,7 @@ pub(crate) fn recreate_messenger_window(
         if memory_recycle || render_budget.used() {
             // Frame recovery and optional recycling are bounded to this window.
             log::error!(
-                "failed to construct replacement Messenger window {label}; reopen Chatpane from the tray or relaunch manually"
+                "failed to construct replacement Messenger window {label}; reopen LazyMess from the tray or relaunch manually"
             );
             crate::webview_watchdog::realtime_window_rebuild_failed(&label);
             app.state::<AppState>()

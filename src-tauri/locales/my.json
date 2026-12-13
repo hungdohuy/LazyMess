@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} ကို ထည့်၍ မရပါ: အမည်တူ အသံတွေ များလွန်းနေပါပြီ။",
   "sound.error.io": "{file} ကို ထည့်၍ မရပါ: {error}",
   "theme.name.default": "မူလ",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

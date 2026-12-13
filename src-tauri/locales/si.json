@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} එක් කළ නොහැකි විය: දැනටමත් ශබ්ද බොහොමයක් එම නම භාවිත කරයි.",
   "sound.error.io": "{file} එක් කළ නොහැකි විය: {error}",
   "theme.name.default": "පෙරනිමි",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",

@@ -561,9 +561,9 @@ fn load_big_icon(
 mod tests {
     use super::new_icon_location;
 
-    const EXE: &str = r"C:\Users\me\AppData\Local\Chatpane\chatpane.exe";
-    const DARK: &str = r"C:\Users\me\AppData\Local\app.chatpane.Chatpane\app-icon-color-dark.ico";
-    const MONO: &str = r"C:\Users\me\AppData\Local\app.chatpane.Chatpane\app-icon-mono-light.ico";
+    const EXE: &str = r"C:\Users\me\AppData\Local\LazyMess\lazymess.exe";
+    const DARK: &str = r"C:\Users\me\AppData\Local\app.lazymess.LazyMess\app-icon-color-dark.ico";
+    const MONO: &str = r"C:\Users\me\AppData\Local\app.lazymess.LazyMess\app-icon-mono-light.ico";
 
     fn location<'a>(current: &str, wanted: Option<&'a str>) -> Option<&'a str> {
         new_icon_location(current, EXE, wanted, &[DARK.into(), MONO.into()])

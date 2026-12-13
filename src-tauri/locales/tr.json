@@ -341,6 +341,7 @@
   "sound.error.name_taken": "{file} eklenemedi: aynı adı taşıyan çok fazla ses var.",
   "sound.error.io": "{file} eklenemedi: {error}",
   "theme.name.default": "Varsayılan",
+  "theme.name.messenger": "Messenger",
   "theme.name.oled_black": "OLED Black",
   "theme.name.terminal": "Terminal",
   "theme.name.graphite": "Graphite",
