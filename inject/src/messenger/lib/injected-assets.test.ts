@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { mkdtemp, readdir, rm } from "node:fs/promises";
+import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -137,112 +137,5 @@ describe("hand-maintained injected assets", () => {
     expect(settings).toContain('<script src="settings-early.js"></script>');
     expect(settings.indexOf('src="settings-early.js"')).toBeLessThan(settings.indexOf("<body>"));
     expect(settings.indexOf('src="settings.js"')).toBeGreaterThan(settings.indexOf('id="check"'));
-  });
-
-  test("every landing locale exposes signed checks and audited consent copy", async () => {
-    const landing = await repoAsset("docs/index.html");
-    const payload = landing.match(/var I18N = \/\*__I18N_LOCALES__\*\/ (\{.*\});\r?\n/)?.[1];
-    expect(payload).toBeTruthy();
-
-    // English ships inline; every other language loads from docs/i18n/<lang>.json.
-    type Locale = { t: Record<string, string> };
-    const locales = JSON.parse(payload || "{}") as Record<string, Locale>;
-    expect(Object.keys(locales)).toEqual(["en"]);
-    const files = (await readdir(fileURLToPath(repoUrl("docs/i18n"))))
-      .filter((name) => name.endsWith(".json"))
-      .map((name) => name.slice(0, -".json".length))
-      .sort();
-    for (const lang of files) {
-      locales[lang] = JSON.parse(await repoAsset(`docs/i18n/${lang}.json`)) as Locale;
-    }
-    expect(Object.keys(locales)).toEqual([
-      "en",
-      "ar",
-      "bn",
-      "cs",
-      "da",
-      "de",
-      "el",
-      "es",
-      "fil",
-      "fr",
-      "hi",
-      "hu",
-      "id",
-      "it",
-      "km",
-      "lo",
-      "my",
-      "nb",
-      "ne",
-      "pl",
-      "pt-BR",
-      "ro",
-      "si",
-      "sv",
-      "th",
-      "tr",
-      "uk",
-      "ur",
-      "vi",
-      "zh-CN",
-    ]);
-
-    const staleQuietHours = [
-      "Set quiet hours",
-      "ساعات هدوء",
-      "horas de silencio",
-      "quiet hours",
-      "heures de silence",
-      "stille timer",
-      "ciszę na wieczór",
-      "horário de silêncio",
-      "ช่วงเวลาห้ามรบกวน",
-      "giờ yên tĩnh",
-    ];
-    const conditionalUpdatePhrases: Record<string, string> = {
-      en: "Automatic Update Checks is enabled",
-      ar: "تفعيل البحث التلقائي عن التحديثات",
-      es: "búsqueda automática de actualizaciones",
-      fil: "naka-enable ang Awtomatikong Pag-check ng Update",
-      fr: "recherche automatique de mises à jour est activée",
-      nb: "automatiske oppdateringssjekker er slått på",
-      pl: "automatyczne sprawdzanie aktualizacji jest włączone",
-      "pt-BR": "verificação automática de atualizações está ativada",
-      th: "เปิดการตรวจหาอัปเดตอัตโนมัติ",
-      vi: "bật Tự động kiểm tra cập nhật",
-    };
-    const signedCheckPayload = landing.match(
-      /var I18N_SIGNED_UPDATE_CHECKS = (\{[\s\S]*?\});/,
-    )?.[1];
-    expect(signedCheckPayload).toBeTruthy();
-    const signedCheckPhrases = JSON.parse(signedCheckPayload || "{}") as Record<string, string>;
-    expect(Object.keys(signedCheckPhrases)).toEqual(Object.keys(locales));
-    expect(landing).toContain("I18N[locale].t['dl.trust'] =");
-    for (const [locale, { t }] of Object.entries(locales)) {
-      const updateAnswer = t["faq.a10"] || "";
-      const trustAnswer = t["faq.a4"] || "";
-      const repairAnswer = t["faq.a7"] || "";
-      const notificationCopy = t["feat.2.body"] || "";
-      const conditionalPhrase = conditionalUpdatePhrases[locale];
-      expect(signedCheckPhrases[locale]).toBeTruthy();
-      if (locale !== "en") {
-        // The prerendered page (scripts/site/build.ts) must carry the phrase.
-        const page = await repoAsset(`docs/${locale}/index.html`);
-        expect(page).toMatch(
-          new RegExp(`data-i18n="dl\\.trust"[^>]*>[^<]* · ${signedCheckPhrases[locale]}</p>`),
-        );
-      }
-      if (!conditionalPhrase) continue;
-
-      expect(updateAnswer).toContain("GitHub");
-      expect(updateAnswer).toContain("Windows");
-      expect(updateAnswer).toContain("SmartScreen");
-      expect(updateAnswer).toContain(conditionalPhrase);
-      expect(repairAnswer).toContain(conditionalPhrase);
-      expect(trustAnswer).toContain("SmartScreen");
-      expect(repairAnswer).toContain("https://github.com/hungdohuy/LazyMess/issues");
-      expect(staleQuietHours.some((phrase) => notificationCopy.includes(phrase))).toBe(false);
-    }
   });
 });

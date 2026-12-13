@@ -108,14 +108,6 @@ git tag v1.4.0 <release-commit>
 git push origin v1.4.0
 ```
 
-Before tagging, check the landing page (`docs/index.html`, served on GitHub
-Pages) against the draft's **What's New** items. Every user-facing feature or
-visible change it should show or mention must be on the page: English inline,
-every other language in `docs/i18n/*.json`, and screenshots in
-`docs/screenshots/` when the UI changed. Site changes go straight to `main`.
-Skip this step only when nothing in What's New belongs on the page, and say so
-when you hand off the release.
-
 Linux software centers show release notes from the AppStream metadata. The
 release workflow copies the draft's opening paragraph, **What's New** and
 **Bug Fixes** into the packaged metainfo (`scripts/release/metainfo.ts`), so
@@ -125,13 +117,6 @@ don't add `<release>` entries to
 `.github/workflows/release.yml` requires a non-empty curated draft, builds 6
 targets, signs + notarizes macOS, attaches artifacts without rewriting the title
 or body, and publishes it. Apple/Tauri secrets are set in the repo.
-
-After the release is published, `.github/workflows/winget.yml` opens the
-microsoft/winget-pkgs PR for `kristofferR.Chatpane` with komac (needs the
-`WINGET_TOKEN` secret; see `packaging/winget/README.md`). Check that its run
-for the tag succeeded and link the PR it opened when you hand off the release.
-If it skipped, for example because the release was held as a draft, run it
-with `gh workflow run winget.yml -f tag=vX.Y.Z` once the release is public.
 
 ---
 
@@ -228,7 +213,7 @@ guide is [themes/README.md](themes/README.md).
 
 ## Translations
 
-LazyMess's own text ships in the landing page's 30 languages; Messenger's UI
+LazyMess's own text ships in 30 languages; Messenger's UI
 follows the Facebook account's language. The language follows the OS unless
 Settings → General → Language picks one, and it changes on restart.
 
@@ -243,7 +228,7 @@ Settings → General → Language picks one, and it changes on restart.
   `dist/settings.html` and `dist/index.html`. Always pass literal keys.
 - **Every new or changed user-facing string needs all 30 languages.** Add the
   key to en.json and translate it into every other locale in the same change,
-  reusing the terms already in that file and in `docs/i18n/<code>.json`.
+  reusing the terms already in that file.
   `bun scripts/i18n/check.ts` lists gaps; `cargo test --lib i18n` fails on
   missing keys, mismatched placeholders, unused keys and unknown keys in code.
 - Native context-menu rows travel from the page to Rust as string keys, never
