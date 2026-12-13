@@ -199,7 +199,7 @@ pub(crate) struct Settings {
     /// macOS: run as a menu-bar app with no Dock icon (requires the tray).
     pub(crate) menu_bar_only: bool,
     /// Linux: hide the native application menu from Messenger windows (on by
-    /// default; Windows never shows it next to Chatpane's window buttons).
+    /// default; Windows never shows it next to LazyMess's window buttons).
     pub(crate) hide_menu_bar: bool,
     /// Windows: hide the main window into the tray when it is minimized.
     pub(crate) hide_on_minimize: bool,
@@ -212,10 +212,10 @@ pub(crate) struct Settings {
     pub(crate) mute_notifications: bool,
     /// Notifications are paused until this time (milliseconds since 1970),
     /// set from the tray or Dock menu. An end time rather than a timer, so a
-    /// pause survives restarts and one that ended while Chatpane was closed is
+    /// pause survives restarts and one that ended while LazyMess was closed is
     /// already over.
     pub(crate) notifications_paused_until: Option<i64>,
-    /// Discover signed Chatpane updates on startup and then every
+    /// Discover signed LazyMess updates on startup and then every
     /// `update_check_hours`. This never downloads or installs without explicit
     /// confirmation in Settings.
     pub(crate) automatic_update_checks: bool,
@@ -279,7 +279,7 @@ pub(crate) struct Settings {
     /// Days of use and the one-time star prompt (growth.rs). Internal state.
     #[serde(deserialize_with = "crate::growth::deserialize_usage")]
     pub(crate) usage: crate::growth::Usage,
-    /// Global summon hotkey (Cmd/Ctrl+Shift+M): show or hide Chatpane from
+    /// Global summon hotkey (Cmd/Ctrl+Shift+M): show or hide LazyMess from
     /// anywhere. Off by default so it can't clash with other apps' shortcuts.
     pub(crate) global_hotkey: bool,
     /// Block Facebook's analytics/logging requests (banzai, quick metrics,
@@ -300,7 +300,7 @@ pub(crate) struct Settings {
     pub(crate) download_behavior: DownloadBehavior,
     /// Keep broken webviews intact for live inspection. Manual reload still works.
     pub(crate) hold_failures: bool,
-    /// Chatpane's own UI language: "system" follows the OS, or a code from
+    /// LazyMess's own UI language: "system" follows the OS, or a code from
     /// `i18n::LANGUAGES`. Applies on the next launch.
     pub(crate) language: String,
 }
@@ -545,7 +545,7 @@ pub(crate) struct AppState {
     /// In memory only — never persisted (see `chatpane:recent-threads`).
     pub(crate) recent_threads: Mutex<Vec<RecentThread>>,
     /// Per-window secrets that authenticate reveal-download requests from
-    /// Chatpane's injected click handler. They are imported as non-extractable
+    /// LazyMess's injected click handler. They are imported as non-extractable
     /// HMAC keys in the page and are never included in an IPC payload.
     pub(crate) download_reveal_tokens: Mutex<HashMap<String, String>>,
     /// User-selected save paths awaiting the matching WebView download. The
@@ -793,7 +793,7 @@ pub(crate) fn schedule_webview_data_clear(app: &tauri::AppHandle) -> Result<(), 
 }
 
 /// Log Out… (Ref #356): the webview data plus everything
-/// else Chatpane keeps for the account. `settings.json` stays.
+/// else LazyMess keeps for the account. `settings.json` stays.
 pub(crate) fn schedule_account_reset(app: &tauri::AppHandle) -> Result<(), String> {
     schedule_clear(app, ACCOUNT_RESET)
 }
@@ -890,7 +890,7 @@ fn push_except_logs(paths: &mut Vec<PathBuf>, root: PathBuf, logs: Option<&Path>
     }
 }
 
-/// What Chatpane itself derives from the signed-in account, beyond the webview.
+/// What LazyMess itself derives from the signed-in account, beyond the webview.
 fn account_data_paths(app: &tauri::AppHandle) -> Vec<PathBuf> {
     let mut paths = Vec::new();
     if let Ok(data) = app.path().app_data_dir() {
@@ -907,7 +907,7 @@ fn account_data_paths(app: &tauri::AppHandle) -> Vec<PathBuf> {
 }
 
 /// How long a launch waits for files the previous instance still holds:
-/// WebView2's browser process outlives Chatpane's own exit (restart, Log Out)
+/// WebView2's browser process outlives LazyMess's own exit (restart, Log Out)
 /// by a second or two, and its open files can't be deleted until it's gone.
 const CLEAR_RETRY_WINDOW: std::time::Duration = std::time::Duration::from_secs(10);
 const CLEAR_RETRY_INTERVAL: std::time::Duration = std::time::Duration::from_millis(250);
@@ -1146,7 +1146,7 @@ pub(crate) fn apply_settings(app: &tauri::AppHandle, s: &Settings) {
     // Only remove the main window from the Windows taskbar after the tray has
     // actually been created. If AppIndicator/tray creation fails for any
     // reason, restore the taskbar entry and surface the window instead of
-    // leaving Chatpane with no reliable way back.
+    // leaving LazyMess with no reliable way back.
     #[cfg(target_os = "windows")]
     {
         let hide_from_taskbar = s.hide_taskbar_icon && tray_available;

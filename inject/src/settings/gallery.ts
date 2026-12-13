@@ -37,7 +37,7 @@ export function catalogThemes(themes: readonly ThemeInfo[]): ThemeInfo[] {
 
 /**
  * The Appearance tab's themes: built-ins, then downloaded themes from
- * Chatpane's catalog, then imported and third-party ones. Each group but the
+ * LazyMess's catalog, then imported and third-party ones. Each group but the
  * built-ins is by name.
  */
 export function yourThemes(themes: readonly ThemeInfo[], locale: string): ThemeInfo[] {

@@ -92,7 +92,7 @@ function pageFonts(): Set<string> {
   return fonts;
 }
 
-// Chatpane's mark over a fresh login page until its text has rendered
+// LazyMess's mark over a fresh login page until its text has rendered
 // (messenger.css). WebKitGTK can hold Facebook's page for about 20 s, so this
 // starts at document start, before the first paint.
 function showLoaderUntilLoginRenders() {

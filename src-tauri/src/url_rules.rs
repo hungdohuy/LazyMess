@@ -58,7 +58,7 @@ pub(crate) fn route(url: &Url) -> Route {
 
 /// Where a page's `window.open` goes. Messenger starts a call by opening a
 /// blank window and loading the call page into it once it has one. A remote
-/// page may open a blank or web window in the app, never one of Chatpane's own
+/// page may open a blank or web window in the app, never one of LazyMess's own
 /// pages.
 /// Messenger's call page, which its call windows navigate to after opening blank.
 pub(crate) fn is_call_url(url: &Url) -> bool {
@@ -201,7 +201,7 @@ pub(crate) fn is_internal(url: &Url) -> bool {
         .any(|s| host == *s || host.ends_with(&format!(".{s}")))
 }
 
-/// Chatpane's own pages (loading, connectivity), served from the app.
+/// LazyMess's own pages (loading, connectivity), served from the app.
 pub(crate) fn is_local_app_url(url: &Url) -> bool {
     matches!(
         (url.scheme(), url.host_str()),

@@ -1,32 +1,32 @@
 ---
-name: chatpane-theme
+name: lazymess-theme
 description: >-
-  Make a Chatpane theme end to end: a recolor of Messenger, a look copied from
+  Make a LazyMess theme end to end: a recolor of Messenger, a look copied from
   another chat app (measured in its web app with the user's consent, or worked
   out from screenshots), or a port of an fMess theme. Covers the header and
-  rules, light and dark colors, mapping the target's parts onto Chatpane's
+  rules, light and dark colors, mapping the target's parts onto LazyMess's
   hooks, testing in the debug build through tauri-mcp, and shipping to the
-  themes/ catalog with credit and licensing. Use for "make a Chatpane theme
+  themes/ catalog with credit and licensing. Use for "make a LazyMess theme
   like Slack/Discord/Teams", "port the fMess WhatsApp theme", "a theme from
   these screenshots", or when fixing a theme in themes/ or src-tauri/themes/.
 ---
 
-# Chatpane theme
+# LazyMess theme
 
-A Chatpane theme is **one CSS file** that styles Messenger on top of the user's
+A LazyMess theme is **one CSS file** that styles Messenger on top of the user's
 light or dark choice. Messenger stays underneath: a theme can recolor and
 restyle, never add behavior. The user's guide is
 [`themes/README.md`](../../themes/README.md); read it first.
 
 Read before writing selectors:
 
-- [hooks.md](hooks.md): palette tokens, Messenger's variables, Chatpane's marks,
+- [hooks.md](hooks.md): palette tokens, Messenger's variables, LazyMess's marks,
   DOM landmarks, the selector rule, CSS and performance gotchas.
 - [testing.md](testing.md): trying a theme in the running app without saving it,
   dark mode, other languages, states to undo, scroll fps, restoring.
 - [screenshots.md](screenshots.md): measuring a live web app, or working from
   screenshots alone.
-- [porting.md](porting.md): turning an fMess theme into a Chatpane one.
+- [porting.md](porting.md): turning an fMess theme into a LazyMess one.
 
 Adapted from fMess's `fmess-theme` skill
 (https://github.com/toanbku/fmess/tree/0cc6ecf/.claude/skills/fmess-theme, MIT).
@@ -52,7 +52,7 @@ A recolor needs no measuring and no mapping table beyond the tokens it sets.
 | Built-in palette themes (ship with the app) | `src-tauri/themes/<id>.css`, listed in `BUILT_IN` |
 | The catalog (downloaded by the app) | `themes/` ([#426](https://github.com/hungdohuy/LazyMess/issues/426)): `<id>.css`, `previews/<id>-light.png` and `-dark.png`, `index.json` |
 | Catalog themes built from shared parts | `themes/src/<family>/<id>.src.css` → `themes/<id>.css` with `bun run build:theme-sources` (`scripts/themes/sources.ts`) |
-| Chatpane's page CSS and marks | `src-tauri/inject/messenger.css`, `inject/src/messenger/` |
+| LazyMess's page CSS and marks | `src-tauri/inject/messenger.css`, `inject/src/messenger/` |
 | Dev bridge (debug builds) | `src-tauri/inject/mcp-bridge.js` |
 | The user's themes | `<config>/themes/<id>.css` (testing.md lists `<config>` per system) |
 
@@ -64,7 +64,7 @@ Every theme meets these. Check them before testing and again before shipping.
   a token with both values.
 - **Decoration never gets in the way.** A copied app's frame (rails, title and
   search bands, app bars, side panels, its icons) may be drawn, but only as
-  decoration: `pointer-events: none`, never over Chatpane's window buttons (a
+  decoration: `pointer-events: none`, never over LazyMess's window buttons (a
   band may run behind them, hooks.md) or one of Messenger's controls, and
   folded away in a narrow window. Messenger's own controls stay usable where they are, or
   restyled in place. A theme never draws window buttons.
@@ -93,7 +93,7 @@ never go into the repo.
 
 ## 2. Map it → a mapping table
 
-One row per region of the target: **target region → Chatpane hook → technique
+One row per region of the target: **target region → LazyMess hook → technique
 → can't**. Start from this (hooks.md has the selectors):
 
 | Target region | Hook | Notes |
@@ -112,7 +112,7 @@ One row per region of the target: **target region → Chatpane hook → techniqu
 | Details pane | `[data-chatpane-chat-row] > :nth-child(2)` | |
 | Tooltips, menus, popovers | `[role="tooltip"]`, `[role="menu"]`, `--popover-background` | mode-matched islands only |
 | Type | font stack on the message selector (hooks.md) | only openly licensed fonts bundled |
-| Title or search band, logo | a fixed band on `html::before`, with `--header-height` at least `var(--chatpane-title-bar-inset, 0px)` so Messenger's page starts below it | window buttons are Chatpane's: the band may run behind them, never over them (hooks.md) |
+| Title or search band, logo | a fixed band on `html::before`, with `--header-height` at least `var(--chatpane-title-bar-inset, 0px)` so Messenger's page starts below it | window buttons are LazyMess's: the band may run behind them, never over them (hooks.md) |
 | Unread badge or counter | `attr(data-chatpane-unread)` on `html` (the count, or `•`) | gone at 0 and while the badge is off |
 
 ## 3. Build

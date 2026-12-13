@@ -1,4 +1,4 @@
-# Chatpane — project guide & agent handoff
+# LazyMess — project guide & agent handoff
 
 ## Contributor pull requests
 
@@ -13,18 +13,23 @@
 - Routine automated review bots need not be listed. Put this disclosure in
   the PR description, never in commit authorship or co-author trailers.
 
-**Naming:** the app is **Chatpane** ("Chatpane for Messenger" in stores): bundle
-identifier `app.chatpane.Chatpane`, binary `chatpane`, repo `hungdohuy/LazyMess`,
-site https://chatpane.app/. It was called Carrier, and only code that moves
-things over from that name says `carrier`: the first launch moves the old
-identifier's data folders (`identity.rs`) and the macOS bundle
-(`bundle_rename.rs`), and converts startup entries, page storage keys,
-`custom.css`, installed themes and the Settings tab. The packages replace the
-`carrier` packages, and the Windows installer removes the old install. Never
-create a GitHub repo named `Carrier`: old installs update through GitHub's
-redirect from that name.
+**Naming:** the app is **LazyMess**, a fork of
+[Chatpane](https://github.com/kristofferR/Chatpane) by kristofferR: bundle
+identifier `app.lazymess.LazyMess`, binary `lazymess`, repo
+`hungdohuy/LazyMess`. It was called Chatpane (`app.chatpane.Chatpane`) and
+before that Carrier (`io.github.kristofferr.carrier`). Only code that moves
+things over from those names says `chatpane`/`carrier` in its data: the first
+launch moves the old identifiers' data folders (`identity.rs`), the keychain
+secret (`keystore.rs`) and the macOS bundle (`bundle_rename.rs`), and converts
+startup entries, page storage keys, `custom.css`, installed themes and the
+Settings tab.
 
-Chatpane is a tiny **Tauri v2** desktop client for **Facebook Messenger** (wraps
+Internal names keep the `chatpane` prefix on purpose: theme hooks
+(`data-chatpane-*`, `--chatpane-*`), page events (`chatpane:*`),
+`window.__CHATPANE_*__`, MCP probes and the `chatpane://` link scheme. Themes,
+theme links and saved settings depend on them; never rename them.
+
+LazyMess is a tiny **Tauri v2** desktop client for **Facebook Messenger** (wraps
 `facebook.com/messages` in a chrome-stripped native window). Repo:
 **`hungdohuy/LazyMess`** (use the **kristofferR** GitHub account). **v1.0.0 is
 released.** **Cross-platform: macOS, Windows, and Linux** (CI builds all six
@@ -43,7 +48,7 @@ packages on these machines. Public packaging remains for other users.
 
 Use the managed `chatpane-debug-update` path in [docs/debug-installs.md](docs/debug-installs.md).
 It follows CI-built debug drafts made before public builds (or manually from main),
-stages updates while Chatpane runs, and installs
+stages updates while LazyMess runs, and installs
 only while quit. Preserve a live failure until Kris authorizes restarting it.
 Do not overwrite the app manually or drop matching symbols. MCP/DevTools, native
 logging, backtraces, and instrumentation must be enabled for every personal build.
@@ -60,7 +65,7 @@ bun run tauri build --debug --features diagnostics --bundles app   # fast debug 
 export APPLE_SIGNING_IDENTITY="Developer ID Application: Kristoffer Risanger (S5Q742QZEL)"
 bun run tauri build               # uses src-tauri/tauri.conf.release.json via the CI flow
 
-# Release signing locally: the release config embeds Chatpane's Developer ID provisioning
+# Release signing locally: the release config embeds LazyMess's Developer ID provisioning
 # profile and signs with entitlements.release.plist (communication notifications, #366).
 # Put the profile at src-tauri/embedded.provisionprofile first (gitignored; Kris's Mac
 # keeps it in ~/.config/chatpane-signing/, CI writes it from the APPLE_PROVISIONING_PROFILE
@@ -139,10 +144,10 @@ On `main` (committed `d8a25a6`).
 
 - Gated behind the Cargo **`mcp` feature** → **release builds never compile it**.
 - Build with it: `bun run tauri build --debug --features diagnostics --bundles app`. Debug
-  builds are marked — the window title reads **"Chatpane (debug)"**.
+  builds are marked — the window title reads **"LazyMess (debug)"**.
 - `.mcp.json` registers the `tauri-mcp` server — **approve the project MCP server
   when a new session prompts for it.**
-- **A "Chatpane (debug)" build must be RUNNING** for the tools to connect — build it
+- **A "LazyMess (debug)" build must be RUNNING** for the tools to connect — build it
   with the command above, then `ditto` it into `/Applications`.
 - For Hide Names & Avatars selector work, first run the dev-only sanitized probe
   through MCP `execute_js` with code `__chatpane_mcp_privacy_probe__`. It reports
@@ -167,7 +172,7 @@ On `main` (committed `d8a25a6`).
 
 - **`src-tauri/src/lib.rs`** — the Rust shell: window/tray/menu/settings/theme,
   `on_navigation` (off-site → default browser), `on_new_window` (Messenger's
-  call windows open as `popup-*` windows sharing the session; Chatpane's
+  call windows open as `popup-*` windows sharing the session; LazyMess's
   injected features skip them), `on_download` (media and file attachments,
   blocks executables), updater.
 - **`src-tauri/inject/`** — injected at document-start: `messenger.css` (hides FB
@@ -188,7 +193,7 @@ On `main` (committed `d8a25a6`).
   denies top-level pages there (on Linux, Wry's postMessage fallback
   attributes subframe IPC to the top-level page, so this is not subframe
   isolation). Any script on a granted origin can use those grants, not only
-  Chatpane's injection.
+  LazyMess's injection.
   - **App commands are ACL-checked everywhere.** `build.rs` declares every
     command in `generate_handler!` through `AppManifest::commands`, so each
     one needs an `allow-<command>` grant: `settings.json` for the Settings
@@ -215,21 +220,21 @@ On `main` (committed `d8a25a6`).
 ## Themes
 
 Theme work (making, porting, testing or fixing a theme in `themes/` or
-`src-tauri/themes/`) follows the `chatpane-theme` skill in
-[skills/chatpane-theme/SKILL.md](skills/chatpane-theme/SKILL.md). The user
+`src-tauri/themes/`) follows the `lazymess-theme` skill in
+[skills/lazymess-theme/SKILL.md](skills/lazymess-theme/SKILL.md). The user
 guide is [themes/README.md](themes/README.md).
 
 ---
 
 ## Translations
 
-Chatpane's own text ships in the landing page's 30 languages; Messenger's UI
+LazyMess's own text ships in the landing page's 30 languages; Messenger's UI
 follows the Facebook account's language. The language follows the OS unless
 Settings → General → Language picks one, and it changes on restart.
 
 - Strings live in `src-tauri/locales/<code>.json`, flat `"area.thing": "text"`.
   `en.json` is the source. See `src-tauri/src/i18n.rs` for the rules: `{name}`
-  placeholders, `{app}` for the product name (never write "Chatpane" in a
+  placeholders, `{app}` for the product name (never write "LazyMess" in a
   string), plural forms as `key#one`/`key#other`, and key prefixes deciding
   delivery (`page.` to Messenger windows, `settings.` to Settings, `shared.`
   to both; Rust reads every key).
@@ -272,7 +277,7 @@ These traps are already worked around in code — don't redo them:
 
 ## Windows taskbar icon — hard-won, do NOT re-litigate
 
-On Windows, Settings → Appearance → App icon goes through Chatpane's
+On Windows, Settings → Appearance → App icon goes through LazyMess's
 shortcuts: the taskbar draws the icon of the shortcut that carries the
 window's AppUserModelID (the pin, or the Start menu entry) and ignores the
 window's own icon. Why, what was tried and the waits it needs are in

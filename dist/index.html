@@ -91,7 +91,7 @@
       }
       /* A translucent window: the window's backdrop effect shows behind the page. */
       html[data-chatpane-translucent] body { background: transparent; }
-      /* Chatpane's window controls on Windows and Linux (src-tauri/src/title_bar.rs):
+      /* LazyMess's window controls on Windows and Linux (src-tauri/src/title_bar.rs):
          this page shows before Messenger has loaded, in a window with no frame. */
       #title-strip { position: fixed; top: 0; left: 0; right: 0; height: var(--inset); }
       #window-controls { position: fixed; top: 0; right: 0; height: var(--inset); display: flex; align-items: center; color: inherit; }
@@ -123,7 +123,7 @@
     </main>
 
     <script>
-      // Chatpane's text in the UI language, set by the window's init script
+      // LazyMess's text in the UI language, set by the window's init script
       // (src-tauri/src/i18n.rs).
       const i18n = window.__CHATPANE_I18N__ || { lang: "en", dir: "ltr", strings: {} };
       const t = (key) => i18n.strings[key] ?? key;
@@ -207,7 +207,7 @@
       connect(true);
     </script>
     <script>
-      // Chatpane's window controls on Windows and Linux, until Messenger loads
+      // LazyMess's window controls on Windows and Linux, until Messenger loads
       // (src-tauri/src/title_bar.rs keeps them in step with the window).
       (() => {
         const control = (action) => window.__TAURI_INTERNALS__.invoke("window_control", { action }).catch(() => {});

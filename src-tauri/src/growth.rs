@@ -1,6 +1,6 @@
-//! Sharing Chatpane and the one-time GitHub star prompt.
+//! Sharing LazyMess and the one-time GitHub star prompt.
 //!
-//! Chatpane counts the days its main window gains focus (in settings, since
+//! LazyMess counts the days its main window gains focus (in settings, since
 //! Facebook clears unknown localStorage on Mac page loads). Once the window
 //! has been used on [`STAR_PROMPT_DAYS_USED`] days and the first use is
 //! [`STAR_PROMPT_MIN_AGE_DAYS`] old, each focus asks the page to show the

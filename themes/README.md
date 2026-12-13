@@ -1,10 +1,10 @@
-# Making a Chatpane theme
+# Making a LazyMess theme
 
-A Chatpane theme is one CSS file. It recolors Messenger, and can restyle it
+A LazyMess theme is one CSS file. It recolors Messenger, and can restyle it
 further, on top of the light or dark choice in Settings. You add it with
 **Settings → Appearance → Add theme file…**.
 
-Coding agents can use the [`chatpane-theme` skill](../skills/chatpane-theme/SKILL.md),
+Coding agents can use the [`lazymess-theme` skill](../skills/lazymess-theme/SKILL.md),
 which covers building, porting, testing and shipping a theme end to end.
 
 ## The header
@@ -12,7 +12,7 @@ which covers building, porting, testing and shipping a theme end to end.
 Every theme starts with a comment like this:
 
 ```css
-/* Chatpane theme
+/* LazyMess theme
    name: Fjord
    author: ingrid
    mode: dark
@@ -42,7 +42,7 @@ Every theme starts with a comment like this:
 
 ## The rules
 
-Chatpane refuses a file that breaks one of these, and says which line:
+LazyMess refuses a file that breaks one of these, and says which line:
 
 - At most 2 MB.
 - No `@import`.
@@ -53,7 +53,7 @@ Chatpane refuses a file that breaks one of these, and says which line:
 
 ## Recoloring with palette tokens
 
-The easiest theme sets Chatpane's palette tokens. Chatpane maps each one onto
+The easiest theme sets LazyMess's palette tokens. LazyMess maps each one onto
 Messenger's own CSS variables, including the places Facebook declares them
 again (tooltips, the photo viewer, each chat's own colors), so a token reaches
 everywhere its color shows.
@@ -103,8 +103,8 @@ A theme can style anything with plain CSS. Facebook's class names are
 generated and change often, and its labels are translated, so select by roles
 and structure (`[role="main"]`, `[role="log"]`, `[data-message-id]`), never by
 class names or English labels alone. The skill's
-[hooks reference](../skills/chatpane-theme/hooks.md) lists what is stable,
-including the marks Chatpane puts on the page for layout themes:
+[hooks reference](../skills/lazymess-theme/hooks.md) lists what is stable,
+including the marks LazyMess puts on the page for layout themes:
 
 - the message box, the headers and the reaction picker
   (`[data-chatpane-ui="send"]`);
@@ -145,7 +145,7 @@ last of all.
 ## Translucent windows
 
 With `translucent: yes` in its header, a theme works with Settings'
-**Translucent window** switch. While the window's effect is on, Chatpane
+**Translucent window** switch. While the window's effect is on, LazyMess
 marks the page `html[data-chatpane-translucent]` and makes Messenger
 see-through for you:
 
@@ -204,7 +204,7 @@ html[data-chatpane-translucent="wallpaper"] {
 Turn on **Translucent window** in Settings and check light and dark with:
 
 - **A busy wallpaper**: a photo with bright and dark parts, not a flat color.
-- **A busy window behind Chatpane** (`blur` only): a web page or document,
+- **A busy window behind LazyMess** (`blur` only): a web page or document,
   both a light and a dark one, overlapping the chat list and the chat.
 - **Both hints** where you can: on Windows 11, Mica gives `wallpaper` and
   Acrylic gives `blur`. The desktop's blur on Linux adds no tint of its own,
@@ -221,7 +221,7 @@ reaction and emoji pickers, tooltips and the photo viewer should stay solid.
 
 1. **Add theme file…** checks the file and keeps a copy in the themes folder
    (**Open themes folder** shows it).
-2. Edit that copy, then reload Chatpane (Cmd+R on macOS, Ctrl+R on Windows and
+2. Edit that copy, then reload LazyMess (Cmd+R on macOS, Ctrl+R on Windows and
    Linux). If the theme disappears, the file broke a rule: add it again to see
    which.
 3. Check light and dark, a group chat, a reply, the photo viewer, menus and
@@ -232,7 +232,7 @@ earlier copy.
 
 ## Submitting a theme
 
-This folder is Chatpane's theme catalog. To submit a theme, open a pull
+This folder is LazyMess's theme catalog. To submit a theme, open a pull
 request that adds:
 
 - `themes/<id>.css`, where `<id>` is lowercase letters, digits and dashes and
@@ -242,10 +242,10 @@ request that adds:
   in them (leave out the mode the theme doesn't have);
 - its entry in `themes/index.json`.
 
-Run `bun run build:themes` (it needs Rust, like a Chatpane build). It adds an
+Run `bun run build:themes` (it needs Rust, like a LazyMess build). It adds an
 entry for a new theme and fills in what comes from the files: the name,
 author, mode and colors from the header, the size and SHA-256, and the
-previews. It refuses a theme Chatpane would refuse and lists what is still
+previews. It refuses a theme LazyMess would refuse and lists what is still
 missing, such as the entry's `description` (a few words for the gallery).
 Write that, and for a port its `credit`, then run it again.
 
@@ -259,8 +259,8 @@ built theme differs from its parts.
 When you change a theme's CSS or its screenshots, raise its `version` and run
 `bun run build:themes` again. Automatic catalog downloads and updates require
 the theme store, which is not implemented in this revision. `hooks` is the
-version of Chatpane's page hooks the theme needs; a new entry gets the current
-one, and older Chatpane versions list the theme but can't use it. CI fails
+version of LazyMess's page hooks the theme needs; a new entry gets the current
+one, and older LazyMess versions list the theme but can't use it. CI fails
 while `index.json` is out of date, a screenshot is missing or invalid, or a
 theme's CSS or screenshots changed without a higher version.
 

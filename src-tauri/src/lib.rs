@@ -1,4 +1,4 @@
-//! Chatpane — an unofficial desktop app for Facebook Messenger.
+//! LazyMess — an unofficial desktop app for Facebook Messenger.
 //!
 //! Opens a WebView window pointed at the Messenger web app, injects a stylesheet
 //! that hides Facebook's surrounding chrome, and adds quality-of-life features:
@@ -228,7 +228,7 @@ fn refresh_windows_tray_icon(app: &tauri::AppHandle) {
     }
 }
 
-/// Watch the notification area's own DPI independently of Chatpane windows.
+/// Watch the notification area's own DPI independently of LazyMess windows.
 /// Windows does not send a window scale event when only another monitor's
 /// scaling changes, including the monitor that owns the taskbar.
 #[cfg(target_os = "windows")]
@@ -1103,7 +1103,7 @@ pub fn run() {
     }
 
     // Register the chatpane:// URL scheme (HKCU, no admin) so protocol launches
-    // reach Chatpane as argv, parsed in the one audited place (action_from_argv).
+    // reach LazyMess as argv, parsed in the one audited place (action_from_argv).
     // Registration only — no JS capability, no single-instance deep-link feature.
     #[cfg(target_os = "windows")]
     {
@@ -1159,7 +1159,7 @@ pub fn run() {
         )
         // Warnings and errors land in a file under the app log dir (surfaced
         // via Settings → Advanced → Open log folder) besides stderr. Global
-        // level Warn keeps dependency noise out; Chatpane's own info lines
+        // level Warn keeps dependency noise out; LazyMess's own info lines
         // still make it through.
         .plugin(
             tauri_plugin_log::Builder::new()
@@ -1302,7 +1302,7 @@ pub fn run() {
                     log::warn!("failed to register the chatpane:// protocol handler: {error}");
                 }
                 // Before the first window, so the taskbar files it under
-                // Chatpane's shortcuts and draws their icon.
+                // LazyMess's shortcuts and draws their icon.
                 crate::windows::taskbar_icon::set_app_id(app.handle());
                 // Register the toast display assets for installed and portable
                 // builds; the latter has no installer-stamped shortcut.
@@ -1354,7 +1354,7 @@ pub fn run() {
                 *app.state::<AppState>().settings.lock().unwrap() = settings.clone();
             }
             apply_settings(app.handle(), &settings);
-            // Show whether Chatpane will really start at login: the user can
+            // Show whether LazyMess will really start at login: the user can
             // switch it off in the OS (Ref #443).
             tauri::async_runtime::spawn(autostart::reconcile(app.handle().clone()));
             tauri::async_runtime::spawn(commands::prepare_update_install_mode());
@@ -1369,7 +1369,7 @@ pub fn run() {
                 actions::run_app_action(app.handle(), actions::AppAction::Settings);
             }
 
-            // The Facebook page is a remote origin and can't call Chatpane's own
+            // The Facebook page is a remote origin and can't call LazyMess's own
             // commands, so the F3 shortcut emits an event that we handle here.
             let h = app.handle().clone();
             app.listen_any("chatpane:open-settings", move |_| {
@@ -1647,7 +1647,7 @@ pub fn run() {
             });
 
             // Windows and Linux: the minimize, maximize and close buttons and the
-            // drag strip Chatpane draws in the page (see title_bar).
+            // drag strip LazyMess draws in the page (see title_bar).
             {
                 let h = app.handle().clone();
                 app.listen_any("chatpane:window-control", move |event| {
@@ -1819,7 +1819,7 @@ pub fn run() {
 
             // New-message notifications: the page's `Notification` bridge sends
             // sender/preview/avatar here; we render them natively (with the
-            // avatar), notify you while Chatpane is in the background, and open the
+            // avatar), notify you while LazyMess is in the background, and open the
             // conversation on click. See `show_message_notification`.
             clear_avatar_cache();
             #[cfg(target_os = "macos")]
@@ -2236,7 +2236,7 @@ pub fn run() {
             // let the momentary zero-window state quit the app.
             // The same last-window-destroyed event (code: None) also fires on
             // macOS after the traffic light closes the window, so Hide on Close
-            // must prevent that exit. Cmd+Q / Chatpane menu Quit use NSApp
+            // must prevent that exit. Cmd+Q / LazyMess menu Quit use NSApp
             // terminate: and never reach this handler.
             if let tauri::RunEvent::ExitRequested { api, code, .. } = event {
                 let state = app.state::<AppState>();
@@ -2378,7 +2378,7 @@ mod tests {
         assert!(allowed("connect_messenger", "main", &local));
         assert!(!allowed("connect_messenger", "main", &messenger));
         // Only Settings reaches the theme store; the Messenger page can't
-        // make Chatpane download anything.
+        // make LazyMess download anything.
         for command in [
             "refresh_theme_catalogs",
             "choose_catalog_theme",

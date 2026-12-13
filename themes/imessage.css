@@ -1,6 +1,6 @@
-/* Chatpane theme
+/* LazyMess theme
    name: iMessage style
-   author: Chatpane
+   author: LazyMess
    title-bar: tall
    preview: #007aff #ededec #ffffff #4fa6f8 #e6e6e8
 */
@@ -224,7 +224,7 @@ html[data-chatpane-chats] [data-chatpane-ui="list-header"] [data-chatpane-settin
 }
 
 /* Messages' 320px sidebar by default. Zero specificity, so a width you
-   drag (Chatpane's pane widths) still wins, and a narrow window's list shown
+   drag (LazyMess's pane widths) still wins, and a narrow window's list shown
    alone still fills it. */
 :where(html[data-chatpane-chats] [role="navigation"][data-chatpane-list]:has(~ [role="main"]:not([aria-hidden="true"]))) {
   flex: 0 0 320px !important;
@@ -453,7 +453,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"] abbr 
 }
 
 /* Each chat's last activity as Messages puts it ("9:41", "Yesterday", a
-   weekday, a date), from Chatpane's row marks, instead of "1h". */
+   weekday, a date), from LazyMess's row marks, instead of "1h". */
 html[data-chatpane-chats] [data-chatpane-list] [role="row"][style*="--chatpane-row-time"] a[role="link"] abbr > span {
   font-size: 0 !important;
 }
@@ -623,7 +623,7 @@ html[data-chatpane-chats] [data-chatpane-ui="composer-field"] [role="textbox"] +
    a menu with the picture, sticker and GIF buttons; the dictation button
    inside the field at its right; the emoji button as the round button at
    the far right, in place of the like. The menu only makes its buttons
-   transparent, so they keep their size, Chatpane's shortcuts still find
+   transparent, so they keep their size, LazyMess's shortcuts still find
    and press them, and Tab still reaches them (which opens the menu).
    While you type, Messenger itself folds its buttons
    into a + menu, which takes the same place. */
@@ -987,7 +987,7 @@ html[data-chatpane-title-bar="macos"]:not([data-chatpane-strip-clicks])[data-cha
 /* macOS: Messages' top row. The window buttons float at the top left of
    the sidebar; Settings and the menu sit level with them at its right, and
    new message, the chat's picture and name and its buttons line up along
-   the same row. Only where Chatpane lets clicks on page controls through
+   the same row. Only where LazyMess lets clicks on page controls through
    its title strip (data-chatpane-strip-clicks); elsewhere they stay below
    it, as on Windows and Linux. */
 html[data-chatpane-title-bar="macos"][data-chatpane-strip-clicks][data-chatpane-chats] [data-chatpane-list] {

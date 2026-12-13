@@ -26,7 +26,7 @@ export function readDraftLabel(source: string): string | null {
   return labels.size === 1 ? [...labels][0]! : null;
 }
 
-/** Undo only the sender prefix that Chatpane rendered, before notification truncation. */
+/** Undo only the sender prefix that LazyMess rendered, before notification truncation. */
 export class NativeSnippetPrefixes {
   private readonly entries = new Map<string, { original: string; displayed: string }>();
   private readonly drafts = new Map<string, Map<object, string>>();

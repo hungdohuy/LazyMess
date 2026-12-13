@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: Discord style
    author: Dva204
    preview: #5865f2 #2b2d31 #313338 #5865f2 #383a40
@@ -90,7 +90,7 @@
   }
 }
 
-/* Messenger's colours in Discord's: Chatpane's palette tokens. Discord has
+/* Messenger's colours in Discord's: LazyMess's palette tokens. Discord has
    no bubbles, so messages are text on the chat. */
 :root {
   --chatpane-wash: #e3e5e8;
@@ -127,7 +127,7 @@
   }
 }
 /* Discord's blurple and greys for Messenger's brand colours, set by hand
-   (not through --chatpane-brand) on the same selectors as Chatpane's
+   (not through --chatpane-brand) on the same selectors as LazyMess's
    mapping: an accent chosen in Settings comes later and wins, and reaches
    the buttons; without one, the message box and header keep Discord's grey
    buttons. */
@@ -162,7 +162,7 @@
 }
 /* What no token covers, or Discord paints differently, on the page, the
    islands that match it and each chat's colour host. These selectors are
-   more specific than Chatpane's mapping, which comes after the theme. Your
+   more specific than LazyMess's mapping, which comes after the theme. Your
    messages' text is written out here rather than through
    --chatpane-out-text, which only an accent chosen in Settings sets. */
 html:root,
@@ -201,7 +201,7 @@ html[data-chatpane-chats][data-chatpane-dark] {
 }
 
 /* The title bar: Discord's band along the top of the window, where
-   Chatpane's window buttons (or macOS's) sit, with "Direct Messages" in its
+   LazyMess's window buttons (or macOS's) sit, with "Direct Messages" in its
    middle over an English Facebook. The panes start under it. */
 html[data-chatpane-chats] {
   --dc-band-h: var(--chatpane-title-bar-inset, 0px);
@@ -579,7 +579,7 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] h4 [role="
 }
 /* The sender's name over the first message of a run, Discord's 16px
    medium, where Messenger writes it for screen readers only. It is the name
-   Chatpane marks the run with, so Hide Names & Avatars leaves it out. A
+   LazyMess marks the run with, so Hide Names & Avatars leaves it out. A
    group's visible names (below) are Messenger's own. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start] h4 > span:only-child {
   position: static !important;
@@ -600,7 +600,7 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatp
   content: var(--chatpane-sender-name);
   font: 500 16px/22px var(--dc-font);
 }
-/* The time after the name, in Discord's small grey (where Chatpane gives
+/* The time after the name, in Discord's small grey (where LazyMess gives
    the message's time). In 1:1 chats on the name drawn above, in groups on
    Messenger's own name line. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start] h4 > span:only-child::after,
@@ -811,7 +811,7 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] [role="but
 /* The message box: Discord's rounded bar on the field colour, 16px from
    the chat's edges, the buttons in Discord's grey ("Message" over an
    English Facebook, Messenger's own word otherwise). Messenger's buttons
-   stay (Chatpane's shortcuts use them), recoloured. */
+   stay (LazyMess's shortcuts use them), recoloured. */
 html[data-chatpane-chats] [role="main"] div:has(> [data-chatpane-ui="composer"]) {
   background: var(--dc-chat) !important;
 }

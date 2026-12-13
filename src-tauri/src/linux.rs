@@ -155,7 +155,7 @@ pub(crate) fn install_webview_diagnostics(window: &tauri::WebviewWindow) {
         });
         let terminated_label = label.clone();
         view.connect_web_process_terminated(move |_, reason| {
-            // Chatpane ends a process itself before a rebuild or a close.
+            // LazyMess ends a process itself before a rebuild or a close.
             let level = if reason == webkit2gtk::WebProcessTerminationReason::TerminatedByApi {
                 log::Level::Info
             } else {
@@ -328,7 +328,7 @@ async fn watch_portal_color_scheme(app: tauri::AppHandle) {
                 log::warn!("desktop color-scheme portal stream ended; reconnecting");
             }
             Err(error) => {
-                // Some minimal Linux sessions have no portal. Keep Chatpane
+                // Some minimal Linux sessions have no portal. Keep LazyMess
                 // running and retry in case the desktop service starts later,
                 // but do not write the same warning to disk every 30 seconds.
                 let message = error.to_string();
@@ -375,7 +375,7 @@ fn light_theme_name(name: &str) -> Option<&str> {
 }
 
 thread_local! {
-    /// The desktop's GTK theme name while Chatpane has swapped it for its
+    /// The desktop's GTK theme name while LazyMess has swapped it for its
     /// light variant; `None` when the desktop's own name is in place.
     static SWAPPED_GTK_THEME: std::cell::RefCell<Option<String>> =
         const { std::cell::RefCell::new(None) };
@@ -403,7 +403,7 @@ pub(crate) fn apply_gtk_theme_name(app: &tauri::AppHandle, theme: Option<tauri::
                     *swapped = desktop;
                 }
             } else if swapped.take().is_some() {
-                // Drop Chatpane's override rather than setting the old name
+                // Drop LazyMess's override rather than setting the old name
                 // again, which would be a new override: the desktop's value,
                 // and its later changes, apply once more.
                 settings.reset_property("gtk-theme-name");

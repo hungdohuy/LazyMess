@@ -1,5 +1,5 @@
 /*
- * Chatpane — noise-stripping stylesheet for facebook.com/messages
+ * LazyMess — noise-stripping stylesheet for facebook.com/messages
  *
  * Clean-room implementation. These selectors target Facebook's *public* DOM
  * (ARIA roles / labels) to hide the surrounding Facebook chrome so the window
@@ -29,7 +29,7 @@ html:has(body [role="navigation"] [role="grid"]) {
   --header-height: 0px !important;
 }
 
-/* Chatpane's title bar strip (--chatpane-title-bar-inset, set by Chatpane; see
+/* LazyMess's title bar strip (--chatpane-title-bar-inset, set by LazyMess; see
    src-tauri/src/title_bar.rs and features/title-bar.ts).
    macOS: the window buttons float over the top of the chat list, so the list
    keeps the strip free under them. The padding goes inside the list's column,
@@ -70,7 +70,7 @@ html[data-chatpane-title-bar="macos"]
   padding-top: 0 !important;
 }
 
-/* Windows and Linux: Chatpane draws minimize, maximize and close at the top
+/* Windows and Linux: LazyMess draws minimize, maximize and close at the top
    right, over a strip above the chat; the chat list starts at the top.
    Messenger spaces the chat's cards 16px from the window: padding above them,
    and room left over below. The strip takes the place of that top padding, so
@@ -125,7 +125,7 @@ html[data-chatpane-title-bar="windows"] #chatpane-title-strip {
 #chatpane-window-controls button[hidden] {
   display: none;
 }
-/* Sized from the strip (32px at 100% zoom), which Chatpane scales against the
+/* Sized from the strip (32px at 100% zoom), which LazyMess scales against the
    page zoom, so the buttons keep their size at any zoom. */
 #chatpane-window-controls svg {
   width: calc(var(--chatpane-title-bar-inset, 0px) * 9 / 32);
@@ -195,7 +195,7 @@ body:not(:has([role="dialog"][data-chatpane-media-viewer])) div[role="banner"] {
 
 /* Facebook independently positions the media viewer's close and action
    controls, and either group can end up partly above the WebView on different
-   platforms/window sizes, or under Chatpane's window controls. messenger.js
+   platforms/window sizes, or under LazyMess's window controls. messenger.js
    measures the visible controls and supplies only the downward offset needed
    to retain an 8px safe inset below those. Use the individual translate
    property so Facebook's own transforms survive. */
@@ -216,7 +216,7 @@ div[role="banner"] div[role="navigation"] {
   display: none !important;
 }
 
-/* Chatpane Settings beside Messenger's chat-list overflow control. The slot is
+/* LazyMess Settings beside Messenger's chat-list overflow control. The slot is
    inserted by messenger.js; Facebook's own theme variables keep it native in
    both light and dark mode. */
 [data-chatpane-settings-slot] {
@@ -602,7 +602,7 @@ html[data-chatpane-login][data-chatpane-login-logo] [data-chatpane-login-col]::b
   background: var(--chatpane-login-logo) center / contain no-repeat;
 }
 
-/* Chatpane's loader while a fresh login page has no text yet: WebKitGTK can
+/* LazyMess's loader while a fresh login page has no text yet: WebKitGTK can
    hold Facebook's page for about 20 s before its text paints. messenger.js
    removes it once the form's text has rendered, or after 15 s. ::before is the
    backdrop with the mark and label, ::after a small bar gliding under them.
@@ -684,7 +684,7 @@ html[data-chatpane-login-loading="done"]::after {
 /* Facebook's newer login layout defines its own light palette inside the
    page. Set the semantic tokens at every scope so fields, labels, links and
    icons share a dark palette without recolouring individual text nodes.
-   JS follows Chatpane's forced theme or the system, independently of FB's root
+   JS follows LazyMess's forced theme or the system, independently of FB's root
    theme class. Removing the marker restores Facebook's original palette. */
 html[data-chatpane-login-dark],
 html[data-chatpane-login-dark] body,
@@ -1054,7 +1054,7 @@ html[data-chatpane-system-emoji] [data-chatpane-reaction-emoji] {
 .chatpane-schedule-panel .chatpane-schedule-warning { color: var(--schedule-warning); }
 
 /* Message and chat-list context menus: Messenger's own menus open hidden while
-   Chatpane reads which actions a message or conversation offers, or presses one. */
+   LazyMess reads which actions a message or conversation offers, or presses one. */
 html[data-chatpane-message-menu-probe] [role="menu"] {
   opacity: 0 !important;
   pointer-events: none !important;

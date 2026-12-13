@@ -1,7 +1,7 @@
 # What a theme can hook into
 
 Read from `src-tauri/src/themes.rs`, `src-tauri/inject/messenger.css` and
-`inject/src/` on 2026-11-09. Chatpane and Facebook both change; re-check with:
+`inject/src/` on 2026-11-09. LazyMess and Facebook both change; re-check with:
 
 ```sh
 grep -rhoE 'data-chatpane-[a-z-]+|--chatpane-[a-z0-9-]+' inject/src src-tauri/inject/messenger.css | sort | uniq -c
@@ -14,7 +14,7 @@ grep -rhoE 'data-chatpane-[a-z-]+|--chatpane-[a-z0-9-]+' inject/src src-tauri/in
   `style[data-chatpane-accent]` (Settings' accent color), `style[data-chatpane-font]`
   (Settings' message font). `style[data-chatpane-custom]` (`custom.css`) comes
   last. Later ones win at equal specificity.
-- The theme style holds the file, then Chatpane's mapping for the palette tokens
+- The theme style holds the file, then LazyMess's mapping for the palette tokens
   the file defines (`palette_mapping`). With `mode: light` or `mode: dark` in the
   header, all of it is wrapped in `@media (prefers-color-scheme: …)`.
 - The accent color sets `--chatpane-brand`, `--chatpane-out` and
@@ -31,7 +31,7 @@ grep -rhoE 'data-chatpane-[a-z-]+|--chatpane-[a-z0-9-]+' inject/src src-tauri/in
 
 ## Palette tokens
 
-Setting a `--chatpane-*` token is enough: Chatpane writes the matching Messenger
+Setting a `--chatpane-*` token is enough: LazyMess writes the matching Messenger
 variables with `!important` on `:root`, on each chat's color host
 (`[style*="--chat-outgoing-message-bubble-background-color"]`) and on Facebook's
 mode islands that match the page (`.__fb-light-mode` while light,
@@ -65,7 +65,7 @@ same selectors the mapping uses):
 | `--notification-badge` | red badges |
 | `--focus-ring-blue`, `--focus-ring-shadow-default`, `--focus-ring-shadow-inset`, `--focus-ring-outline-link` | the keyboard focus ring |
 | `--chat-bubble-border-radius`, `--chat-bubble-padding-vertical`, `--chat-bubble-padding-horizontal` | bubble shape |
-| `--chat-outgoing-message-background-gradient` | a chat's gradient. Chatpane paints it on your bubbles fixed to the window (`lib/chat-gradient.ts`); setting `--chatpane-out` turns it off |
+| `--chat-outgoing-message-background-gradient` | a chat's gradient. LazyMess paints it on your bubbles fixed to the window (`lib/chat-gradient.ts`); setting `--chatpane-out` turns it off |
 | `--mwp-message-row-background` | the message row (usually `transparent`) |
 | `--messenger-card-spacing`, `--messenger-card-corner-radius`, `--messenger-card-box-shadow` | the gaps, corners and shadows of the panes |
 
@@ -120,29 +120,29 @@ worked examples; themes/README.md has the block they share):
 - Never name a platform effect in a theme, also not in comments: the hint is
   all a theme knows.
 
-## Marks Chatpane puts on the page
+## Marks LazyMess puts on the page
 
 | Hook | Where / when | Use it for |
 |---|---|---|
 | `html[data-chatpane-translucent="wallpaper" \| "blur"]` | the window's backdrop effect is on and the theme says `translucent: yes` (in its `mode`, if any). `wallpaper`: only the desktop picture shows through (Mica); `blur`: other windows too | translucent rules and per-effect opacity (themes/README.md, "Translucent windows"). Without it the theme must render solid |
-| `html[data-chatpane-dark]` | Messenger renders dark (follows `prefers-color-scheme`, which Chatpane sets from the light/dark choice). `data-fmess-dark` is set too, for fMess themes | dark colors when a selector suits better than `@media (prefers-color-scheme: dark)`. It is set by script, so prefer the media query for tokens: it applies from the first paint |
+| `html[data-chatpane-dark]` | Messenger renders dark (follows `prefers-color-scheme`, which LazyMess sets from the light/dark choice). `data-fmess-dark` is set too, for fMess themes | dark colors when a selector suits better than `@media (prefers-color-scheme: dark)`. It is set by script, so prefer the media query for tokens: it applies from the first paint |
 | `html[data-chatpane-chats]` | the path is `/messages…` or `/messenger_media…` | scoping anything drawn on `html`/`body` to the chats |
-| `html[data-chatpane-login]` | the login page (Chatpane tidies it; its dark mode is Chatpane's own) | leave the login page alone: scope rules to `[data-chatpane-chats]` |
+| `html[data-chatpane-login]` | the login page (LazyMess tidies it; its dark mode is LazyMess's own) | leave the login page alone: scope rules to `[data-chatpane-chats]` |
 | `[data-chatpane-media-viewer]` | on the photo/video viewer while it is open: its `[role="dialog"]`, or in an encrypted chat the layer that holds it, which has no role | `html:has([data-chatpane-media-viewer])` hides what the theme draws over the window |
-| `html[data-chatpane-title-bar="macos" \| "windows" \| "linux"]`, `--chatpane-title-bar-inset` | the strip for the window buttons: on macOS they float over the top of the chat list, on Windows and Linux Chatpane draws them at the top right over a strip above the chat. The inset is `0px` when there is no strip (tiling window managers, full screen). On macOS the strip runs the window's full width and drags it, except on the page's own controls there (links, buttons, fields), which take clicks; `html[data-chatpane-strip-clicks]` marks a version that does this | a band of your own may run behind it as decoration; keep the window buttons clear and never draw window buttons of your own. On macOS a theme may put Messenger's controls level with the window buttons, and `title-bar: tall` in its header makes the strip 52pt with the buttons centred in it (the inset follows); on Windows and Linux keep them out of the strip above the chat |
-| `#chatpane-window-controls`, `#chatpane-title-strip` | Chatpane's own window buttons and drag strip (Windows, Linux) | don't cover them; over a band of your own, set `--primary-text` on `#chatpane-window-controls`, which they use for their color |
+| `html[data-chatpane-title-bar="macos" \| "windows" \| "linux"]`, `--chatpane-title-bar-inset` | the strip for the window buttons: on macOS they float over the top of the chat list, on Windows and Linux LazyMess draws them at the top right over a strip above the chat. The inset is `0px` when there is no strip (tiling window managers, full screen). On macOS the strip runs the window's full width and drags it, except on the page's own controls there (links, buttons, fields), which take clicks; `html[data-chatpane-strip-clicks]` marks a version that does this | a band of your own may run behind it as decoration; keep the window buttons clear and never draw window buttons of your own. On macOS a theme may put Messenger's controls level with the window buttons, and `title-bar: tall` in its header makes the strip 52pt with the buttons centred in it (the inset follows); on Windows and Linux keep them out of the strip above the chat |
+| `#chatpane-window-controls`, `#chatpane-title-strip` | LazyMess's own window buttons and drag strip (Windows, Linux) | don't cover them; over a band of your own, set `--primary-text` on `#chatpane-window-controls`, which they use for their color |
 | `[data-chatpane-pane="list"]` | the chat list `[role="navigation"]`, marked once the window has shown the chats (not while it stays hidden) | the list pane |
 | `[data-chatpane-chat-row]` | the row holding the chat and its details, once a chat is open; the details are its second child | the details pane: `[data-chatpane-chat-row] > :nth-child(2)` |
 | `.chatpane-pane-edge`, `html[data-chatpane-resizing]` | the 9px drag handles between panes, and while one is dragged | don't cover or hide the handles |
-| `html[data-chatpane-scrollbars="overlay" \| "classic"]`, `#chatpane-scroll-indicator` | Chatpane owns the scroll bars: thin overlay ones, or hidden ones with a floating indicator in the chats | `--chatpane-text-2` (or `--chat-scrollbar-thumb-color`) is all a theme needs; don't restyle `::-webkit-scrollbar` |
+| `html[data-chatpane-scrollbars="overlay" \| "classic"]`, `#chatpane-scroll-indicator` | LazyMess owns the scroll bars: thin overlay ones, or hidden ones with a floating indicator in the chats | `--chatpane-text-2` (or `--chat-scrollbar-thumb-color`) is all a theme needs; don't restyle `::-webkit-scrollbar` |
 | `html[data-chatpane-hide-names]`, `html[data-chatpane-hide-avatars]`, `[data-chatpane-private-identity]`, `[data-chatpane-private-avatar]`, `[data-chatpane-private-prefix]` | Hide Names & Avatars is on; those elements are blurred with `filter: blur(6px) !important` | never set `filter`, `content` or `-webkit-text-fill-color` on names or pictures, and never show them anywhere else (`attr()`, `content:`). Test with both settings on |
 | `html[data-chatpane-system-emoji]`, `[data-chatpane-emoji-sprite]`, `[data-chatpane-system-emoji-glyph]` | System emoji is on: Facebook's emoji pictures are hidden and a text glyph shown | an emoji picture swap (`img[alt] { content: … }`) doesn't apply there |
-| `[data-chatpane-settings-button]` | Chatpane's Settings button in the chat list header | may be restyled; keep it visible and clickable |
-| `html[data-chatpane-unread]` | what Chatpane's badge shows: the unread count (`"3"`), or `"•"` when Settings show a dot; absent at 0 and while the badge is off | a count drawn by the theme: `content: attr(data-chatpane-unread)`. Each chat's own count is on its row (`data-chatpane-unread-count`, "Marks on chat-list rows") |
+| `[data-chatpane-settings-button]` | LazyMess's Settings button in the chat list header | may be restyled; keep it visible and clickable |
+| `html[data-chatpane-unread]` | what LazyMess's badge shows: the unread count (`"3"`), or `"•"` when Settings show a dot; absent at 0 and while the badge is off | a count drawn by the theme: `content: attr(data-chatpane-unread)`. Each chat's own count is on its row (`data-chatpane-unread-count`, "Marks on chat-list rows") |
 
 ## Marks for layout themes
 
-Layout themes need names for Messenger's parts. Chatpane puts its own marks on
+Layout themes need names for Messenger's parts. LazyMess puts its own marks on
 them (`features/theme-marks.ts`, `lib/theme-marks.ts`), found by structure and
 icons, never by translated labels. They cost a little on every page change, so
 they are only on the page while the theme's CSS names one of
@@ -152,7 +152,7 @@ carries `data-chatpane-theme-hooks`.
 
 | Hook | What |
 |---|---|
-| `html[data-chatpane-theme-hooks]` | the theme uses the marks. With its CSS (in its `mode`, if it has one) it also gets a layout baseline (`HOOKED_LAYOUT` in `themes.rs`): the chats lose Facebook's card gaps, corners and shadows (`--messenger-card-spacing: 0` and friends), the chat starts right below Chatpane's window controls on Windows and Linux, and the bar above the message box loses its fixed heights |
+| `html[data-chatpane-theme-hooks]` | the theme uses the marks. With its CSS (in its `mode`, if it has one) it also gets a layout baseline (`HOOKED_LAYOUT` in `themes.rs`): the chats lose Facebook's card gaps, corners and shadows (`--messenger-card-spacing: 0` and friends), the chat starts right below LazyMess's window controls on Windows and Linux, and the bar above the message box loses its fixed heights |
 | `html[data-chatpane-media]` | a photo or video viewer is open (always set, also without a theme) |
 | `[data-chatpane-list]` | the chat list beside `[role="main"]` |
 | `[data-chatpane-ui="list-header"]`, `"list-menu"` | the row with the "Chats" title, ⋯ and new message; its ⋯ |
@@ -186,11 +186,11 @@ runs with the sender's picture over the first message), under the same gate
 | `data-chatpane-run-end` | the last message of a run: the next row is another sender's, a date or a new run after a pause, or there is none. For a tail on a run's last bubble |
 | `data-chatpane-line`, `--chatpane-line` | the message's place among the messages on the page, from 1 (dates aren't counted). Messenger loads older messages as you scroll up, so the numbers move. `--chatpane-line` is a bare number, for a counter: `counter-reset: line var(--chatpane-line); content: counter(line)` (a counter style can pad it) |
 | `data-chatpane-time` | when it was sent: `"14:32"`, local, always 24-hour (an IRC-style line's fixed width) |
-| `--chatpane-time` | the same time as a CSS string on the user's clock: `"14:32"` or `"2:32 PM"`, in Chatpane's formatting locale (its language, in the OS's region when the OS prefers that language), with the OS's 12- or 24-hour choice (`LC_TIME` on Linux, the 24-hour switch on macOS, the time format on Windows). It inherits, so the bubble or the name line can show it (`content: var(--chatpane-sender-name) "  " var(--chatpane-time)`), where `attr()` only reads the row itself |
+| `--chatpane-time` | the same time as a CSS string on the user's clock: `"14:32"` or `"2:32 PM"`, in LazyMess's formatting locale (its language, in the OS's region when the OS prefers that language), with the OS's 12- or 24-hour choice (`LC_TIME` on Linux, the 24-hour switch on macOS, the time format on Windows). It inherits, so the bubble or the name line can show it (`content: var(--chatpane-sender-name) "  " var(--chatpane-time)`), where `attr()` only reads the row itself |
 | `data-chatpane-reactions` | it has reaction pills |
 | `[data-chatpane-bubble-box]`, `[data-chatpane-reactions-box]` | inside a row with reactions and a text bubble: the nearest part that holds both the bubble and the pills, and its child that holds the pills (Messenger nests them differently in one-to-one chats and groups). For pills on the bubble's corner: `[data-chatpane-bubble-box] { position: relative }`, `[data-chatpane-reactions-box] { position: absolute; top: -12px }` |
 | `data-chatpane-receipt="sent" \| "delivered" \| "read"` | on your messages: how far it has got, for ✓, ✓✓ and blue ✓✓. `read` once everyone else in the chat has read it, `delivered` once everyone has it, `sent` once Facebook's server has it. Never `read` while read receipts are off, by the chat's setting or the account's: Messenger then shows no one's, and the message counts as delivered, as Messenger shows it. Absent while sending, after a failure, and until Messenger's database has answered for the chat. A message older than the database holds gets as far as your next one. It never says who read |
-| `--chatpane-receipt-label` | on your newest message with a receipt: the receipt spelled out in Chatpane's language (`"Delivered"`), a CSS string for a line under the bubble |
+| `--chatpane-receipt-label` | on your newest message with a receipt: the receipt spelled out in LazyMess's language (`"Delivered"`), a CSS string for a line under the bubble |
 | `data-chatpane-date` | on a date between messages; it ends a run |
 
 On `<html>`: `--chatpane-me-name` and `--chatpane-me-handle` (CSS strings;
@@ -220,7 +220,7 @@ same gate (`features/list-row-marks.ts`), from Messenger's database:
 | Hook | What |
 |---|---|
 | `data-chatpane-unread-count` | the chat is unread: how many messages from others came after you last read it (`"3"`, at most `"99+"`), or `"•"` when they can't be counted (Messenger holds none of them, or not all). Absent once read. For WhatsApp's green count: `content: attr(data-chatpane-unread-count)` |
-| `--chatpane-row-time` | when the chat was last active, as Messages and WhatsApp put it: the time today on the user's clock (`"9:41"`), `"Yesterday"`, the weekday within the past week, else a short date, in Chatpane's language. A CSS string; it changes at midnight |
+| `--chatpane-row-time` | when the chat was last active, as Messages and WhatsApp put it: the time today on the user's clock (`"9:41"`), `"Yesterday"`, the weekday within the past week, else a short date, in LazyMess's language. A CSS string; it changes at midnight |
 | `data-chatpane-row-kind` | `"direct"` for a one-to-one chat, `"group"` for a group, by Messenger's own thread types (a group with its own photo counts too); absent for other kinds and until the database answers. For a folder icon on groups: `[role="row"][data-chatpane-row-kind="group"]` |
 
 A row is read again when it changes (a new message, read on another device, a
@@ -229,7 +229,7 @@ reuses a row for another one.
 
 ### Open-chat tabs
 
-Under the same gate (`features/open-chats.ts`), Chatpane keeps the chats
+Under the same gate (`features/open-chats.ts`), LazyMess keeps the chats
 kept open in the window, in the order they were kept (at most 8), for themes
 that show them as an editor's tabs. Like an editor's preview, one click on a
 chat doesn't keep it: double-clicking it in the list does, and so does
@@ -240,7 +240,7 @@ sending it a message. Hidden unless the theme shows the bar.
 | `html[data-chatpane-open-chats]` | the number of open chats, while there are two or more (the bar is gone below that). Use it to make room: `html[data-chatpane-open-chats] [role="main"] { margin-top: 30px }` |
 | `[data-chatpane-open-chats-bar]` | the bar, on `<body>` outside Facebook's page. `display: none` until the theme sets it. Place it with `--chatpane-main-left` and `--chatpane-main-width`, where the chat sits |
 | `[data-chatpane-open-chat]` | a tab; `aria-current="page"` on the chat showing, `data-chatpane-row-kind` when known. In it a link (opens the chat) holding `[data-chatpane-open-chat-name]` (blurred by Hide Names & Avatars), and `[data-chatpane-open-chat-close]` (closes the tab; closing the chat showing opens its neighbour) |
-| `[data-chatpane-list-toggle]` | a button on `<body>` that shows and hides the chat list: it turns `html[data-chatpane-list-hidden]` on and off (`aria-pressed="true"` while hidden). `display: none` until the theme sets it; the theme hides the list too: `html[data-chatpane-list-hidden] [data-chatpane-list] { display: none !important }`. Cmd/Ctrl+K shows the list again and focuses its search. Chatpane drops `data-chatpane-list-hidden` when the current theme doesn't show the button, so switching themes never leaves the list hidden |
+| `[data-chatpane-list-toggle]` | a button on `<body>` that shows and hides the chat list: it turns `html[data-chatpane-list-hidden]` on and off (`aria-pressed="true"` while hidden). `display: none` until the theme sets it; the theme hides the list too: `html[data-chatpane-list-hidden] [data-chatpane-list] { display: none !important }`. Cmd/Ctrl+K shows the list again and focuses its search. LazyMess drops `data-chatpane-list-hidden` when the current theme doesn't show the button, so switching themes never leaves the list hidden |
 | Cmd/Ctrl+1–9 | while the theme shows the tabs bar, open the Nth tab (where there is one) instead of the Nth chat in the list |
 
 ## The selector rule
@@ -248,7 +248,7 @@ sending it a message. Hidden unless the theme shows the bar.
 Facebook translates its labels: a German Facebook says "Suchen", not "Search".
 **Mark first, never a translated label alone.** In order of preference:
 
-1. A Chatpane mark (above).
+1. A LazyMess mark (above).
 2. Roles, `data-*` attributes Facebook sets for its own use
    (`data-message-id`, `data-scope`, `data-mw-file-dropzone`), `dir`, and
    structure (`>`, `:first-child`).
@@ -294,7 +294,7 @@ Facebook draws some things in the opposite mode to the page: tooltips are dark
 on a light page, and toasts ("Link copied") and some popovers are light on a
 dark page. Each island declares every color variable again.
 
-Palette tokens handle this: Chatpane maps them only onto islands that match the
+Palette tokens handle this: LazyMess maps them only onto islands that match the
 page's mode, so opposite islands keep Facebook's own, readable colors. A theme
 that sets Messenger variables itself must do the same. Never put page colors on
 both island classes at once (fMess themes do, which is how fMess shipped
@@ -314,7 +314,7 @@ in both modes after recoloring button faces.
 
 ## CSS and performance gotchas
 
-Measured in WebKit by fMess and Chatpane, not guessed:
+Measured in WebKit by fMess and LazyMess, not guessed:
 
 - **`:has()` left of a combinator** (`pane:has(x) h1`) makes WebKit restyle the
   whole page whenever an `x` appears anywhere. `:has()` in the last compound

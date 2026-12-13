@@ -207,7 +207,7 @@ mod linux {
     }
 
     /// WebKitGTK exposes no web-process ID, so count every WebKit web process
-    /// under Chatpane, including a split-out SharedWorker; bubblewrap may sit
+    /// under LazyMess, including a split-out SharedWorker; bubblewrap may sit
     /// in between. The caller samples only while one Messenger window exists.
     #[cfg(target_os = "linux")]
     pub(super) fn web_processes_footprint() -> Option<u64> {
@@ -271,7 +271,7 @@ mod macos {
     pub(super) fn physical_footprint(pid: libc::pid_t) -> Option<u64> {
         let mut usage = MaybeUninit::<libc::rusage_info_v4>::zeroed();
         // SAFETY: proc_pid_rusage writes an rusage_info_v4 into this correctly
-        // sized buffer. The PID came from Chatpane's own WKWebView.
+        // sized buffer. The PID came from LazyMess's own WKWebView.
         let result = unsafe {
             libc::proc_pid_rusage(
                 pid,

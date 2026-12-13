@@ -171,7 +171,7 @@ const clientPointOf = (event: MouseEvent) => ({
 });
 
 // The macOS share sheet (NSSharingServicePicker) is native-only; other
-// platforms have no equivalent Chatpane can reach, so the item stays hidden.
+// platforms have no equivalent LazyMess can reach, so the item stays hidden.
 const isMac = /mac/i.test(navigator.platform) || /mac/i.test(navigator.userAgent);
 const isLinux = !isMac && /linux/i.test(navigator.platform);
 
@@ -437,9 +437,9 @@ export function initContextMenu() {
     }
     menuRequest += 1;
   };
-  // Open Chatpane's menu for a genuine right-click, or for the context-menu
+  // Open LazyMess's menu for a genuine right-click, or for the context-menu
   // key on a focused message. `prevent` cancels the triggering event once the
-  // menu is Chatpane's.
+  // menu is LazyMess's.
   const openContextMenu = async (
     target: Element,
     contextPoint: { x: number; y: number },
@@ -657,7 +657,7 @@ export function initContextMenu() {
     }
 
     // Copying an image through the page clipboard must remain inside the
-    // trusted right-click activation. macOS uses Chatpane's native pasteboard;
+    // trusted right-click activation. macOS uses LazyMess's native pasteboard;
     // other platforms keep image menus in-page until they have an equivalent.
     const nativeImageCopyIsSafe = isMac || !imgSrc;
     // A GTK menu popped up without a pointer event gets no keyboard focus on
@@ -994,7 +994,7 @@ export function initContextMenu() {
   nativeReflectApply(nativeAddEventListener, document, [
     "contextmenu",
     (e: MouseEvent) => {
-      // Remote page code must not be able to create Chatpane's native-action menu.
+      // Remote page code must not be able to create LazyMess's native-action menu.
       if (!e.isTrusted) return;
       const target = eventTargetOf(e) as Element;
       const duplicate = keyboardMenu?.target === target && Date.now() - keyboardMenu.at < 1000;

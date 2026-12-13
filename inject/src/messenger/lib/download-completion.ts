@@ -19,7 +19,7 @@ type DownloadFinishedDetail = {
   id: string;
   url: string;
   success: boolean;
-  /** The OS refused Chatpane access to the destination folder. */
+  /** The OS refused LazyMess access to the destination folder. */
   denied: boolean;
   signature: string;
 };
@@ -108,7 +108,7 @@ export function waitForNativeDownload(
 
 /**
  * Call `onDenied` for every authenticated download the OS refused to save
- * because Chatpane may not access the folder. This covers downloads nobody
+ * because LazyMess may not access the folder. This covers downloads nobody
  * awaits, such as attachment links the WebView turns into downloads itself.
  */
 export function watchDeniedDownloads(

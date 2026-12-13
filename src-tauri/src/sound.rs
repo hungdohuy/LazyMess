@@ -10,10 +10,10 @@
 //!   `~/Library/Sounds`, so it becomes one more named sound.
 //! - Windows lists the built-in `ms-winsoundevent` toast sounds. A toast from
 //!   an app installed without a package can't play a file of its own, so a
-//!   chosen file means a silent toast while Chatpane plays the file.
+//!   chosen file means a silent toast while LazyMess plays the file.
 //! - Linux lists message-like names from the freedesktop sound theme. A
 //!   notification server that advertises the `sound` capability plays the
-//!   hint; for any other, Chatpane sends `suppress-sound` and plays the file.
+//!   hint; for any other, LazyMess sends `suppress-sound` and plays the file.
 //!
 //! Messenger's sound is copied from the page when it is picked, as a WAV
 //! where Choose file… keeps its copies ([`copy_messenger_sound`]).
@@ -42,7 +42,7 @@ const PLATFORM: &str = if cfg!(target_os = "macos") {
     "linux"
 };
 
-/// What Choose file… accepts: what each platform's notification or Chatpane's
+/// What Choose file… accepts: what each platform's notification or LazyMess's
 /// own playback can play.
 #[cfg(target_os = "macos")]
 const EXTENSIONS: &[&str] = &["aiff", "aif", "caf", "wav"];
@@ -76,7 +76,7 @@ const WINDOWS_SOUNDS: &[(&str, &str, &str)] = &[
     ("SMS", "Notification.SMS", "sound.windows.text_message"),
 ];
 
-/// The freedesktop sound-theme name Chatpane's Linux notifications use by default.
+/// The freedesktop sound-theme name LazyMess's Linux notifications use by default.
 #[cfg(any(target_os = "linux", test))]
 pub(crate) const LINUX_DEFAULT_SOUND: &str = "message-new-instant";
 
@@ -107,7 +107,7 @@ pub(crate) enum NotificationSound {
         name: String,
     },
     /// A sound added with Choose file… on Windows or Linux, by its name in
-    /// Chatpane's sounds folder.
+    /// LazyMess's sounds folder.
     File(String),
     /// Messenger's own new-message sound, once copied.
     Messenger,
@@ -166,7 +166,7 @@ pub(crate) enum Sound {
     /// macOS: a file name in a Sounds folder. Windows: a name from
     /// [`WINDOWS_SOUNDS`]. Linux: a sound-theme name from [`LINUX_SOUNDS`].
     Named(String),
-    /// A file Chatpane plays itself (Windows and Linux).
+    /// A file LazyMess plays itself (Windows and Linux).
     File(PathBuf),
 }
 
@@ -188,7 +188,7 @@ pub(crate) fn resolve(app: &tauri::AppHandle, choice: &NotificationSound) -> Sou
 }
 
 /// Messenger's sound, when it has been copied: a named sound on macOS, a file
-/// Chatpane plays or hands over elsewhere.
+/// LazyMess plays or hands over elsewhere.
 fn messenger_sound(app: &tauri::AppHandle) -> Option<Sound> {
     let path = import_dir(app).ok()?.join(MESSENGER_SOUND_FILE);
     if !path.is_file() {
@@ -653,7 +653,7 @@ fn play(app: &tauri::AppHandle, sound: &Sound) {
 }
 
 /// The toast's `ms-winsoundevent` sound, or None for a silent toast (Off, or a
-/// file Chatpane plays itself). Only names from [`WINDOWS_SOUNDS`] get through.
+/// file LazyMess plays itself). Only names from [`WINDOWS_SOUNDS`] get through.
 #[cfg(any(target_os = "windows", test))]
 pub(crate) fn windows_toast_audio(sound: &Sound) -> Option<&'static str> {
     match sound {
@@ -761,7 +761,7 @@ pub(crate) enum SoundHint {
 }
 
 /// A Linux notification's sound: what the notification asks the server for,
-/// and the file Chatpane plays once it is shown.
+/// and the file LazyMess plays once it is shown.
 #[cfg(any(target_os = "linux", test))]
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct LinuxSound {
@@ -777,8 +777,8 @@ impl LinuxSound {
     };
 }
 
-/// Split a sound between the notification and Chatpane: a server that plays
-/// hints gets the hint; otherwise the notification is silent and Chatpane
+/// Split a sound between the notification and LazyMess: a server that plays
+/// hints gets the hint; otherwise the notification is silent and LazyMess
 /// plays the file. The portal plays its own default. `theme_sound` finds a
 /// sound-theme name's file; a name the theme no longer has plays the default.
 #[cfg(any(target_os = "linux", test))]

@@ -5,7 +5,7 @@
 //! the installed bundle icon is never rewritten, so updates can't leave a
 //! mismatched icon behind. Windows and Linux set the window icon. The Windows
 //! taskbar draws a shortcut's icon instead, so there the choice is also
-//! written into Chatpane's shortcuts (`windows/taskbar_icon.rs`). On Linux
+//! written into LazyMess's shortcuts (`windows/taskbar_icon.rs`). On Linux
 //! the window icon shows under X11; Wayland has none, and launchers keep the
 //! installed icon.
 //! The unread badge is drawn separately on every platform, so it keeps

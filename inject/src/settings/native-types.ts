@@ -102,7 +102,7 @@ app_icon_dark: string,
 menu_bar_only: boolean, 
 /**
  * Linux: hide the native application menu from Messenger windows (on by
- * default; Windows never shows it next to Chatpane's window buttons).
+ * default; Windows never shows it next to LazyMess's window buttons).
  */
 hide_menu_bar: boolean, 
 /**
@@ -125,12 +125,12 @@ mute_notifications: boolean,
 /**
  * Notifications are paused until this time (milliseconds since 1970),
  * set from the tray or Dock menu. An end time rather than a timer, so a
- * pause survives restarts and one that ended while Chatpane was closed is
+ * pause survives restarts and one that ended while LazyMess was closed is
  * already over.
  */
 notifications_paused_until: number | null, 
 /**
- * Discover signed Chatpane updates on startup and then every
+ * Discover signed LazyMess updates on startup and then every
  * `update_check_hours`. This never downloads or installs without explicit
  * confirmation in Settings.
  */
@@ -239,7 +239,7 @@ pane_widths: PaneWidths,
  */
 usage: Usage, 
 /**
- * Global summon hotkey (Cmd/Ctrl+Shift+M): show or hide Chatpane from
+ * Global summon hotkey (Cmd/Ctrl+Shift+M): show or hide LazyMess from
  * anywhere. Off by default so it can't clash with other apps' shortcuts.
  */
 global_hotkey: boolean, 
@@ -272,7 +272,7 @@ send_with_accelerator: boolean, download_behavior: DownloadBehavior,
  */
 hold_failures: boolean, 
 /**
- * Chatpane's own UI language: "system" follows the OS, or a code from
+ * LazyMess's own UI language: "system" follows the OS, or a code from
  * `i18n::LANGUAGES`. Applies on the next launch.
  */
 language: string, };
@@ -329,7 +329,7 @@ translucent: boolean, source: ThemeSource,
  */
 downloaded: boolean, 
 /**
- * It can be chosen: false for a catalog theme that needs a newer Chatpane.
+ * It can be chosen: false for a catalog theme that needs a newer LazyMess.
  */
 available: boolean, 
 /**

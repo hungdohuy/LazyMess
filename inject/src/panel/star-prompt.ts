@@ -1,5 +1,5 @@
 /*
- * The one-time "Enjoying Chatpane?" toast. Native code decides when it is due
+ * The one-time "Enjoying LazyMess?" toast. Native code decides when it is due
  * (src-tauri/src/growth.rs) and calls `__chatpaneStarPrompt` as the window gains
  * focus; this shows it only at a quiet moment and reports it as shown, after
  * which native code never asks again.

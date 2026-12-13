@@ -1,8 +1,8 @@
 /* ------------------------- Keep unsent messages ------------------------- */
 // Settings → Account → Keep unsent messages (Ref #370), off by default. When
-// someone unsends a message while Chatpane runs, the page copies it just
+// someone unsends a message while LazyMess runs, the page copies it just
 // before Messenger clears it (lib/unsent-messages.ts) and shows the copy
-// under Messenger's "unsent a message" notice, marked as kept by Chatpane.
+// under Messenger's "unsent a message" notice, marked as kept by LazyMess.
 // The native side keeps the copies encrypted on this computer and deletes
 // them after the chosen number of days (unsent_messages.rs). Nothing is
 // uploaded anywhere. With the setting off, every hook below lets Messenger
@@ -113,7 +113,7 @@ function attachmentLabel(attachment: UnsentAttachment) {
   return name ? t("page.unsent.attachment_named", { kind, name }) : kind;
 }
 
-/** The copy under the notice: a label saying Chatpane kept it, then the
+/** The copy under the notice: a label saying LazyMess kept it, then the
  * message as it was. Text is set as React children, never as markup. */
 function renderCopy(
   react: { createElement(type: unknown, props?: object | null, ...children: unknown[]): unknown },

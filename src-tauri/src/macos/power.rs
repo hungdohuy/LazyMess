@@ -99,7 +99,7 @@ pub(crate) fn resume_generation() -> u64 {
 ///
 /// `NSWorkspaceDidWakeNotification` also fires for maintenance dark-wakes, so
 /// it is intentionally not used. `NSWorkspaceScreensDidWakeNotification` is
-/// the user-visible wake boundary Chatpane needs.
+/// the user-visible wake boundary LazyMess needs.
 pub(crate) fn observe_system_sleep(app: &tauri::AppHandle) {
     use objc2::rc::Retained;
     use objc2::{AllocAnyThread, sel};

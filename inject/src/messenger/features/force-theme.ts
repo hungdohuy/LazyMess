@@ -44,7 +44,7 @@ export function initForceTheme() {
 /* --------------------------- Theme markers ----------------------------- */
 // Mark <html> while Messenger renders dark, so theme files (Settings → Theme)
 // can key their dark colors on it. Messenger follows the webview's color
-// scheme, which Chatpane sets from the light/dark choice, so the media query is
+// scheme, which LazyMess sets from the light/dark choice, so the media query is
 // the source of truth. The second name keeps themes written for other
 // Messenger apps working unchanged.
 const DARK_MARKERS = ["data-chatpane-dark", "data-fmess-dark"];

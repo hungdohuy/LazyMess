@@ -10,7 +10,7 @@
       /* macOS: the window buttons float over the tab bar (no separate title
          bar), so the bar keeps a 28pt strip free for them. */
       html.mac-title-bar .tabs { padding-top: 40px; }
-      /* Windows and Linux: Chatpane draws the close button (src-tauri/src/title_bar.rs),
+      /* Windows and Linux: LazyMess draws the close button (src-tauri/src/title_bar.rs),
          over a strip at the top of the tab bar that drags the window. */
       html[data-controls] .tabs { padding-top: calc(12px + var(--inset)); }
       #title-strip { position: fixed; top: 0; left: 0; right: 0; height: var(--inset); z-index: 2; }

@@ -1,10 +1,10 @@
-//! Chatpane's own title bar: Messenger windows have no separate one, like the
+//! LazyMess's own title bar: Messenger windows have no separate one, like the
 //! old Messenger app. The page keeps a strip of [`INSET`] CSS pixels free for
 //! the window controls (messenger.css, inject/src/messenger/features/title-bar.ts):
 //!
 //! - macOS: the native window buttons float over the top of the chat list
 //!   (macos::title_bar draws nothing but moves the window).
-//! - Windows, and Linux windows the compositor doesn't tile: Chatpane draws
+//! - Windows, and Linux windows the compositor doesn't tile: LazyMess draws
 //!   minimize, maximize and close at the top right, over a strip above the
 //!   chat; the chat list starts at the top. The page asks for window actions
 //!   through the `chatpane:window-control` event. A window the compositor tiles
@@ -17,7 +17,7 @@
 //! The strip goes in full screen and, on macOS, while the photo viewer has a
 //! title bar of its own.
 //!
-//! Windows and Linux: a window with Chatpane's controls never shows the native
+//! Windows and Linux: a window with LazyMess's controls never shows the native
 //! menu bar ([`shows_menu`]). GTK would put it above the page, over the strip,
 //! and on Windows the frameless window has no room for it.
 
@@ -31,13 +31,13 @@ use tauri::WebviewWindow;
 use crate::settings::Settings;
 use crate::window::is_messenger_window_label;
 
-/// The windows Chatpane keeps its title bar in: Messenger's and Settings.
+/// The windows LazyMess keeps its title bar in: Messenger's and Settings.
 pub(crate) fn has_title_bar(label: &str) -> bool {
     is_messenger_window_label(label) || label == "settings"
 }
 
 /// Height of the strip, in CSS pixels at 100% zoom: macOS's title bar, or the
-/// caption buttons Chatpane draws.
+/// caption buttons LazyMess draws.
 pub(crate) const INSET: f64 = if cfg!(target_os = "macos") {
     28.0
 } else {
@@ -79,7 +79,7 @@ pub(crate) fn set_tall(app: &tauri::AppHandle, tall: bool) {
     }
 }
 
-/// Which window controls Chatpane draws in the page.
+/// Which window controls LazyMess draws in the page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
 pub(crate) enum Controls {
@@ -87,7 +87,7 @@ pub(crate) enum Controls {
     Linux,
 }
 
-/// Chatpane draws the window controls itself on Windows and Linux, except in
+/// LazyMess draws the window controls itself on Windows and Linux, except in
 /// windows the compositor handles (see [`window_controls`]).
 const CONTROLS: Option<Controls> = if cfg!(target_os = "windows") {
     Some(Controls::Windows)
@@ -117,7 +117,7 @@ fn has_strip(controls: Option<Controls>) -> bool {
 static ZOOM_PERCENT: AtomicI32 = AtomicI32::new(100);
 static HIDE_MENU_BAR: AtomicBool = AtomicBool::new(false);
 
-/// Whether a window shows the native menu bar: not one with Chatpane's
+/// Whether a window shows the native menu bar: not one with LazyMess's
 /// controls, and none when Hide Top Menu is on. The Settings window has none.
 #[cfg(not(target_os = "macos"))]
 pub(crate) fn shows_menu(label: &str) -> bool {
@@ -325,7 +325,7 @@ pub(crate) fn sync_all(app: &tauri::AppHandle) {
 
 /// A window action: from Messenger's page through the signed
 /// `chatpane:window-control` event (lib.rs), which names the sender's window,
-/// or from Chatpane's own pages through [`window_control`]. The worst a page
+/// or from LazyMess's own pages through [`window_control`]. The worst a page
 /// can do is minimize, maximize, fill the screen with, move or close (to the
 /// tray) its own window.
 #[derive(Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
@@ -339,7 +339,7 @@ pub(crate) enum Action {
     Drag,
 }
 
-/// The same for Chatpane's own local pages (the connection check, Settings),
+/// The same for LazyMess's own local pages (the connection check, Settings),
 /// which call it as a command.
 #[tauri::command]
 pub(crate) fn window_control(window: WebviewWindow, action: Action) {

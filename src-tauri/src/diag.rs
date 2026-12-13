@@ -4,7 +4,7 @@
 use serde::Deserialize;
 
 /// A diagnostic report from the injected page script (`chatpane:diag`): which
-/// feature broke and a short description. The page only ever sends Chatpane's
+/// feature broke and a short description. The page only ever sends LazyMess's
 /// own strings (selector names, failure kinds) — never page content.
 #[derive(Deserialize)]
 pub(crate) struct DiagMsg {

@@ -2,7 +2,7 @@
 // Native asks through `window.__chatpaneAccount(request, action, value)` and
 // reads the answer on `chatpane:account-result`: Messenger's own account
 // settings and the account's name and picture for Settings → Account
-// (Ref #358), Log Out (Ref #356), and Messenger's sound for Chatpane's own
+// (Ref #358), Log Out (Ref #356), and Messenger's sound for LazyMess's own
 // sound list.
 import { t } from "../../i18n";
 import { diag, invoke } from "../bridge";

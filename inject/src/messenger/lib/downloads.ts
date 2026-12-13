@@ -68,7 +68,7 @@ export const DOWNLOAD_ACCESS_DENIED = "download folder access denied";
 export const isDownloadAccessDenied = (error: unknown): boolean =>
   error instanceof Error && error.message === DOWNLOAD_ACCESS_DENIED;
 
-/** What the page says when the OS blocked Chatpane from the download folder.
+/** What the page says when the OS blocked LazyMess from the download folder.
  *  Only macOS has a settings pane that grants the access back. */
 export const downloadAccessDeniedToast = (
   platform: "macos" | "windows" | "linux",

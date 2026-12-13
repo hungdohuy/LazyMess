@@ -1,6 +1,6 @@
 //! Best-effort user stylesheet support.
 //!
-//! `custom.css` lives beside Chatpane's settings file. It is read afresh after
+//! `custom.css` lives beside LazyMess's settings file. It is read afresh after
 //! each Messenger page load, and after Settings opens it, each save applies
 //! live ([`watch_while_editing`]); missing, unreadable, non-UTF-8, or
 //! unreasonably large files are ignored.
@@ -17,11 +17,11 @@ use crate::url_rules::is_messenger_web_url;
 const CUSTOM_CSS_FILE: &str = "custom.css";
 const CUSTOM_CSS_MAX_BYTES: u64 = 512 * 1024;
 const CUSTOM_CSS_TEMPLATE: &str = r#"/*
- * Chatpane custom CSS
+ * LazyMess custom CSS
  *
  * This advanced customization is best-effort: Facebook can change Messenger's
- * markup at any time. Saving this file applies it while Chatpane opened it;
- * otherwise reload Chatpane (Ctrl/Cmd+R).
+ * markup at any time. Saving this file applies it while LazyMess opened it;
+ * otherwise reload LazyMess (Ctrl/Cmd+R).
  */
 
 "#;
@@ -58,10 +58,10 @@ pub(crate) fn ensure_custom_css(app: &tauri::AppHandle) -> Result<PathBuf, Strin
     Ok(path)
 }
 
-/// Chatpane was called Carrier, and stylesheets written for it name
+/// LazyMess was called Carrier, and stylesheets written for it name
 /// `--carrier-*` variables, `.carrier-*`/`#carrier-*` selectors and
 /// `data-carrier-*` attributes. Returns the CSS with those names moved to
-/// Chatpane's, or None when nothing needs converting.
+/// LazyMess's, or None when nothing needs converting.
 pub(crate) fn convert_legacy_css(css: &str) -> Option<String> {
     const RENAMES: [(&str, &str); 4] = [
         ("--carrier-", "--chatpane-"),

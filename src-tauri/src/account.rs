@@ -1,7 +1,7 @@
-//! Requests that Messenger's own page answers for Chatpane: reading and
+//! Requests that Messenger's own page answers for LazyMess: reading and
 //! changing the account's Messenger settings (Active Status, read receipts,
 //! Do Not Disturb; Ref #358), the account's name and picture, and Messenger's
-//! own sound for Chatpane's sound list. Native asks the main Messenger window
+//! own sound for LazyMess's sound list. Native asks the main Messenger window
 //! through `window.__chatpaneAccount`, and the page reports back on
 //! `chatpane:account-result`.
 
@@ -80,7 +80,7 @@ pub(crate) async fn page_request(
     pending().lock().unwrap().insert(request.clone(), sender);
     let args = serde_json::json!([request, action, value]);
     let loading = serde_json::Value::from(crate::i18n::t("account.error.still_loading"));
-    // The page may be loading or showing an error page without Chatpane's
+    // The page may be loading or showing an error page without LazyMess's
     // scripts; answer for it then, so Settings doesn't wait for the timeout.
     let script = format!(
         "(() => {{ const a = {args}; if (window.__chatpaneAccount) window.__chatpaneAccount(...a); \

@@ -12,7 +12,7 @@
       "version": 2,
       "hooks": 1,
       "css": "terminal-classic.css",
-      "sha256": "8c478d479a67d356cccc980245b1a5ff211290512dd0ae1151a8ca01abbb43fe",
+      "sha256": "84aed49a7891a9c326af25df16691b584631dc7f83e08f636e4ee7940847f425",
       "bytes": 121554,
       "colors": [
         "#0b0d10",
@@ -37,7 +37,7 @@
       "version": 2,
       "hooks": 1,
       "css": "terminal-green.css",
-      "sha256": "4f748836dfa2833e0fc95f16d004e89501fd3260224eaf1c7c6f089472401e7d",
+      "sha256": "e1e093bda4977951c5a055b12e4d7da7ce0fa82bc277feb5eb0cbe65b5851280",
       "bytes": 121520,
       "colors": [
         "#030803",
@@ -62,7 +62,7 @@
       "version": 2,
       "hooks": 1,
       "css": "terminal-amber.css",
-      "sha256": "7420abc8e1858ed762ab22a3503a7ec8be8085a1814473ab6c1a1b563b5a8e4c",
+      "sha256": "81c5b02f5f50ff305557e34c228035de1955d3efc20e6613bb0afb442a2828db",
       "bytes": 121521,
       "colors": [
         "#080500",
@@ -87,7 +87,7 @@
       "version": 2,
       "hooks": 1,
       "css": "terminal-crt.css",
-      "sha256": "67b4156ed9001f18b8d1781f4f439307c30d3ee3fc2e51affb9be0170d260736",
+      "sha256": "f8ded68bfe6628352acaf845e317577ae2493b126e612497eb44d4dd76475ab0",
       "bytes": 122502,
       "colors": [
         "#020602",
@@ -112,7 +112,7 @@
       "version": 3,
       "hooks": 1,
       "css": "github.css",
-      "sha256": "54f765af69b5c9a5521aeb9fbda1a09ad5f3f072f07aa795a1916b12c9b56357",
+      "sha256": "f970d61bda7a807b8e96b096c8f68c49d9f3fb776fa025a479264f09efd9c095",
       "bytes": 52914,
       "colors": [
         "#f6f8fa",
@@ -137,7 +137,7 @@
       "version": 3,
       "hooks": 1,
       "css": "github-split.css",
-      "sha256": "2f0159327c18dc52a9232bfd1bd66596f67242bcdd351f421bd6c97232d43da4",
+      "sha256": "4e9bf679b81e89bdb06e774b25ec73a3b02b09e347800cfe8754a21d311a334f",
       "bytes": 55781,
       "colors": [
         "#f6f8fa",
@@ -162,7 +162,7 @@
       "version": 4,
       "hooks": 1,
       "css": "slack.css",
-      "sha256": "06fa8ab036e2f9b664652e099e490f9d9cbaa77fb19ab5e8af0a91c034c85148",
+      "sha256": "44147f6a901f7f5ddcd954f8fa845da3d5cac5f6a561e4b436332788e9d3f1c4",
       "bytes": 824588,
       "colors": [
         "#4a154b",
@@ -187,7 +187,7 @@
       "version": 4,
       "hooks": 1,
       "css": "whatsapp.css",
-      "sha256": "80cd0dc5c81bb0ca47ccc9c5f1beeb16c5552c9badf7a869e0bc15b60cdf96b3",
+      "sha256": "ea6d573b643a8363e47fe9cdc55249f1459862cd8cbb018e74ab3a30667fd8f4",
       "bytes": 645258,
       "colors": [
         "#ffffff",
@@ -212,7 +212,7 @@
       "version": 4,
       "hooks": 1,
       "css": "teams.css",
-      "sha256": "d86daadc7439f76ad792b90aefc441a68a6d3106fc1d03e35d935fd131fe541a",
+      "sha256": "63c2f5093fbe76aec00134c67a06a5cd72b1a7bc238e8476a8eca85ef8b61d36",
       "bytes": 425381,
       "colors": [
         "#ebebeb",
@@ -237,7 +237,7 @@
       "version": 4,
       "hooks": 1,
       "css": "google-chat.css",
-      "sha256": "cd678a0a45d8f0cae848a2f98e9c4dd086048c978ef53877eb79f6e05a8c01cc",
+      "sha256": "71f8adf232f6f857104b1e1668cd6af99dd772570ef2ebf5396b5bc909dd21d8",
       "bytes": 967127,
       "colors": [
         "#f8fafd",
@@ -254,7 +254,7 @@
     {
       "id": "imessage",
       "name": "iMessage style",
-      "author": "Chatpane",
+      "author": "LazyMess",
       "credit": null,
       "description": "Blue and grey bubbles, a floating sidebar and a centred chat title",
       "mode": null,
@@ -262,7 +262,7 @@
       "version": 1,
       "hooks": 1,
       "css": "imessage.css",
-      "sha256": "5884ac7c6f13d1af434d035f0942d824bc9471fe65c7a9d072d0b9e3c616c274",
+      "sha256": "d8e16d69f8c1d18f3b6592b27d20ea1d97ecd3e9bb47fa5cfbc974117f4be0d6",
       "bytes": 44393,
       "colors": [
         "#007aff",
@@ -287,7 +287,7 @@
       "version": 2,
       "hooks": 1,
       "css": "discord.css",
-      "sha256": "678552d463a237e8322dc9c9c7a1ad0a76515c9e1605b9a693cdf2749661894f",
+      "sha256": "6f0e7df016c867a02f5e23562e24975069dc81e26760af445d5be1b75f74e4ad",
       "bytes": 54349,
       "colors": [
         "#5865f2",
@@ -312,7 +312,7 @@
       "version": 1,
       "hooks": 1,
       "css": "telegram.css",
-      "sha256": "e109e3b28f6c9ffb986558ac44663968c26ac893fecbd14d31dd8b3975294c31",
+      "sha256": "ecf0e45b268a33f531eafa203ead77a586f3e9a763cdb40fc792a35c52f09b05",
       "bytes": 21957,
       "colors": [
         "#2481cc",
@@ -337,7 +337,7 @@
       "version": 1,
       "hooks": 1,
       "css": "yahoo-messenger.css",
-      "sha256": "9b43341d757403b808d88335152e13f4fea8e9041046c824873201bc51b403fb",
+      "sha256": "302a11b0ed27cac1c9a3c6316fb963b3e4c018f59dc4174e5f894d644b7a9b66",
       "bytes": 19213,
       "colors": [
         "#e6e0f0",
@@ -362,7 +362,7 @@
       "version": 1,
       "hooks": 1,
       "css": "mirc.css",
-      "sha256": "92d4e397b5d8c8d38e60b890cf01bc4b2987f7df6e8897de95e1ec46e80204f9",
+      "sha256": "f3ab659b35432c2f293f2a397d3d01ae86ad2ac0954347ec1252b1409a9007bc",
       "bytes": 22061,
       "colors": [
         "#d4d0c8",
@@ -387,8 +387,8 @@
       "version": 1,
       "hooks": 2,
       "css": "neovim.css",
-      "sha256": "4dbd7ea7516babd44faad58ea1c9f2630978c98bbdaa73d5d343aa612945b101",
-      "bytes": 311516,
+      "sha256": "17bb366e8a1b3c3dbb451fdff273ef3b8c4acc27016b9d54c0e7a7494f617cd9",
+      "bytes": 311866,
       "colors": [
         "#07080d",
         "#07080d",

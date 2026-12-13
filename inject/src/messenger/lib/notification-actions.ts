@@ -1,6 +1,6 @@
 /*
  * Notification quick actions through Messenger's own code (Ref #368). None
- * navigates or needs the window, so all work while Chatpane is hidden.
+ * navigates or needs the window, so all work while LazyMess is hidden.
  *
  * - Mark as Read calls `MWLSMarkThreadAsRead`, the function behind the inbox's
  *   "Mark as read", which handles encrypted and regular chats alike.

@@ -2,7 +2,7 @@
 //! keeps downloaded ones current, and removes them (#427).
 //!
 //! A catalog is data: an id, an HTTPS folder URL and the URL of its index.
-//! Chatpane's own (theme_catalog.rs) comes first, then the collections added
+//! LazyMess's own (theme_catalog.rs) comes first, then the collections added
 //! from a link (theme_links.rs). Everything is kept per catalog, so two
 //! catalogs can't collide, and Settings names a catalog theme
 //! `<catalog>:<theme>`, which no built-in or imported theme id can be:
@@ -65,7 +65,7 @@ pub(crate) struct Catalog {
     /// The folder themes and previews are fetched from.
     base: Url,
     index: Url,
-    /// A collection added from a link, rather than Chatpane's own.
+    /// A collection added from a link, rather than LazyMess's own.
     added: bool,
 }
 
@@ -158,7 +158,7 @@ impl Catalog {
     }
 }
 
-/// The catalogs themes come from: Chatpane's own, then the collections added
+/// The catalogs themes come from: LazyMess's own, then the collections added
 /// from a link.
 pub(crate) fn catalogs(dirs: &Dirs) -> Vec<Catalog> {
     let mut catalogs = vec![Catalog::chatpane()];
@@ -587,7 +587,7 @@ async fn cached_or_fetch_index(
     Ok(index)
 }
 
-/// Download a catalog theme when this Chatpane doesn't have it, or has an
+/// Download a catalog theme when this LazyMess doesn't have it, or has an
 /// older version than the cached index lists. When the newer version can't be
 /// had, offline or failing a check, the downloaded copy is kept and the reason
 /// returned, so the user hears that the update failed.
@@ -996,7 +996,7 @@ fn display_name(dirs: &Dirs, theme: &ThemeRef) -> String {
 
 /// Settings shows the gallery: fetch each catalog's index when it is a day
 /// old and return the gallery's list. Downloaded themes are updated only by
-/// `spawn_updates`. When Chatpane's own catalog fails the error says why; an
+/// `spawn_updates`. When LazyMess's own catalog fails the error says why; an
 /// added collection that fails keeps its cached list, and the log says why.
 #[tauri::command]
 pub(crate) async fn refresh_theme_catalogs(
@@ -1032,7 +1032,7 @@ pub(crate) struct ChosenTheme {
     pub(crate) notice: Option<String>,
 }
 
-/// Use a catalog theme: download it first when this Chatpane doesn't have
+/// Use a catalog theme: download it first when this LazyMess doesn't have
 /// it, then select it. On failure the current theme stays and the error says
 /// why. A downloaded copy whose update failed is still used, with a notice.
 #[tauri::command]
@@ -1504,7 +1504,7 @@ pub(crate) mod tests {
         );
         let v2 = v3;
 
-        // A version that needs newer hooks is left for a newer Chatpane.
+        // A version that needs newer hooks is left for a newer LazyMess.
         let v4 = v2.replace("#a3be8c", "#000000");
         server.serve_index(&[CatalogEntry {
             hooks: THEME_HOOKS_VERSION + 1,

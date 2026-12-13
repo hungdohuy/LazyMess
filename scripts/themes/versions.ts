@@ -1,4 +1,4 @@
-// A catalog theme whose CSS or screenshots changed must have a higher version, or Chatpane
+// A catalog theme whose CSS or screenshots changed must have a higher version, or LazyMess
 // never offers the change to people who already downloaded it (#426).
 // `cargo test` keeps themes/index.json in step with the files; this compares
 // it with the index at another commit.

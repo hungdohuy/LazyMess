@@ -1,20 +1,20 @@
 /*
  * The new-message sound. Messenger asks for its own through
  * `MWLSChatPopperCommon.playChatTabSound` (every message while the window is
- * focused, the first three of a conversation while it is not). Chatpane never
- * plays Messenger's: the message sound is Chatpane's own setting (Settings →
+ * focused, the first three of a conversation while it is not). LazyMess never
+ * plays Messenger's: the message sound is LazyMess's own setting (Settings →
  * Notifications), whatever Facebook's sound setting says. In the background
  * the notification carries it; in front there is no notification, so the
  * page asks native to play it. One message rings once.
  *
- * Messenger's own sound is one of the choices: Chatpane copies it from the
+ * Messenger's own sound is one of the choices: LazyMess copies it from the
  * page as a WAV when it is picked.
  */
 import { t } from "../../i18n";
 import { defaultExport, type Load } from "./facebook-loader";
 
 export interface MessageSoundState {
-  /** Chatpane's Mute or Pause, or Messenger's Do Not Disturb. */
+  /** LazyMess's Mute or Pause, or Messenger's Do Not Disturb. */
   globallyMuted: boolean;
   /** The message is old news (see isOldNews): it raises no notification either. */
   oldNews: boolean;
@@ -23,7 +23,7 @@ export interface MessageSoundState {
 }
 
 /**
- * Whether Chatpane plays the message sound for a message Messenger would
+ * Whether LazyMess plays the message sound for a message Messenger would
  * ring for. Unfocused, the notification plays it instead.
  */
 export function playsMessageSound(state: MessageSoundState): boolean {

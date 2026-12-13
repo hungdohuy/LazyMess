@@ -2,7 +2,7 @@
 // Messenger creates an AudioContext at page load and leaves it running for the
 // life of the page. A running context keeps a real-time CoreAudio output
 // client rendering silence and, on macOS, holds a Bluetooth audio session:
-// while Chatpane is the foreground audio owner that idle session competes with
+// while LazyMess is the foreground audio owner that idle session competes with
 // other apps for the route (hijacking playback) and can trip a HAL overload
 // that stalls the shared output device, silencing Bluetooth headphones (#232 —
 // the foreground failure, separate from the hidden-window suspend/resume flip

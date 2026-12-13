@@ -1,5 +1,5 @@
 #!/bin/sh
-# Build and sign "Chatpane Share.appex" (Ref #211/#212).
+# Build and sign "LazyMess Share.appex" (Ref #211/#212).
 #
 # Usage: build.sh <output-dir> [arch] [signing-identity] [version]
 #   arch defaults to the host architecture (arm64 or x86_64)

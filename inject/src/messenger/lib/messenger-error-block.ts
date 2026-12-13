@@ -1,7 +1,7 @@
 /*
  * Messenger's "Couldn't load chats" screen. MWErrorBlock.react renders it for
  * every load failure of the inbox, a chat or a chat tab, always with a Refresh
- * button (getMWErrorDefinition). Chatpane counts the mounted blocks so its
+ * button (getMWErrorDefinition). LazyMess counts the mounted blocks so its
  * sync recovery can treat one as an error page and reload by itself, the way
  * it already does for Facebook's fatal dialog. Idea from fMess
  * (github.com/toanbku/fmess, MIT), which hooks getMWErrorDefinition instead.

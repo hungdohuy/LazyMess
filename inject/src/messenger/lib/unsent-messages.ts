@@ -1,6 +1,6 @@
 /*
  * Keep unsent messages (Ref #370): copy a message someone unsends just before
- * Messenger clears it, so Chatpane can show it under the "unsent a message"
+ * Messenger clears it, so LazyMess can show it under the "unsent a message"
  * notice. Opt-in; the native side keeps the copies encrypted on this computer
  * (src-tauri/src/unsent_messages.rs). Everything here reads Messenger's own
  * local database at the moment of the unsend and never writes to it.

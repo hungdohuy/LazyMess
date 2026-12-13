@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: mIRC style
    author: hungdohuy
    preview: #d4d0c8 #d4d0c8 #ffffff #9c009c #00007f
@@ -16,7 +16,7 @@
    looks, not measured in it. No mIRC logo or icon is drawn.
    Fixedsys is named, not bundled. Not affiliated with mIRC Co. Ltd.
 
-   The line layout follows Chatpane's Terminal themes (ported from fMess, MIT,
+   The line layout follows LazyMess's Terminal themes (ported from fMess, MIT,
    notice in themes/LICENSE-fmess). */
 
 :root {
@@ -101,7 +101,7 @@
 
 /* Messenger's variables the tokens don't set as mIRC does, on the page, each
    chat's colour host and the islands that match the mode. The doubled
-   selectors outrank Chatpane's token mapping, which comes after the theme.
+   selectors outrank LazyMess's token mapping, which comes after the theme.
    Your text is the main text; no bubbles, square everything. */
 :root:root,
 [style*="--chat-outgoing-message-bubble-background-color"][style*="--chat-outgoing-message-bubble-background-color"] {
@@ -266,7 +266,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-
 }
 /* Hide Names & Avatars finds a row's name to the right of its picture;
    without pictures the name starts at the row's edge, so it is blurred here
-   as Chatpane blurs names. */
+   as LazyMess blurs names. */
 html[data-chatpane-chats][data-chatpane-hide-names] [data-chatpane-list] [role="row"] a[role="link"] span[dir="auto"] {
   filter: blur(6px) !important;
 }

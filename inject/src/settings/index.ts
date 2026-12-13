@@ -301,7 +301,7 @@ const TABS: Tab[] = [
         "always_on_top",
         "global_hotkey",
         "hide_on_close",
-        // Windows: the native menu bar never shows next to Chatpane's
+        // Windows: the native menu bar never shows next to LazyMess's
         // window buttons (src-tauri/src/title_bar.rs), so nothing to hide.
         ...(IS_LINUX ? (["hide_menu_bar"] as const) : []),
       ],
@@ -330,7 +330,7 @@ const TABS: Tab[] = [
 
 let activeTab = "general";
 try {
-  // Chatpane was called Carrier; move the remembered tab to the new key.
+  // LazyMess was called Carrier; move the remembered tab to the new key.
   const legacyTab = localStorage.getItem("carrier:settingsTab");
   if (legacyTab !== null) {
     if (localStorage.getItem("chatpane:settingsTab") === null) {
@@ -844,7 +844,7 @@ function themeTile(theme: ThemeInfo, dark: boolean) {
   card.setAttribute("aria-checked", String(selected));
   const otherMode = !!theme.mode && theme.mode !== (dark ? "dark" : "light");
   if (otherMode || !theme.available) card.classList.add("unavailable");
-  // Needs a newer Chatpane: shown and previewable, but it can't be used.
+  // Needs a newer LazyMess: shown and previewable, but it can't be used.
   if (!theme.available) card.setAttribute("aria-disabled", "true");
   const preview = themePreview(theme, dark);
   let state = "";
@@ -1621,7 +1621,7 @@ function translucentBlocker(selected: ThemeInfo | undefined) {
   };
   const reason = backdrop.unavailable;
   if (reason && reason !== "failed") return { hint: system[reason], blocks: true };
-  // The chosen theme's file is gone (removed outside Chatpane, or a catalog
+  // The chosen theme's file is gone (removed outside LazyMess, or a catalog
   // theme no longer downloaded): Messenger's own look shows, solid.
   if (!selected?.downloaded) {
     return { hint: t("settings.appearance.translucent.hint", { icon: MARK }), blocks: true };
@@ -2159,7 +2159,7 @@ function downloadBehaviorRow() {
   );
 }
 
-// Chatpane's own language. It is chosen at launch, so a choice that
+// LazyMess's own language. It is chosen at launch, so a choice that
 // resolves to another language than the running one offers a restart.
 function languageRow() {
   const current = settings.language || "system";
@@ -2402,7 +2402,7 @@ function autostartRow() {
   return rows;
 }
 
-// Chatpane logs warnings and page-integration failures to a file; this
+// LazyMess logs warnings and page-integration failures to a file; this
 // opens its folder so the log is easy to attach to a bug report.
 function openLogsRow() {
   return buttonRow(

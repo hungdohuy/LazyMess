@@ -6,7 +6,7 @@
 
 export type Load = (name: string) => unknown;
 
-/** The parts of a React fiber Chatpane reads. */
+/** The parts of a React fiber LazyMess reads. */
 export interface Fiber {
   type?: unknown;
   elementType?: unknown;

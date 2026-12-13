@@ -1600,7 +1600,7 @@ ${button.innerHTML}`)
       __publicField(this, "pausedDedicatedSetup");
       __publicField(this, "currentPhase", "idle");
       __publicField(this, "lastPhase", "idle");
-      /** Chatpane's own replayed setup, which can stay pending indefinitely. */
+      /** LazyMess's own replayed setup, which can stay pending indefinitely. */
       __publicField(this, "ownSetup");
     }
     get phase() {
@@ -7757,7 +7757,7 @@ ${button.innerHTML}`)
     return type === "search" || role === "searchbox" || type === "text" && role === null && hasAccessibleName;
   }
   var NULL_COMPONENT_MODULES = /* @__PURE__ */ new Set([
-    // Chatpane's CSS already hides this entire Facebook-wide header tree. Removing
+    // LazyMess's CSS already hides this entire Facebook-wide header tree. Removing
     // the React root prevents its search, notification, account, and portal work.
     "CometBaseAppNavigation.react",
     // Messenger's server-driven promotion banner is not part of messaging.
@@ -7766,7 +7766,7 @@ ${button.innerHTML}`)
     "MAWSecureThreadQuickPromotion.react",
     "MWThreadListQP.react",
     "MWMessageSearchEBRestoreUpsell.react",
-    // Chatpane owns desktop notification delivery; Facebook's browser-push root
+    // LazyMess owns desktop notification delivery; Facebook's browser-push root
     // is redundant inside the native WebView.
     "CometBrowserPushRoot.react",
     // Casting is Facebook-wide video chrome, not Messenger media playback.
@@ -17251,7 +17251,7 @@ ${text2}`)) {
     // Mounted from a requestAnimationFrame callback, which a hidden webview
     // never runs — so a hidden window says nothing about whether the selector
     // still works, and checking one would report a break every interval for as
-    // long as Chatpane sits in the background.
+    // long as LazyMess sits in the background.
     { key: "settings-button", sel: "[data-chatpane-settings-button]", needsVisible: true }
   ];
   function initSelectorHealth() {
@@ -19283,7 +19283,7 @@ ${text2}`)) {
   var OFFSET = "--chatpane-media-controls-offset";
   var MEDIA_ATTR = "data-chatpane-media";
   var visibleControls = (root) => [...root.querySelectorAll(CONTROL2)].map((control) => control.getBoundingClientRect()).filter(
-    (rect) => rect.width >= 16 && rect.height >= 16 && rect.bottom > 0 && // Controls sit near the top; Chatpane's strip (and the offset clearing
+    (rect) => rect.width >= 16 && rect.height >= 16 && rect.bottom > 0 && // Controls sit near the top; LazyMess's strip (and the offset clearing
     // it) can move them further down, so the band grows with it.
     rect.top < 96 + windowControlsInset() && rect.right > 0 && rect.left < window.innerWidth
   );

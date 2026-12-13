@@ -1,5 +1,5 @@
 /* -------------------- Composer Enter-key handling -------------------- */
-// Chatpane runs at document start, before Messenger registers its handlers.
+// LazyMess runs at document start, before Messenger registers its handlers.
 // Stopping propagation here keeps a composing Enter from reaching Messenger's
 // send handler while preserving the browser default that commits the IME text.
 import {
@@ -34,7 +34,7 @@ function voiceClipCancelButton(): HTMLElement | undefined {
 }
 
 // Escape discards a voice clip being recorded or replayed, like its X button.
-// Dialogs, menus, media viewers (an encrypted chat's is no dialog), Chatpane's
+// Dialogs, menus, media viewers (an encrypted chat's is no dialog), LazyMess's
 // zoom overlay and fullscreen media keep Escape.
 function onVoiceClipEscape(event: KeyboardEvent) {
   if (event.key !== "Escape") return;

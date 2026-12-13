@@ -1,6 +1,6 @@
 /* --------------------- Native message notifications ------------------- */
 // Bridge the page's Web Notification API to native OS notifications so new
-// messages notify you even when Chatpane is in the background.
+// messages notify you even when LazyMess is in the background.
 
 import { t } from "../../i18n";
 import { diag, invoke } from "../bridge";
@@ -556,7 +556,7 @@ export function initNotificationBridge() {
       cancelFallbackForDraftReceipt(threadId, String(opts.body || ""));
     };
     // Surface every new-message notification Facebook fires — even while
-    // Chatpane is focused (the native side presents it as a banner regardless of
+    // LazyMess is focused (the native side presents it as a banner regardless of
     // focus) — unless notifications are muted. (The auto-refresh nudge below
     // still runs when muted so the window keeps catching up.)
     if (!notificationsGloballyMuted(s)) {
@@ -658,7 +658,7 @@ export function initNotificationBridge() {
           pendingPageNotifications.remove(id);
         }
         if (unresolvedIdentity && ignoresMutedConversations(deliverySettings)) {
-          // The page gives Chatpane content but no trustworthy thread id. An
+          // The page gives LazyMess content but no trustworthy thread id. An
           // unresolved banner cannot be retracted if a later row proves it
           // muted, so fail closed while muted filtering is enabled. A later
           // row mutation still takes the ordinary routed fallback path.
@@ -864,7 +864,7 @@ export function initNotificationBridge() {
   // Meta no longer reliably constructs Web Notifications for Messenger. Use
   // the conversation list as the source of truth: prime existing unread rows,
   // then notify only when an unread conversation's preview signature changes.
-  // This is the modern Caprine/Wheemer strategy, adapted to Chatpane's stable
+  // This is the modern Caprine/Wheemer strategy, adapted to LazyMess's stable
   // role/link selectors and kept as a delayed fallback to the page bridge.
   const conversationTracker = new ConversationNotificationTracker();
 
@@ -988,11 +988,11 @@ export function initNotificationBridge() {
     const shown = paneShowsThread(rowTitles.get(openThread) || "", leaving);
     if (shown !== "yes") {
       // Retry while the render is plausibly still coming; the attempt limit
-      // stops a title that can never be verified from waking Chatpane twice a
+      // stops a title that can never be verified from waking LazyMess twice a
       // second forever. This deliberately runs while hidden: the harvest feeds
       // notifications, which are read precisely when nobody is looking at the
       // window, and gating it on visibility left group senders unharvested for
-      // as long as Chatpane stayed in the background.
+      // as long as LazyMess stayed in the background.
       if (settleAttempts < SETTLE_ATTEMPT_LIMIT) {
         settleAttempts++;
         scheduleHarvest(500);
@@ -1048,7 +1048,7 @@ export function initNotificationBridge() {
   // closed between polls, so watch the harvested surfaces too. This runs while
   // hidden as well: the faces feed notifications, which matter precisely when
   // nobody is watching the window, and the throttle above is what keeps an
-  // unfocused Chatpane off the CPU.
+  // unfocused LazyMess off the CPU.
   let harvestScheduled = false;
   const scheduleHarvest = (delay = 300) => {
     if (harvestScheduled) return;
@@ -2161,7 +2161,7 @@ export function initNotificationBridge() {
   }
 
   // Mutations drive the fast path. This slow safety poll also re-attaches when
-  // React replaces the grid element, and backs off while Chatpane is hidden.
+  // React replaces the grid element, and backs off while LazyMess is hidden.
   let pollTimer: number | undefined;
   const poll = () => {
     attachScanner();

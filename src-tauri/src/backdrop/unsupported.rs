@@ -1,4 +1,4 @@
-//! Systems Chatpane has no backdrop for: windows stay solid, and Settings
+//! Systems LazyMess has no backdrop for: windows stay solid, and Settings
 //! says so.
 
 use tauri::WebviewWindow;

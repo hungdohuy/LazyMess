@@ -1,6 +1,6 @@
 /* Per-conversation mute: whether Messenger has silenced a thread.
  *
- * Facebook's title "(N)" and bold chat rows still count muted chats. Chatpane
+ * Facebook's title "(N)" and bold chat rows still count muted chats. LazyMess
  * reads mute from Messenger's database (thread-state.ts) and, where that
  * can't answer, from the muted icon on a chat row, then remembers the thread
  * id while its row is virtualized. Neither depends on the UI language.
@@ -58,7 +58,7 @@ export function suppressMutedDelivery(
   return muted && ignoresMutedConversations(settings);
 }
 
-/** Every notification is silenced: Chatpane's Mute Notifications or Messenger's Do Not Disturb. */
+/** Every notification is silenced: LazyMess's Mute Notifications or Messenger's Do Not Disturb. */
 export function notificationsGloballyMuted(
   settings:
     | { mute_notifications?: boolean; notifications_paused_until?: number | null }

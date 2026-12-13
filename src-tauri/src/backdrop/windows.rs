@@ -3,20 +3,20 @@
 //! windows behind (Windows 10 version 1809 and later).
 //!
 //! window-vibrancy, the crate behind Tauri's `set_effects`, sets the backdrop.
-//! `set_effects` doesn't say whether the effect took, so Chatpane calls the
+//! `set_effects` doesn't say whether the effect took, so LazyMess calls the
 //! crate directly.
 //!
 //! DWM only shows a backdrop through a window whose pixels carry alpha. tao
 //! sets that up only for a window built transparent, with one
 //! `DwmEnableBlurBehindWindow` call and an empty region (nothing is blurred).
-//! Chatpane makes the same call when an effect goes on and undoes it when the
+//! LazyMess makes the same call when an effect goes on and undoes it when the
 //! effect goes off, so no window is rebuilt; the core clears the window and
 //! webview backgrounds separately (`set_background_color`, alpha 0). Messenger
 //! windows have no frame, so the client area is the whole visible window.
 //!
 //! With Transparency effects off or energy saver on, DWM draws a solid color
-//! instead of the effect. Chatpane keeps windows solid then and Settings says
-//! why. Both are watched while Chatpane runs.
+//! instead of the effect. LazyMess keeps windows solid then and Settings says
+//! why. Both are watched while LazyMess runs.
 
 use std::ffi::c_void;
 use std::sync::{Mutex, OnceLock};
@@ -109,7 +109,7 @@ fn system_changed() {
     }
 }
 
-/// Follow Transparency effects and energy saver while Chatpane runs. Main
+/// Follow Transparency effects and energy saver while LazyMess runs. Main
 /// thread, once.
 pub(super) fn init(app: &tauri::AppHandle) {
     let _ = APP.set(app.clone());

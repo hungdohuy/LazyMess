@@ -1,6 +1,6 @@
 # Testing a theme in the real app
 
-Chatpane runs in the user's real Messenger account. Everything you do there is
+LazyMess runs in the user's real Messenger account. Everything you do there is
 **read-only**: never send, react, call, type into a message box, open an unread
 chat, or change a Messenger or Facebook setting. Open a menu or picker only to
 look at it, then close it.
@@ -22,7 +22,7 @@ commit or upload them, and name chats only by kind ("a group chat") in reports.
    `<id>` is the file name in lowercase, with anything but letters and digits
    turned into dashes. A built-in's id gets `-imported`.
 2. Edit that copy and reload (Cmd+R on macOS, Ctrl+R on Windows and Linux).
-   Chatpane reads it again on every page load. If the theme disappears, the file
+   LazyMess reads it again on every page load. If the theme disappears, the file
    broke a rule: add it again to read the reason, or read the log (`theme <id>
    was not applied`).
 3. You can't see the window from here without the debug build: ask the user for
@@ -35,14 +35,14 @@ Settings when you're done.
 
 A debug build with the `diagnostics` (or `mcp`) feature runs a tauri-mcp server
 and the dev bridge (`src-tauri/inject/mcp-bridge.js`). On the maintainer's
-machines the installed Chatpane is always such a build (AGENTS.md). Elsewhere:
+machines the installed LazyMess is always such a build (AGENTS.md). Elsewhere:
 
 ```sh
 bun install
 bun run tauri build --debug --features diagnostics --bundles app
 ```
 
-The window title reads "Chatpane (debug)". `.mcp.json` registers the
+The window title reads "LazyMess (debug)". `.mcp.json` registers the
 `tauri-mcp` server; `query_page` with `mode: "app_info"` tells you whether it
 connects. Facebook's page blocks arbitrary `execute_js`; the bridge answers a set
 of named commands instead, used below.
@@ -158,7 +158,7 @@ there is room) and back over two seconds, then puts it back. It reports `fps`,
 `p95Ms`, `longestMs` and `scrolledPx`. The window must be on screen.
 
 1. Baseline with Messenger's own look, whatever theme the user picked: write a
-   `theme-preview.css` that is only a header (`/* Chatpane theme` and
+   `theme-preview.css` that is only a header (`/* LazyMess theme` and
    `name: Default`), send `:on`, open a long read chat and run the probe three
    times.
 2. Write the theme into `theme-preview.css`, send `:on` again, and run it three

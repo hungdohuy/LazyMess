@@ -40,7 +40,7 @@ export interface VoiceClipEscapeState {
   key: string;
   isComposing: boolean;
   defaultPrevented: boolean;
-  /** A dialog, a menu, a media viewer or Chatpane's zoom overlay is open and owns Escape. */
+  /** A dialog, a menu, a media viewer or LazyMess's zoom overlay is open and owns Escape. */
   escapeOwnedElsewhere: boolean;
   /** The key went to the chat (or to nothing focused), not to another surface. */
   inChat: boolean;

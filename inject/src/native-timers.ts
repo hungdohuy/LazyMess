@@ -1,6 +1,6 @@
 /*
  * Facebook's `replaceNativeTimer` swaps the page's timer functions for its own
- * wrappers once its bundles load. Chatpane's scripts run before that, so a
+ * wrappers once its bundles load. LazyMess's scripts run before that, so a
  * timer they start gets a native id that Facebook's clearInterval and
  * clearTimeout ignore: a poll meant to stop after its first hit kept running
  * and, for reactions, subscribed again every tick until one reaction was

@@ -19,7 +19,7 @@ import { workerRecovery, workerReplacement } from "./worker-recovery";
 const SEARCH_INDEX_WAKE_MS = 5 * 60_000;
 
 /**
- * Intercept the few Facebook modules Chatpane intentionally replaces before the
+ * Intercept the few Facebook modules LazyMess intentionally replaces before the
  * page's bootloader registers them. Failure is harmless: the original module
  * loader remains installed and messenger.css still hides Facebook's chrome.
  */

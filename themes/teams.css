@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: Teams style
    author: toanbku
    preview: #ebebeb #ebebeb #ffffff #e8ebfa #f5f5f5
@@ -197,7 +197,7 @@ html[data-chatpane-dark] .__fb-dark-mode {
 
 /* Where the browser can work it out, the label follows the fill, also for a
    custom accent: black on a fill brighter than WCAG's 0.179 luminance, where
-   black reads better, white below it (as Chatpane picks a custom accent's
+   black reads better, white below it (as LazyMess picks a custom accent's
    bubble text). */
 @supports (color: color(from red xyz-d65 calc(sign(0.5 - y)) y z)) {
   html:root,
@@ -247,7 +247,7 @@ html[data-chatpane-chats] :is([data-chatpane-ui="list-menu"], [data-chatpane-ui=
    its middle, a sidebar picture at its left and "…" and your picture at its
    right; the app bar (68px) down the left under it, Chat lit. Pictures
    only (they take no clicks); the chats keep their place beside them. On
-   Windows and Linux "…" and your picture move left of Chatpane's window
+   Windows and Linux "…" and your picture move left of LazyMess's window
    buttons. */
 :root {
   --tm-band: 48px;
@@ -346,7 +346,7 @@ html[data-chatpane-chats] :has(> [role="navigation"][aria-hidden="true"], > [rol
 /* The search box in the title bar is Messenger's own field: its row goes
    first in the list's column, as tall as the bar, and the box is placed in
    the bar's middle (beyond the list's edge, which lets the bar's height
-   through). Where Chatpane draws a window strip above the chat (Windows,
+   through). Where LazyMess draws a window strip above the chat (Windows,
    Linux) the box stays over the list instead, clear of the strip, and the
    sidebar picture makes room for it. */
 :root {
@@ -705,7 +705,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] [role="button"][aria
 }
 
 /* The chat: white to the window's edges under the title bar (and under
-   Chatpane's window strip, should it be taller than the bar), a hairline
+   LazyMess's window strip, should it be taller than the bar), a hairline
    from the list, as in Teams. */
 html[data-chatpane-chats] [role="main"] {
   margin: var(--tm-band) 0 0 !important;
@@ -811,7 +811,7 @@ html[data-chatpane-chats] [role="main"] [data-message-id] blockquote {
   --chat-text-blockquote-color-text-primary-media: var(--tm-quote-bar) !important;
 }
 /* The time after the name over a run, as Teams writes it ("Daisy Phillips
-   8:37 AM"), on the user's clock (Chatpane marks each message's time).
+   8:37 AM"), on the user's clock (LazyMess marks each message's time).
    Without a time, the name stands alone. Not while Hide Names & Avatars
    blurs a group's name line: the time would only be a blur beside it. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start] {
@@ -824,7 +824,7 @@ html[data-chatpane-chats]:not([data-chatpane-hide-names]) [role="main"] [data-sc
   color: var(--tm-fg3);
 }
 /* Your newest message: Teams' read receipt beside it, a ticked circle once
-   it is sent (or delivered) and an eye once everyone has seen it (Chatpane
+   it is sent (or delivered) and an eye once everyone has seen it (LazyMess
    marks how far it has got; seen only where Messenger shows read
    receipts). */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-receipt] {
@@ -859,7 +859,7 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] h4 span {
 /* The sender's name over the first message of their run, as Teams
    writes it, where Messenger keeps it for screen readers only (a 1:1
    chat; a group's visible names are Messenger's own). It is the name
-   Chatpane marks the run with, so Hide Names & Avatars leaves it out. */
+   LazyMess marks the run with, so Hide Names & Avatars leaves it out. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start][data-chatpane-sender="them"][style*="--chatpane-sender-name"] h4 > span:only-child {
   position: static !important;
   display: block !important;
@@ -977,7 +977,7 @@ html[data-chatpane-chats] [data-chatpane-ui="composer"] [data-chatpane-ui="stick
 html[data-chatpane-chats] [data-chatpane-ui="composer"] [data-chatpane-ui="gif"] svg { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 16 16' fill='none' stroke='black' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4.5' width='14' height='11' rx='2'/%3E%3Cpath d='M8.2 8.6A1.6 1.6 0 1 0 8.2 11.4V10.5H7.3M10.2 8.4v3.2M12 11.6V8.4h2M12 10h1.5'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
 html[data-chatpane-chats] [data-chatpane-ui="composer"] [data-chatpane-ui="send"] svg { background: var(--tm-brand-icon); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 16 16'%3E%3Cpath d='M2.72113 2.05149L18.0756 9.61746C18.3233 9.73952 18.4252 10.0393 18.3031 10.287C18.2544 10.3858 18.1744 10.4658 18.0756 10.5145L2.72144 18.0803C2.47374 18.2023 2.17399 18.1005 2.05193 17.8528C1.99856 17.7445 1.98619 17.6205 2.0171 17.5038L3.9858 10.0701L2.01676 2.62789C1.94612 2.36093 2.10528 2.08726 2.37224 2.01663C2.48893 1.98576 2.61285 1.99814 2.72113 2.05149ZM3.26445 3.43403L4.87357 9.51612L4.93555 9.50412L5 9.5H12C12.2761 9.5 12.5 9.72386 12.5 10C12.5 10.2455 12.3231 10.4496 12.0899 10.4919L12 10.5H5C4.9686 10.5 4.93787 10.4971 4.90807 10.4916L3.26508 16.6976L16.7234 10.066L3.26445 3.43403Z'/%3E%3C/svg%3E") center / 16px 16px no-repeat; }
 html[data-chatpane-chats] [data-chatpane-ui="composer"] [data-chatpane-ui="send"]:hover svg { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='2 2 16 16'%3E%3Cpath d='M2.72113 2.05149L18.0756 9.61746C18.3233 9.73952 18.4252 10.0393 18.3031 10.287C18.2544 10.3858 18.1744 10.4658 18.0756 10.5145L2.72144 18.0803C2.47374 18.2023 2.17399 18.1005 2.05193 17.8528C1.99856 17.7445 1.98619 17.6205 2.0171 17.5038L3.53835 11.7591C3.58866 11.5691 3.7456 11.4262 3.93946 11.3939L10.8204 10.2466C10.9047 10.2325 10.9744 10.1769 11.0079 10.1012L11.0259 10.0411C11.0454 9.92436 10.9805 9.81305 10.8759 9.76934L10.8204 9.7534L3.90061 8.6001C3.70668 8.56778 3.54969 8.4248 3.49942 8.23473L2.01676 2.62789C1.94612 2.36093 2.10528 2.08726 2.37224 2.01663C2.48893 1.98576 2.61285 1.99814 2.72113 2.05149Z'/%3E%3C/svg%3E"); }
-/* The like button stays (Teams has none, but Chatpane's shortcut presses
+/* The like button stays (Teams has none, but LazyMess's shortcut presses
    it): Fluent's thumb, in the other tools' grey. */
 html[data-chatpane-chats] [data-chatpane-ui="composer"] [data-chatpane-ui="like"] svg {
   width: 16px !important;

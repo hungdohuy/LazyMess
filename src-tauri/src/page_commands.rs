@@ -211,7 +211,7 @@ pub(crate) async fn share_download(window: WebviewWindow, signed: SignedAction) 
     }
 }
 
-/// Copy an image the user picked from Chatpane's context menu to the macOS
+/// Copy an image the user picked from LazyMess's context menu to the macOS
 /// pasteboard. Runs off the main thread: the pasteboard write hops to it.
 #[tauri::command]
 pub(crate) async fn copy_image(window: WebviewWindow, signed: SignedAction) -> CommandResult {

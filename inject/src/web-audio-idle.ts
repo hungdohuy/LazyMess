@@ -1,7 +1,7 @@
 /*
  * Runs before Messenger's document exists, in every frame that can own its
  * audio. Keeping this entry independent from messenger.js lets the Rust host
- * include it in fbsbx.com frames without exposing Chatpane's privileged bridge.
+ * include it in fbsbx.com frames without exposing LazyMess's privileged bridge.
  */
 import { initWebAudioIdle } from "./messenger/features/web-audio-idle";
 import {

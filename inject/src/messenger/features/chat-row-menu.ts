@@ -1,7 +1,7 @@
 /* ----------------------- Chat-list row menu ---------------------------- */
 // Right-clicking a conversation in the chat list offers that conversation's
 // own "More options" menu (Mark as unread, Mute, Archive, Delete, ...) in
-// place of the link's menu. Nothing is reimplemented: Chatpane opens the row's menu
+// place of the link's menu. Nothing is reimplemented: LazyMess opens the row's menu
 // hidden (see hidden-menu.ts) to read which rows it offers, and presses the
 // same row when one is chosen. Rows are recognised by the Messenger component
 // that rendered them, so this works in every language; English row text is
@@ -32,7 +32,7 @@ const rowMenuButton = (link: Element) => {
 };
 
 /** The conversation link of a chat-list row with a menu, or of a pinned chat
- * Messenger hasn't loaded yet (it has only Chatpane's rows), or null. */
+ * Messenger hasn't loaded yet (it has only LazyMess's rows), or null. */
 export function chatRowFor(anchor: HTMLAnchorElement): HTMLAnchorElement | null {
   if (!anchor.getAttribute("href")?.includes("/t/")) return null;
   return rowMenuButton(anchor) || anchor.hasAttribute("data-chatpane-pinned-chat") ? anchor : null;
@@ -109,7 +109,7 @@ async function offeredAction(kind: ChatRowKind | null): Promise<ChatRowAction | 
     : kind;
 }
 
-/** What the row's menu offers right now, in Chatpane's menu order. */
+/** What the row's menu offers right now, in LazyMess's menu order. */
 export async function readChatRowActions(link: HTMLAnchorElement): Promise<ChatRowAction[]> {
   const button = rowMenuButton(link);
   if (!button) return [];

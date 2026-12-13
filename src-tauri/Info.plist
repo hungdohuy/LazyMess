@@ -12,7 +12,7 @@
        message shown in the permission prompt macOS raises on the first save. -->
   <key>NSDownloadsFolderUsageDescription</key>
   <string>LazyMess saves photos, videos, and files you download from Messenger to your Downloads folder.</string>
-  <!-- Chatpane's text is localized in src-tauri/locales (zh-Hans is zh-CN).
+  <!-- LazyMess's text is localized in src-tauri/locales (zh-Hans is zh-CN).
        Listing the languages lets macOS's own UI, such as file panels and
        the context menus WebKit adds, follow the user's language too. -->
   <key>CFBundleLocalizations</key>

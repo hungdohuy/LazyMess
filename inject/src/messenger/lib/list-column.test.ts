@@ -13,7 +13,7 @@ test("finds the chat list's column under any number of wrappers", () => {
   const column = node("column", node("header"), node("search"), node("list"));
   expect(find(node("nav", node("a", column)))?.name).toBe("column");
   expect(find(node("nav", node("a", node("b", node("c", column)))))?.name).toBe("column");
-  // Chatpane's pane edge sits beside Facebook's wrapper.
+  // LazyMess's pane edge sits beside Facebook's wrapper.
   expect(find(node("nav", node("a", column), node("ours")))?.name).toBe("column");
   // Nothing to pad: an empty chain, or the landmark itself.
   expect(find(node("nav", node("a", node("b"))))).toBeNull();

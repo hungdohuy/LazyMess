@@ -26,7 +26,7 @@ export const toast = (msg: string, action?: ChatpaneToastAction, options?: Chatp
 // feature just silently died. `diag()` reports failures to the native log
 // (Settings → Advanced → Open log folder) so field breakage is visible, and
 // mirrors them to the console when `localStorage.__chatpane_debug = "1"`.
-// Reports carry only Chatpane's own strings (selector names, counts) — never
+// Reports carry only LazyMess's own strings (selector names, counts) — never
 // message text, names, or URLs.
 export const diag = (() => {
   const RATE_MS = 60_000; // at most one report per key per minute

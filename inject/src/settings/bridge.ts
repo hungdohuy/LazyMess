@@ -72,7 +72,7 @@ export function invoke<K extends keyof Commands>(
 }
 
 /**
- * Call `handler` each time `event` arrives. Any page can send Chatpane's
+ * Call `handler` each time `event` arrives. Any page can send LazyMess's
  * events, so their payloads are ignored: the handler reads what changed
  * through a command.
  */

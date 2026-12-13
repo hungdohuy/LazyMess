@@ -29,7 +29,7 @@ const FACEBOOK = `
   .layer-card { height: 30px; background-color: var(--card-background); }
 `;
 
-// A theme's page color and Chatpane's palette mapping for it (themes.rs).
+// A theme's page color and LazyMess's palette mapping for it (themes.rs).
 const THEME = `
   :root { --chatpane-page: #102030; --chatpane-list-opacity: 0.5; }
   html[data-chatpane-translucent="wallpaper"] { --chatpane-chat-opacity: 0.55; }

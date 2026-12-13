@@ -14,7 +14,7 @@ fn install_dir() -> Option<PathBuf> {
 }
 
 /// A build the personal updater verified and staged in `pending.json` to
-/// install once Chatpane quits.
+/// install once LazyMess quits.
 #[cfg(any(feature = "diagnostics", test))]
 #[derive(Debug, PartialEq)]
 struct StagedBuild {
@@ -34,7 +34,7 @@ fn staged_build(pending: &[u8], running_revision: &str) -> Option<StagedBuild> {
     (revision != running_revision).then_some(StagedBuild { version, revision })
 }
 
-/// The updater never quits Chatpane, so a session left running keeps its old
+/// The updater never quits LazyMess, so a session left running keeps its old
 /// build indefinitely. Say once per staged build that quitting installs it.
 #[cfg(feature = "diagnostics")]
 pub(crate) fn spawn_staged_build_notices(app: tauri::AppHandle) {
@@ -161,7 +161,7 @@ pub(crate) fn startup() -> bool {
         // SAFETY: `run()` calls this first, while the process is single-threaded.
         unsafe { std::env::set_var("RUST_BACKTRACE", "full") };
     }
-    // Before the native log below creates Chatpane's data folder, and after
+    // Before the native log below creates LazyMess's data folder, and after
     // the environment, since stopping a running Carrier can start threads.
     crate::identity::migrate();
     #[cfg(all(unix, debug_assertions))]
@@ -264,7 +264,7 @@ fn capture_native_output() -> std::io::Result<()> {
                     Err(_) => break,
                 };
                 // Keep draining even if disk writes fail. Diagnostics must never
-                // block Chatpane or close its stdout pipe and cause SIGPIPE.
+                // block LazyMess or close its stdout pipe and cause SIGPIPE.
                 if !writable {
                     continue;
                 }

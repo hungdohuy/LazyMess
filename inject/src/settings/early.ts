@@ -8,7 +8,7 @@ document.title = t("settings.window.title");
 
 // Before the first paint, so the tab bar doesn't move.
 if (/Mac/.test(navigator.platform || "")) document.documentElement.classList.add("mac-title-bar");
-// Windows and Linux: Chatpane's close button and drag strip. Settings
+// Windows and Linux: LazyMess's close button and drag strip. Settings
 // can't be minimized or maximized, so close is the only control.
 (() => {
   const root = document.documentElement;

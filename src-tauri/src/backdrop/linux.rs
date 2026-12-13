@@ -47,7 +47,7 @@ static OFFER: Mutex<Result<(), Unavailable>> = Mutex::new(Err(Unavailable::NoBlu
 
 /// How opaque the base a translucent window paints under its page. Compositor
 /// blur has no tint of its own, unlike Mica, Acrylic and Liquid Glass, so a
-/// bright window behind a dark Chatpane (or the reverse) showed straight
+/// bright window behind a dark LazyMess (or the reverse) showed straight
 /// through and gray text faded into it.
 const TINT_ALPHA: f64 = 0.5;
 
@@ -73,7 +73,7 @@ pub(super) fn offer() -> Result<&'static [Effect], Unavailable> {
     (*OFFER.lock().unwrap()).map(|()| &[Effect::Blur][..])
 }
 
-/// The compositor globals Chatpane binds.
+/// The compositor globals LazyMess binds.
 #[derive(Default)]
 struct Globals {
     compositor: Option<WlCompositor>,
@@ -161,7 +161,7 @@ delegate_noop!(Globals: ignore ExtBackgroundEffectSurfaceV1);
 delegate_noop!(Globals: ignore OrgKdeKwinBlurManager);
 delegate_noop!(Globals: ignore OrgKdeKwinBlur);
 
-/// Chatpane's side of GTK's Wayland connection. Main thread only.
+/// LazyMess's side of GTK's Wayland connection. Main thread only.
 struct Wayland {
     app: tauri::AppHandle,
     conn: Connection,
@@ -238,7 +238,7 @@ pub(super) fn init(app: &tauri::AppHandle) {
     *OFFER.lock().unwrap() = offer;
     let fd = wayland.conn.backend().poll_fd().as_raw_fd();
     WAYLAND.set(Some(wayland));
-    // GTK reads the socket, and events for Chatpane's queue wait there until
+    // GTK reads the socket, and events for LazyMess's queue wait there until
     // dispatched. Capabilities can change at any time.
     glib::source::unix_fd_add_local(fd, glib::IOCondition::IN, |_, _| {
         WAYLAND.with_borrow_mut(|wayland| {
@@ -327,7 +327,7 @@ fn connect(app: &tauri::AppHandle) -> Result<Option<Wayland>, String> {
     if wl_display.is_null() {
         return Err("GDK has no wl_display".into());
     }
-    // SAFETY: GDK's wl_display outlives Chatpane's use of it.
+    // SAFETY: GDK's wl_display outlives LazyMess's use of it.
     let backend = unsafe { Backend::from_foreign_display(wl_display.cast()) };
     let conn = Connection::from_backend(backend);
     let mut queue = conn.new_event_queue();
@@ -347,7 +347,7 @@ fn connect(app: &tauri::AppHandle) -> Result<Option<Wayland>, String> {
     }))
 }
 
-/// Dispatch Chatpane's events, and decide again when the offer changed.
+/// Dispatch LazyMess's events, and decide again when the offer changed.
 fn dispatch() {
     let changed = WAYLAND.with_borrow_mut(|wayland| {
         let wayland = wayland.as_mut()?;

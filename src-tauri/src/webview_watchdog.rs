@@ -1,7 +1,7 @@
 //! Native supervision for Messenger's renderer process.
 //!
 //! A JavaScript timer cannot detect that its own WebView is suspended until it
-//! wakes up again. Chatpane therefore pings the injected page from the native
+//! wakes up again. LazyMess therefore pings the injected page from the native
 //! process and reloads a Messenger window when its content-free heartbeat stops.
 
 use std::collections::HashMap;
@@ -763,7 +763,7 @@ impl WebviewWatchdog {
 
     /// Install one watchdog task for this Messenger window generation.
     ///
-    /// The watchdog arms only after the injected page answers once, so Chatpane's
+    /// The watchdog arms only after the injected page answers once, so LazyMess's
     /// local connectivity screen and a page that has not loaded yet are never put
     /// into a reload loop. A destroyed window stops its task; this matters when a
     /// rebuild replaces a window under the same label.
@@ -1051,7 +1051,7 @@ impl WebviewWatchdog {
                             continue;
                         };
                         // Auth providers and captcha pages intentionally do not run
-                        // Chatpane's injection. Forget the Messenger heartbeat rather
+                        // LazyMess's injection. Forget the Messenger heartbeat rather
                         // than reloading a user out of an in-progress login flow.
                         if !is_messenger_web_url(&url) {
                             state.lock().unwrap().disarm();

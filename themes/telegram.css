@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: Telegram style
    author: Dva204
    preview: #2481cc #ffffff #9cc08a #eeffde #ffffff
@@ -100,7 +100,7 @@
 }
 
 /* With an accent, the open chat is the accent colour in both modes. Its text,
-   and the time in your bubbles, take the colour Chatpane picks for text on
+   and the time in your bubbles, take the colour LazyMess picks for text on
    the accent (black or white). */
 :root:has(style[data-chatpane-accent]:not(:empty)) {
   --tg-selected: var(--chatpane-brand);
@@ -117,7 +117,7 @@
 
 /* Messenger's variables the tokens don't set as Telegram does, on the page
    and the islands that match its mode. The doubled selectors outrank
-   Chatpane's token mapping, which comes after the theme and would give the
+   LazyMess's token mapping, which comes after the theme and would give the
    header and message box buttons the brand colour, the reply quote the
    field colour, and the header and message bar the page colour. */
 :root:root,
@@ -190,7 +190,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[aria-current="page
 }
 
 /* An unread chat: Telegram's blue count on the preview line, in place of
-   Messenger's dot (Chatpane counts each chat's unread messages; where it
+   Messenger's dot (LazyMess counts each chat's unread messages; where it
    can't, the dot stays). In the open chat's colour, and inverted on it. */
 html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-unread-count]:not([data-chatpane-unread-count="•"]) [role="button"][aria-hidden="true"] > span[data-visualcompletion="ignore"] {
   visibility: hidden !important;
@@ -367,7 +367,7 @@ html[data-chatpane-chats] [role="main"] :is([data-chatpane-ui="like"], [data-cha
   background: var(--tg-glass) !important;
 }
 
-/* One-to-one chats have no pictures beside the messages (Chatpane marks
+/* One-to-one chats have no pictures beside the messages (LazyMess marks
    the chat's kind); groups keep them. The column keeps room for the tail. */
 html[data-chatpane-chats][data-chatpane-chat-kind="direct"] [role="main"] [data-scope="messages_table"][data-chatpane-sender="them"] > [role="presentation"] > [role="presentation"]:first-child {
   width: 14px !important;
@@ -375,7 +375,7 @@ html[data-chatpane-chats][data-chatpane-chat-kind="direct"] [role="main"] [data-
   visibility: hidden !important;
 }
 
-/* Telegram's tail on the last bubble of a run (Chatpane marks it): the
+/* Telegram's tail on the last bubble of a run (LazyMess marks it): the
    bottom corner on the sender's side goes square and the tail curves out of
    it, in the bubble's colour. Their bubble comes first in its box, yours
    after the receipts' column. An emoji-only message has no bubble, so no
@@ -418,8 +418,8 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatp
 
 /* The time inside the bubble, floated after the text so it shares the last
    line when it fits, and on yours Telegram's ticks: one once sent, two once
-   read (Chatpane marks how far each message has got; read only where
-   Messenger shows read receipts). A message Chatpane has no time for shows
+   read (LazyMess marks how far each message has got; read only where
+   Messenger shows read receipts). A message LazyMess has no time for shows
    none. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"] {
   --tg-meta: var(--tg-meta-in);

@@ -1,5 +1,5 @@
 /**
- * Chatpane's own text in the user's language. The native side picks the
+ * LazyMess's own text in the user's language. The native side picks the
  * language once per launch and sets `window.__CHATPANE_I18N__` before these
  * scripts run (src-tauri/src/i18n.rs): Messenger windows get the `page.` and
  * `shared.` keys, the Settings window the `settings.` and `shared.` keys.
@@ -43,7 +43,7 @@ function current(): Strings {
 }
 
 /** This launch's language code (BCP 47) and writing direction, shaped to
- * `Object.assign` onto an element Chatpane creates. */
+ * `Object.assign` onto an element LazyMess creates. */
 export function language(): { lang: string; dir: "ltr" | "rtl" } {
   const { lang, dir } = current();
   return { lang, dir };

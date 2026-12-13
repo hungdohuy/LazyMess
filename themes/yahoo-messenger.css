@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: Yahoo Messenger style
    author: hungdohuy
    preview: #e6e0f0 #f7f5fb #ffffff #5a1f9e #0a5aa8
@@ -17,7 +17,7 @@
    drawn or traced. Fonts are named, not bundled (Tahoma and Verdana are
    proprietary). Not affiliated with Yahoo.
 
-   The message lines follow Chatpane's Terminal themes (ported from fMess,
+   The message lines follow LazyMess's Terminal themes (ported from fMess,
    MIT, notice in themes/LICENSE-fmess), whose layout this reuses. */
 
 /* Yahoo! Messenger's colours, light and dark. */
@@ -100,7 +100,7 @@
 
 /* Messenger's variables the tokens don't set as Yahoo! Messenger does, on the
    page, each chat's colour host and the islands that match the mode. The
-   doubled selectors outrank Chatpane's token mapping, which comes after the
+   doubled selectors outrank LazyMess's token mapping, which comes after the
    theme. No bubbles: their shape and padding go. */
 :root:root,
 [style*="--chat-outgoing-message-bubble-background-color"][style*="--chat-outgoing-message-bubble-background-color"] {
@@ -176,7 +176,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[aria-current="page
 }
 
 /* An unread chat: a purple count on the preview line in place of Messenger's
-   dot (where Chatpane can't count, the dot stays). */
+   dot (where LazyMess can't count, the dot stays). */
 html[data-chatpane-chats] [data-chatpane-list] [role="row"][data-chatpane-unread-count]:not([data-chatpane-unread-count="•"]) [role="button"][aria-hidden="true"] > span[data-visualcompletion="ignore"] {
   visibility: hidden !important;
 }
@@ -302,8 +302,8 @@ html[data-chatpane-chats] [role="main"] [data-message-id] a {
 
 /* The start of each run: its sender's name in bold on a line of its own,
    yours purple and theirs blue, with the time at the right. Names come from
-   Chatpane's marks, which Hide Names & Avatars takes off the page, and with
-   them the names here. A run whose time Chatpane doesn't know shows none. */
+   LazyMess's marks, which Hide Names & Avatars takes off the page, and with
+   them the names here. A run whose time LazyMess doesn't know shows none. */
 html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-run-start] {
   margin-top: 8px !important;
   padding-top: 20px !important;

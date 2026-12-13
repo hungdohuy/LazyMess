@@ -1,4 +1,4 @@
-//! The `#[tauri::command]` handlers invoked by Chatpane's trusted local pages
+//! The `#[tauri::command]` handlers invoked by LazyMess's trusted local pages
 //! (Settings dialog and splash).
 
 use tauri::{Manager, State, WebviewWindow};
@@ -270,7 +270,7 @@ fn linux_update_install_mode(
     }
 }
 
-/// How this installation updates, found once: it can't change while Chatpane
+/// How this installation updates, found once: it can't change while LazyMess
 /// runs, and on Linux finding out runs pacman and the AUR helpers.
 static UPDATE_INSTALL_MODE: std::sync::OnceLock<UpdateInstallMode> = std::sync::OnceLock::new();
 
@@ -399,14 +399,14 @@ pub(crate) fn settings_boot_script(app: &tauri::AppHandle) -> String {
     )
 }
 
-/// Whether Chatpane will start at login, read from the OS. Also corrects the
+/// Whether LazyMess will start at login, read from the OS. Also corrects the
 /// stored setting, which the user may have overridden in the OS.
 #[tauri::command]
 pub(crate) async fn autostart_status(app: tauri::AppHandle) -> Option<crate::autostart::Status> {
     crate::autostart::reconcile(app).await
 }
 
-/// macOS 13+: System Settings → General → Login Items, to approve Chatpane.
+/// macOS 13+: System Settings → General → Login Items, to approve LazyMess.
 #[tauri::command]
 pub(crate) fn open_login_items() {
     crate::autostart::open_login_items();
@@ -546,13 +546,13 @@ pub(crate) async fn update_setting(
     store_settings_off_main(app, Some(change)).await
 }
 
-/// Copy the "Share Chatpane" message (Settings footer).
+/// Copy the "Share LazyMess" message (Settings footer).
 #[tauri::command]
 pub(crate) fn copy_share_message(app: tauri::AppHandle) -> Result<(), String> {
     crate::growth::copy_share_message(&app)
 }
 
-/// Open Chatpane's GitHub repository (Settings footer).
+/// Open LazyMess's GitHub repository (Settings footer).
 #[tauri::command]
 pub(crate) fn open_github(app: tauri::AppHandle) {
     crate::growth::open_repo(&app);
@@ -815,7 +815,7 @@ async fn run_update_install(app: &tauri::AppHandle) -> Result<String, String> {
 
 /// Check GitHub releases for a macOS update and install the signed release DMG.
 ///
-/// Tauri's stock macOS installer expects an `.app.tar.gz` updater payload. Chatpane
+/// Tauri's stock macOS installer expects an `.app.tar.gz` updater payload. LazyMess
 /// publishes only the user-facing DMG, so we keep Tauri's update check and
 /// minisign verification, then mount/copy the verified DMG ourselves.
 #[cfg(target_os = "macos")]
@@ -834,7 +834,7 @@ async fn run_update_install(app: &tauri::AppHandle) -> Result<String, String> {
             schedule_macos_relaunch(&installed_app)?;
             // `app.restart()` resolves the running executable after its bundle
             // has been moved aside and removed, so it exits without reopening
-            // Chatpane. The detached helper above waits for this process to
+            // LazyMess. The detached helper above waits for this process to
             // disappear before asking LaunchServices to open the new bundle.
             app.exit(0);
             Ok("installed".into())
@@ -1237,14 +1237,14 @@ pub(crate) fn open_messenger_anyway(window: WebviewWindow) -> MessengerLoadStatu
     navigate_to_messenger(&window)
 }
 
-/// Restart Chatpane from the Settings window, for settings that apply at
+/// Restart LazyMess from the Settings window, for settings that apply at
 /// launch, such as the language.
 #[tauri::command]
 pub(crate) fn restart_app(app: tauri::AppHandle) {
     app.restart();
 }
 
-/// Open the folder holding Chatpane's log file, for attaching to bug reports.
+/// Open the folder holding LazyMess's log file, for attaching to bug reports.
 /// Called from the (local-origin) Settings window.
 #[tauri::command]
 pub(crate) async fn open_log_folder(app: tauri::AppHandle) -> Result<(), String> {

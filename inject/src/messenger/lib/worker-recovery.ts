@@ -83,7 +83,7 @@ export class FacebookWorkerRecovery {
     | undefined;
   private currentPhase: RecoveryPhase = "idle";
   private lastPhase: RecoveryPhase = "idle";
-  /** Chatpane's own replayed setup, which can stay pending indefinitely. */
+  /** LazyMess's own replayed setup, which can stay pending indefinitely. */
   private ownSetup: object | undefined;
 
   get phase(): RecoveryPhase {
@@ -166,7 +166,7 @@ export class FacebookWorkerRecovery {
         owner.scope = undefined;
         owner.setupStartedAt = undefined;
         owner.pausedDedicatedSetup = undefined;
-        // Messenger's own newer setup supersedes any replay Chatpane started.
+        // Messenger's own newer setup supersedes any replay LazyMess started.
         owner.ownSetup = undefined;
         // Current MAWSetupWorker ABI: vault, bridge, two lifecycle callbacks,
         // reason, error callback, optional EB state. Unknown shapes fail open.
@@ -273,7 +273,7 @@ export class FacebookWorkerRecovery {
         nativeNow() - this.setupStartedAt >= REALTIME_NEVER_CONNECTED_MS &&
         stillPendingAndDisconnected();
       if (pendingSetup && !resumingDedicated && !stalledSetup) return "busy";
-      // Only a guarded restart may act while Chatpane's own setup is pending.
+      // Only a guarded restart may act while LazyMess's own setup is pending.
       if (this.ownSetup && !stalledSetup) return "busy";
       const initialId = currentId.call(state);
       if (stalledSetup && (typeof initialId !== "string" || initialId.length === 0)) {
@@ -311,7 +311,7 @@ export class FacebookWorkerRecovery {
       }
       if (resumingDedicated && paused) {
         if (status.tag !== "dedicated_not_exists" || !canResumeDedicated()) return "busy";
-        // Chatpane already stopped this exact dedicated worker, but a protection
+        // LazyMess already stopped this exact dedicated worker, but a protection
         // gate deferred setup. Resume only after a fresh no-worker inspection.
         this.pausedDedicatedSetup = undefined;
         return this.startSetup(paused.replay, (error) => reject.call(state, error));

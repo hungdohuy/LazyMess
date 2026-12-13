@@ -6,7 +6,7 @@
 //! never a third mode. Every theme starts with a header comment:
 //!
 //! ```css
-//! /* Chatpane theme
+//! /* LazyMess theme
 //!    name: Fjord
 //!    author: ingrid
 //!    mode: dark
@@ -25,7 +25,7 @@
 //!
 //! A theme is CSS and nothing more: at most 2 MB, no `@import`, and no URL
 //! other than `data:`, so it can't load or send anything. Themes can set
-//! Chatpane's `--chatpane-*` palette tokens, which Chatpane maps onto Messenger's
+//! LazyMess's `--chatpane-*` palette tokens, which LazyMess maps onto Messenger's
 //! own CSS variables, and key dark colors on `html[data-chatpane-dark]`.
 //!
 //! The page gets three `<style>` elements, created once in this order so later
@@ -64,7 +64,7 @@ const BUILT_IN: &[(&str, &str)] = &[
     ("slate", include_str!("../themes/slate.css")),
 ];
 
-/// Chatpane's palette tokens and the Messenger variables each one sets.
+/// LazyMess's palette tokens and the Messenger variables each one sets.
 const PALETTE: &[(&str, &[&str])] = &[
     ("wash", &["--web-wash"]),
     // Behind the messages; set by its own rule (see `palette_mapping`).
@@ -181,7 +181,7 @@ pub(crate) enum ThemeSource {
     Imported {
         from: Option<String>,
     },
-    /// From a theme catalog (theme_store.rs), by its id and name: Chatpane's
+    /// From a theme catalog (theme_store.rs), by its id and name: LazyMess's
     /// own, or a collection `added` from a link.
     Catalog {
         id: String,
@@ -205,7 +205,7 @@ pub(crate) struct ThemeInfo {
     pub(crate) source: ThemeSource,
     /// Its CSS is on this computer. Only a catalog theme can be without.
     pub(crate) downloaded: bool,
-    /// It can be chosen: false for a catalog theme that needs a newer Chatpane.
+    /// It can be chosen: false for a catalog theme that needs a newer LazyMess.
     pub(crate) available: bool,
     /// A catalog theme's description and size.
     pub(crate) description: Option<String>,
@@ -302,7 +302,7 @@ impl ThemeError {
                 &[
                     ("file", &file),
                     ("keyword", &"theme"),
-                    ("example", &"Chatpane theme"),
+                    ("example", &"LazyMess theme"),
                     ("name_line", &"name: My theme"),
                 ],
             ),
@@ -872,7 +872,7 @@ const HOOK_MARKS: &[&str] = &[
     "--chatpane-me-handle-length",
 ];
 
-/// Whether a theme selects or reads Chatpane's marks, ignoring comments,
+/// Whether a theme selects or reads LazyMess's marks, ignoring comments,
 /// strings and longer attribute names such as `data-chatpane-list-column`.
 fn uses_hooks(css: &str) -> bool {
     /// Whether an attribute selector or `attr()` names a mark.
@@ -944,7 +944,7 @@ html[data-chatpane-chats] [data-chatpane-ui="composer-bar"] > div {
 }
 "#;
 
-/// A theme's CSS as the page gets it: the file, Chatpane's mapping for the
+/// A theme's CSS as the page gets it: the file, LazyMess's mapping for the
 /// tokens it sets, and a light- or dark-only wrapper when its header asks.
 fn page_theme_css(css: &str) -> String {
     let mode = parse_header(css).ok().and_then(|header| header.mode);
@@ -1039,7 +1039,7 @@ struct AppearancePayload {
     font: String,
     /// The window's backdrop while it is on (backdrop.rs), else null.
     translucent: Option<crate::backdrop::PageBackdrop>,
-    /// The theme styles Chatpane's marks, so the page puts them on.
+    /// The theme styles LazyMess's marks, so the page puts them on.
     hooks: bool,
 }
 
@@ -1295,7 +1295,7 @@ pub(crate) fn import_css(
 ) -> Result<String, String> {
     let fail = |why: ThemeError| why.message(file_name);
     let io = |error: std::io::Error| fail(ThemeError::Io(error.to_string()));
-    // A theme made for Carrier gets Chatpane's names in the kept copy.
+    // A theme made for Carrier gets LazyMess's names in the kept copy.
     let css = crate::custom_css::convert_legacy_css(&css).unwrap_or(css);
     let header = parse_header(&css).map_err(fail)?;
     check_css(&css).map_err(fail)?;
@@ -1386,7 +1386,7 @@ pub(crate) fn open_theme_guide(app: tauri::AppHandle) {
 }
 
 /// Debug builds only: try a theme in the running app without saving anything
-/// (skills/chatpane-theme/testing.md). The MCP bridge's
+/// (skills/lazymess-theme/testing.md). The MCP bridge's
 /// `__chatpane_mcp_theme_preview__:<command>` emits `chatpane:mcp-theme-preview`:
 ///
 /// - `on`: show `theme-preview.css` from the config folder instead of the
@@ -1399,7 +1399,7 @@ pub(crate) fn open_theme_guide(app: tauri::AppHandle) {
 /// - `off`: back to the saved theme, mode and backdrop.
 ///
 /// The page only names a command; the file is always the same one, so a page
-/// script can't make Chatpane read anything else.
+/// script can't make LazyMess read anything else.
 #[cfg(all(feature = "mcp", debug_assertions))]
 pub(crate) mod preview {
     use std::sync::atomic::{AtomicBool, AtomicU8, Ordering};

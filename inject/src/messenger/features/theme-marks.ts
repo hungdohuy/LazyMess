@@ -1,5 +1,5 @@
 /* ----------------------------- Theme marks ------------------------------ */
-// Layout themes style Messenger's parts through Chatpane's marks
+// Layout themes style Messenger's parts through LazyMess's marks
 // (lib/theme-marks.ts): data-chatpane-ui on the message box, the chat's header
 // and the list's, and data-chatpane-list on the chat list. Finding them costs
 // a little on every pass, so they only run while the theme mentions them:
@@ -73,7 +73,7 @@ export function initThemeMarks() {
 
   setInterval(pass, PASS_MS);
   // Facebook changing the address (another chat, also from the keyboard or
-  // Chatpane's tabs): the new chat's parts are marked shortly, not on the
+  // LazyMess's tabs): the new chat's parts are marked shortly, not on the
   // next second's pass.
   const soon = () => {
     if (!hooked()) return;

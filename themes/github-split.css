@@ -1,4 +1,4 @@
-/* Chatpane theme
+/* LazyMess theme
    name: GitHub Split style
    author: darkpiv
    preview: #f6f8fa #ffffff #f6f8fa #dafbe1 #ffebe9
@@ -170,7 +170,7 @@ html[data-chatpane-dark] .__fb-dark-mode {
 
 /* Where the browser can work it out, the label follows the fill, also for a
    custom accent: black on a fill brighter than WCAG's 0.179 luminance, where
-   black reads better, white below it (as Chatpane picks a custom accent's
+   black reads better, white below it (as LazyMess picks a custom accent's
    bubble text). */
 @supports (color: color(from red xyz-d65 calc(sign(0.5 - y)) y z)) {
   html:root,
@@ -182,7 +182,7 @@ html[data-chatpane-dark] .__fb-dark-mode {
 }
 
 /* GitHub's type: the system UI stack, and its code stack for the diff. In
-   <body> only: Chatpane's window buttons sit outside it and keep their
+   <body> only: LazyMess's window buttons sit outside it and keep their
    icon font. */
 :root {
   --gh-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
@@ -195,9 +195,9 @@ html[data-chatpane-chats] body :is(div, span, a, h1, h2, h3, h4, input, textarea
 }
 
 /* The strip under the window buttons: GitHub's grey header with its line,
-   across the window. It is Chatpane's title bar strip (none where there is
+   across the window. It is LazyMess's title bar strip (none where there is
    none: full screen, tiling window managers), so the list and the chat both
-   start below it. Decoration under Chatpane's window buttons. */
+   start below it. Decoration under LazyMess's window buttons. */
 html[data-chatpane-chats]::before {
   content: "";
   position: fixed;
@@ -438,7 +438,7 @@ html[data-chatpane-chats] [data-chatpane-ui="info"][aria-expanded="true"] svg {
    code font: the two line-number columns (old, new) in the gutter, then the
    sign, then the text. Their messages are removed lines (old numbers, −,
    red); yours are added lines (new numbers, +, green). The line is
-   Messenger's whole message row (Chatpane marks who sent it), its gutter
+   Messenger's whole message row (LazyMess marks who sent it), its gutter
    in its padding. */
 html[data-chatpane-chats] [role="main"] [role="log"] {
   counter-reset: gh-old gh-new;

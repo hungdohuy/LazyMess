@@ -45,7 +45,7 @@ struct SharedFile {
     data: String,
 }
 
-/// Whether this open is the share handoff (the only `chatpane://` URL Chatpane
+/// Whether this open is the share handoff (the only `chatpane://` URL LazyMess
 /// answers).
 fn pasteboard_name_for_handoff(url: &str) -> Option<String> {
     let parsed = Url::parse(url).ok()?;

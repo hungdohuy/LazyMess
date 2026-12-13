@@ -1,6 +1,6 @@
 // Pure logic for the chat-list row menu: which rows of a conversation's own
-// "More options" menu Chatpane repeats on right-click, and in what order, plus
-// Chatpane's own rows. The DOM driving lives in features/chat-row-menu.ts.
+// "More options" menu LazyMess repeats on right-click, and in what order, plus
+// LazyMess's own rows. The DOM driving lives in features/chat-row-menu.ts.
 
 import { ancestors, type Fiber, propsOf, renders } from "./react-fiber";
 
@@ -53,7 +53,7 @@ export function chatRowAction(text: string): ChatRowAction | null {
   );
 }
 
-/** The known actions among a menu's rows, in Chatpane's menu order. */
+/** The known actions among a menu's rows, in LazyMess's menu order. */
 export function chatRowActions(offered: Iterable<ChatRowAction | null>): ChatRowAction[] {
   const set = new Set(offered);
   return CHAT_ROW_CONTEXT_MENU_KEYS.filter((action) => set.has(action));
@@ -93,7 +93,7 @@ export type ChatRowKind = ChatRowAction | { blockContact: unknown };
 
 /**
  * The action behind a menu row, from the components that rendered it: the
- * same in every language. Null for rows Chatpane doesn't repeat (calls,
+ * same in every language. Null for rows LazyMess doesn't repeat (calls,
  * community rows) and for components it doesn't know.
  */
 export function classifyChatRow(fiber: Fiber | null, c: ChatRowComponents): ChatRowKind | null {
@@ -133,14 +133,14 @@ export function blockAction(blockedByViewerStatus: number | null): ChatRowAction
     : "shared.context.block";
 }
 
-// Chatpane's own first row: pin or unpin the chat (Ref #457).
+// LazyMess's own first row: pin or unpin the chat (Ref #457).
 // Keep in sync with CHAT_PIN_CONTEXT_MENU_KEYS in src-tauri/src/menu.rs.
 export const CHAT_PIN_CONTEXT_MENU_KEYS = [
   "shared.context.pin_chat",
   "shared.context.unpin_chat",
 ] as const;
 
-// Chatpane's own rows, after Messenger's: export that conversation (Ref #371).
+// LazyMess's own rows, after Messenger's: export that conversation (Ref #371).
 // Keep in sync with CHAT_EXPORT_CONTEXT_MENU_KEYS in src-tauri/src/menu.rs.
 export const CHAT_EXPORT_CONTEXT_MENU_KEYS = [
   "shared.context.export_chat_html",

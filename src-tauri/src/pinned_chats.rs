@@ -30,7 +30,7 @@ const MAX_NAME_CHARS: usize = 60;
 /// unpinned them since, which this side never learns.
 const MAX_HIDDEN: usize = 50;
 /// Accounts kept, most recently saved last. The page names the account, so
-/// this bounds what it can make Chatpane keep.
+/// this bounds what it can make LazyMess keep.
 const MAX_ACCOUNTS: usize = 8;
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -352,7 +352,7 @@ pub(crate) fn install(app: &tauri::AppHandle) {
     let handle = app.clone();
     app.listen_any(EVENT, move |event| {
         // Any script on a granted origin can emit this event, so only
-        // Chatpane's signed requests are answered.
+        // LazyMess's signed requests are answered.
         let Ok(signed) = serde_json::from_str::<crate::SignedAction>(event.payload()) else {
             return;
         };

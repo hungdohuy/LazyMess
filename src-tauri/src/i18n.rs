@@ -1,4 +1,4 @@
-//! Chatpane's own text in the user's language: native menus, dialogs and
+//! LazyMess's own text in the user's language: native menus, dialogs and
 //! notifications, the Settings window, and the features injected into
 //! Messenger. Messenger itself follows the Facebook account's language.
 //!
@@ -126,7 +126,7 @@ pub(crate) fn current() -> &'static Language {
 
 /// The language a `language` setting picks: a supported code, or for
 /// "system" (and anything unknown) the first of the OS's preferred languages
-/// Chatpane has, else English.
+/// LazyMess has, else English.
 fn resolve(setting: &str, preferred: impl IntoIterator<Item = String>) -> &'static Language {
     find(setting)
         .or_else(|| preferred.into_iter().find_map(|tag| matching(&tag)))

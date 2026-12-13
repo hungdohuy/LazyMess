@@ -2,7 +2,7 @@
  * The Pinned section above the chat list (Ref #457). Messenger's chat list
  * (MWThreadList.react) already renders an optional pinned section from the
  * `cr:34927` slot, and hides pinned chats from the list below it while that
- * slot is filled; facebook.com ships the slot empty. Chatpane fills it for this
+ * slot is filled; facebook.com ships the slot empty. LazyMess fills it for this
  * one module, with Messenger's own chat rows for the chats in `PinnedChatsStore`,
  * and swaps the module's pinned-chat filter for one that hides those chats.
  *
@@ -330,7 +330,7 @@ function createParts(load: Load, store: PinnedChatsStore, hooks: PinnedSectionHo
     );
   }
 
-  /** Messenger's pinned-chat filter, keeping every chat but Chatpane's pins. */
+  /** Messenger's pinned-chat filter, keeping every chat but LazyMess's pins. */
   function useChatpaneFilterPinnedThreads() {
     const shown = useContext<boolean>(ListView);
     const ids = useSyncExternalStore(store.subscribe, store.getIds);
@@ -384,7 +384,7 @@ function listExports(result: unknown, args: unknown[]): Props | null {
 
 /**
  * Wrap MWThreadList.react's factory: its `cr:34927` slot gets the Pinned
- * section, its pinned-chat filter Chatpane's pins, and its component the
+ * section, its pinned-chat filter LazyMess's pins, and its component the
  * context that says whether this list shows them.
  */
 export function wrapThreadListFactory(

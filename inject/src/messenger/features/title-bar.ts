@@ -10,7 +10,7 @@
 //   viewer is reported, as it gets a title bar of its own while it's open,
 //   and so are the page's controls inside the strip, which the strip then
 //   lets presses through to (a theme may put buttons there).
-// - Windows, and Linux windows the compositor doesn't tile: Chatpane draws
+// - Windows, and Linux windows the compositor doesn't tile: LazyMess draws
 //   minimize, maximize and close at the top right, over a strip above the chat that drags the
 //   window: natively on Windows (WebView2 app-region), through the native side
 //   on Linux. The chat list starts at the top.

@@ -603,7 +603,7 @@ pub(crate) fn target_window(app: &tauri::AppHandle) -> Option<WebviewWindow> {
 }
 
 /// The window a native dialog attaches to, if it is on screen. Tray actions
-/// run while Chatpane is hidden, and a hidden window has no Wayland surface:
+/// run while LazyMess is hidden, and a hidden window has no Wayland surface:
 /// tao aborts building its handle. Without a parent the dialog opens on its own.
 pub(crate) fn dialog_parent(app: &tauri::AppHandle) -> Option<WebviewWindow> {
     target_window(app).filter(|window| window.is_visible().unwrap_or(false))
@@ -1000,10 +1000,10 @@ const CHAT_ROW_CONTEXT_MENU_KEYS: &[&str] = &[
     "shared.context.report",
     "shared.context.leave_group",
 ];
-/// Chatpane's own first conversation row: pin or unpin the chat (Ref #457).
+/// LazyMess's own first conversation row: pin or unpin the chat (Ref #457).
 const CHAT_PIN_CONTEXT_MENU_KEYS: &[&str] =
     &["shared.context.pin_chat", "shared.context.unpin_chat"];
-/// Chatpane's own conversation rows, after Messenger's: export the chat. The
+/// LazyMess's own conversation rows, after Messenger's: export the chat. The
 /// native menu shows them as an "Export chat" submenu of the formats in
 /// `CHAT_EXPORT_FORMATS`, index-aligned.
 const CHAT_EXPORT_CONTEXT_MENU_KEYS: &[&str] = &[

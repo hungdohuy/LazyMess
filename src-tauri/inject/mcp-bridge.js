@@ -6,12 +6,12 @@
  * (`execute-js`, `got-dom-content`, …) and waiting for a correlated
  * `*-response-<uuid>` event back. The responder that listens for those events
  * ships in the plugin's `guest-js`, which a normal Tauri app imports into its
- * frontend bundle. Chatpane's main window is a REMOTE origin (facebook.com), so
+ * frontend bundle. LazyMess's main window is a REMOTE origin (facebook.com), so
  * it never loads that guest-js — which is why every round-trip MCP command
  * (execute_js, get_dom) times out with "Timeout waiting for … response".
  *
  * This file is the missing responder, hand-rolled against the low-level
- * `__TAURI_INTERNALS__` API so it works without `withGlobalTauri` (Chatpane keeps
+ * `__TAURI_INTERNALS__` API so it works without `withGlobalTauri` (LazyMess keeps
  * that off so Facebook can't see `window.__TAURI__`). It is injected only in
  * `mcp`/debug builds, so release builds never expose a JS-eval responder.
  *
@@ -807,7 +807,7 @@
           return;
         }
         // Hover the chat header's voice call button with a synthetic pointer
-        // event and report whether Chatpane's Linux call notice opened (#345).
+        // event and report whether LazyMess's Linux call notice opened (#345).
         if (code === "__chatpane_mcp_call_button_hover__") {
           var callButton = document.querySelector(
             '[role="button"][aria-label="Voice calling is not supported on this browser"], [role="button"][aria-label="Start a voice call"]',
@@ -963,7 +963,7 @@
           reply(likeProbe());
           return;
         }
-        // Force a page theme through Chatpane's own force-theme machinery so
+        // Force a page theme through LazyMess's own force-theme machinery so
         // screenshots can be taken in either mode; ":system" restores.
         var themeSet = /^__chatpane_mcp_theme_set__:(dark|light|system)$/.exec(code);
         if (themeSet) {
@@ -3384,7 +3384,7 @@
       } else if (match[1] === "sound") {
         // Plays Messenger's message sound once through SoundPlayer, as
         // Messenger does, and reports whether its <audio> element played
-        // (it shouldn't: Chatpane routes the sound through Web Audio).
+        // (it shouldn't: LazyMess routes the sound through Web Audio).
         // `called` only confirms that SoundPlayer.play returned, not playback.
         try {
           var config = window.require("MWChatConfig");
@@ -3873,7 +3873,7 @@
     // Brings up Messenger's "Couldn't load chats" screen the way fMess's live
     // check does: keep Messenger's encrypted-chat worker from restarting, end
     // it, then ask it for the newest messages of a few encrypted chats.
-    // Chatpane should log recover.error-block and reload by itself. Reports
+    // LazyMess should log recover.error-block and reload by itself. Reports
     // counts and error names only.
     function errorBlockWorkerDeath() {
       var load = window.require;
@@ -4599,7 +4599,7 @@
     });
 
     // --- get-page-map : compact semantic DOM map (no eval; CSP-safe) ----------
-    // The upstream guest bundle normally supplies this serializer. Chatpane's
+    // The upstream guest bundle normally supplies this serializer. LazyMess's
     // remote page cannot import that bundle, so keep a deliberately compact
     // equivalent here: semantic and interactive nodes, bounded text, no form
     // values, and digit-masked hrefs.

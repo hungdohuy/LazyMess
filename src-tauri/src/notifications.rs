@@ -2447,7 +2447,7 @@ fn request_attention_if_unfocused(app: &tauri::AppHandle, attention_on_message: 
 }
 
 /// Show a native OS notification for a new message and, if it's clicked, bring
-/// Chatpane forward and open the conversation. The avatar is attached where the
+/// LazyMess forward and open the conversation. The avatar is attached where the
 /// platform allows (a thumbnail on macOS — the app icon always owns the main
 /// slot there — and the notification icon on Linux/Windows).
 ///
@@ -2656,7 +2656,7 @@ pub(crate) fn show_message_notification(
         // asynchronously by the OS, so leave it for the next startup's
         // `clear_avatar_cache()` rather than racing it with a delete.
         // A resolved sender becomes a communication notification (their face
-        // replaces Chatpane's icon), except with hidden previews.
+        // replaces LazyMess's icon), except with hidden previews.
         let sender_identifier = msg
             .sender
             .as_ref()
@@ -3000,7 +3000,7 @@ pub(crate) fn show_scheduled_send_warning(app: &tauri::AppHandle) {
     );
 }
 
-/// A plain notice from Chatpane itself: no avatar, sound, actions or thread.
+/// A plain notice from LazyMess itself: no avatar, sound, actions or thread.
 /// Clicking it only surfaces the window. Its own ID keeps it from replacing
 /// another notice that is still unread.
 #[cfg(feature = "diagnostics")]
@@ -3032,7 +3032,7 @@ pub(crate) fn macos_blocker_message(status: isize, alert: isize) -> Option<Strin
 
 /// Settings → Send Test Notification (Ref #259): explain an OS-level block
 /// first, otherwise deliver a plain notice through the real native path,
-/// ignoring Chatpane's own mute and pause.
+/// ignoring LazyMess's own mute and pause.
 pub(crate) fn send_test_notification(app: &tauri::AppHandle) -> Result<String, String> {
     #[cfg(target_os = "macos")]
     if let Some(reason) = crate::macos::notifications::notification_blocker() {

@@ -123,7 +123,7 @@ pub(crate) struct PageBackdrop {
 #[serde(rename_all = "snake_case")]
 #[allow(dead_code, reason = "each system has some of these reasons")]
 pub(crate) enum Unavailable {
-    /// Chatpane has no backdrop for this system yet.
+    /// LazyMess has no backdrop for this system yet.
     Unsupported,
     /// The system is too old (macOS 10.15, Windows 10 before version 1809).
     SystemTooOld,

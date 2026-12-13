@@ -7,11 +7,11 @@
 //!   is checked and kept like a file added with the file picker, and
 //!   `<config>/themes/links.json` remembers where it came from.
 //! - **A theme collection**: a folder with an `index.json` in the catalog
-//!   format (theme_catalog.rs). For a GitHub repository Chatpane looks for
+//!   format (theme_catalog.rs). For a GitHub repository LazyMess looks for
 //!   `themes/index.json`, then `index.json`, on its default branch. It becomes
 //!   a catalog of the store (theme_store.rs), kept in
 //!   `<config>/themes/sources.json`: its themes show in the Browse sheet,
-//!   download and update like Chatpane's own, and go when it is removed.
+//!   download and update like LazyMess's own, and go when it is removed.
 //!
 //! Everything is fetched the way the store fetches its catalog: HTTPS only,
 //! no redirect off the link's host, capped while it streams, and a theme is
@@ -130,9 +130,9 @@ impl Link {
 pub(crate) enum LinkError {
     /// Not an `https:` link.
     NotHttps,
-    /// Not a link Chatpane can use at all.
+    /// Not a link LazyMess can use at all.
     Unusable,
-    /// No index where Chatpane looked.
+    /// No index where LazyMess looked.
     NotFound(Vec<Url>),
     /// The collection is already added.
     Duplicate(String),
@@ -312,7 +312,7 @@ async fn fetch_theme(url: &Url, name: &str) -> Result<(String, String), LinkErro
         .await
         .map_err(|error| match error {
             StoreError::TooLarge => theme_error(ThemeError::TooLarge),
-            // Not there: say where Chatpane looked.
+            // Not there: say where LazyMess looked.
             StoreError::Unreadable(why) => {
                 log::info!("no theme at {url}: {why}");
                 LinkError::NotFound(vec![url.clone()])
@@ -411,7 +411,7 @@ async fn inspect(dirs: &Dirs, link: &Link) -> Result<FoundLink, LinkError> {
     }
 }
 
-/// An id for a new collection: from its name, unlike Chatpane's own and the
+/// An id for a new collection: from its name, unlike LazyMess's own and the
 /// other collections'.
 fn source_id(name: &str, taken: &[Source]) -> String {
     let mut base = String::new();
@@ -551,7 +551,7 @@ pub(crate) struct SourceInfo {
     pub(crate) added: bool,
 }
 
-/// The catalogs themes come from: Chatpane's own and the added collections.
+/// The catalogs themes come from: LazyMess's own and the added collections.
 #[tauri::command]
 pub(crate) fn list_theme_sources(app: tauri::AppHandle) -> Vec<SourceInfo> {
     let Ok(dirs) = Dirs::of(&app) else {

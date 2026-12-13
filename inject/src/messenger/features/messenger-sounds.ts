@@ -12,7 +12,7 @@
 // their sound, and are unmuted whenever they play themselves.
 //
 // Messenger's new-message sound (`MWLSChatPopperCommon.playChatTabSound`)
-// never plays: Chatpane's own message sound replaces it (see
+// never plays: LazyMess's own message sound replaces it (see
 // lib/messenger-sounds.ts).
 /*! Includes code adapted from fMess (https://github.com/toanbku/fmess).
  *
@@ -73,7 +73,7 @@ let messageSound: {
 } | null = null;
 
 /**
- * Chatpane's in-front message sound just played for this message, so its
+ * LazyMess's in-front message sound just played for this message, so its
  * native notification shouldn't ring too: a message rings once. A
  * notification that names its message matches by id; one that doesn't (the
  * row fallback) matches the conversation, and only once, so a later message
@@ -94,7 +94,7 @@ const sources = new WeakMap<HTMLMediaElement, Set<AudioBufferSourceNode>>();
 // Pauses per element, so a pause stops a sound that is still loading.
 const pauses = new WeakMap<HTMLMediaElement, number>();
 const pausesOf = (element: HTMLMediaElement) => pauses.get(element) ?? 0;
-// SoundPlayer elements Chatpane muted (see the header).
+// SoundPlayer elements LazyMess muted (see the header).
 const quieted = new WeakSet<HTMLMediaElement>();
 const quiet = (element: HTMLMediaElement) => {
   if (element.muted) return;
@@ -123,7 +123,7 @@ function decoded(audio: AudioContext, src: string): Promise<AudioBuffer> {
  * Plays the element's sound through Web Audio. Resolves once it has started
  * (or a pause cancelled it); rejects when Web Audio can't play it. The
  * context sleeps between sounds, so it holds no audio route while idle
- * (#232); Chatpane's Web Audio idle gate also tracks it.
+ * (#232); LazyMess's Web Audio idle gate also tracks it.
  */
 async function playThroughWebAudio(element: HTMLMediaElement): Promise<void> {
   const pausesAtStart = pausesOf(element);
@@ -247,7 +247,7 @@ function patchSoundPlayer(exports: Record<string, unknown>): boolean {
 
 function patchChatPopperCommon(exports: Record<string, unknown>): boolean {
   if (typeof exports.playChatTabSound !== "function") return false;
-  // Messenger's sound never plays; native plays Chatpane's own instead.
+  // Messenger's sound never plays; native plays LazyMess's own instead.
   exports.playChatTabSound = (...args: unknown[]) => {
     const load = pageLoad();
     const message = args[0] as { timestampMs?: unknown; messageId?: unknown } | null | undefined;

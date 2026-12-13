@@ -1,5 +1,5 @@
 /*
- * Ambient types for the injected environment: the Chatpane settings snapshot
+ * Ambient types for the injected environment: the LazyMess settings snapshot
  * the Rust side pushes onto the page, the internal Tauri bridge, and the
  * `__chatpane*` globals the injected scripts hang off `window` so the native
  * menus / other injected scripts can reach them.
@@ -35,7 +35,7 @@ interface ChatpaneToastOptions {
  * the request without serializing its non-extractable native authorization.
  */
 declare const chatpaneRevealDownload: (url: string) => Promise<unknown> | undefined;
-/** Opens the OS settings pane that grants Chatpane folder access (macOS). */
+/** Opens the OS settings pane that grants LazyMess folder access (macOS). */
 declare const chatpaneOpenDownloadPrivacy: () => Promise<unknown> | undefined;
 /** Reports the star toast to native code (growth.rs). */
 declare const chatpaneStarPrompt: (action: "shown" | "star") => Promise<unknown> | undefined;
@@ -123,7 +123,7 @@ declare const chatpaneShareDownload: (
 /** Write an image through the native pasteboard after its menu row is selected. */
 declare const chatpaneCopyImage: (dataUrl: string, action: string) => Promise<unknown> | undefined;
 
-/** Show Chatpane's media and message actions in a native context menu. A
+/** Show LazyMess's media and message actions in a native context menu. A
  * keyboard-opened menu passes the viewport point to pop up at. */
 declare const chatpaneShowContextMenu: (
   items: { label: string; action: string; value?: string; reaction?: true; checked?: true }[],
@@ -146,7 +146,7 @@ interface Window {
     transformCallback?<T>(callback: (response: T) => void, once?: boolean): number;
     metadata?: { currentWindow?: { label?: string } };
   };
-  /** The title bar strip Chatpane keeps (src-tauri/src/title_bar.rs). */
+  /** The title bar strip LazyMess keeps (src-tauri/src/title_bar.rs). */
   __CHATPANE_TITLE_BAR__?: {
     inset: number;
     controls: "windows" | "linux" | null;
@@ -201,7 +201,7 @@ interface Window {
   __chatpaneNotifyResult?: (id: number, delivery: string) => void;
   /** Share-extension payload delivery from the native intake (macOS). */
   __chatpaneShareMedia?: (payload: unknown) => void;
-  /** Deliver a native notification reply without raising the Chatpane window. */
+  /** Deliver a native notification reply without raising the LazyMess window. */
   __chatpaneQuickReply?: (path: string, text: string, id: number, attempt: number) => void;
   /** Preserve a failed notification reply as an unsent composer draft. */
   __chatpaneQuickReplyDraft?: (path: string, text: string, id: number, attempt: number) => void;

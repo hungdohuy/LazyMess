@@ -716,7 +716,7 @@
           "always_on_top",
           "global_hotkey",
           "hide_on_close",
-          // Windows: the native menu bar never shows next to Chatpane's
+          // Windows: the native menu bar never shows next to LazyMess's
           // window buttons (src-tauri/src/title_bar.rs), so nothing to hide.
           ...IS_LINUX ? ["hide_menu_bar"] : []
         ],

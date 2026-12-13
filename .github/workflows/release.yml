@@ -122,7 +122,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Communication notifications (Ref #366) need Chatpane's Developer ID
+      # Communication notifications (Ref #366) need LazyMess's Developer ID
       # provisioning profile in the bundle; tauri.conf.release.json embeds it.
       - name: Install the provisioning profile
         env:
@@ -412,7 +412,7 @@ jobs:
           python3 -c 'import sys, xml.etree.ElementTree as ET; ET.parse(sys.argv[1])' \
             src-tauri/linux/app.lazymess.LazyMess.metainfo.xml
 
-      # Communication notifications (Ref #366) need Chatpane's Developer ID
+      # Communication notifications (Ref #366) need LazyMess's Developer ID
       # provisioning profile in the bundle; tauri.conf.release.json embeds it.
       - name: Install the provisioning profile
         if: startsWith(matrix.os, 'macos')
@@ -932,7 +932,7 @@ jobs:
 
           # No auto_updates: brew decides those from the installed app's own
           # version, and existing installs still have Carrier.app, so plain
-          # `brew upgrade` would never move them to Chatpane.
+          # `brew upgrade` would never move them to LazyMess.
           # One commit: the cask was called carrier, and Homebrew follows
           # cask_renames.json only when the new cask exists and the old one is
           # gone, so all three change together.

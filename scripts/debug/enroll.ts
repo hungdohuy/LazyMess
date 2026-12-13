@@ -19,7 +19,7 @@ const binary = mac
 const config = mac
   ? join(home, "Library/Application Support")
   : process.env.XDG_CONFIG_HOME || join(home, ".config");
-// Until Chatpane's first launch moves it, the settings stay in Carrier's folder.
+// Until LazyMess's first launch moves it, the settings stay in Carrier's folder.
 const settingsFile = join(
   config,
   !existsSync(join(config, "app.chatpane.Chatpane")) &&
@@ -53,7 +53,7 @@ if (account.exitCode !== 0 || account.stdout.toString().trim().toLowerCase() !==
   );
 }
 
-// The cask and AUR package were called carrier before the rename to Chatpane.
+// The cask and AUR package were called carrier before the rename to LazyMess.
 for (const name of ["carrier", "chatpane"]) {
   if (mac && Bun.spawnSync(["brew", "list", "--cask", name], { stderr: "ignore" }).exitCode === 0)
     throw new Error(`Remove the Homebrew ${name} cask before enrolling`);

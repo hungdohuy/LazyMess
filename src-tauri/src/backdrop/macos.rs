@@ -4,9 +4,9 @@
 //! window-vibrancy, the crate behind Tauri's `set_effects`, puts the effect
 //! view at the bottom of the window's content view, under the webview, which
 //! is transparent already (macos::theme). Tauri's `set_effects` doesn't say
-//! whether the effect took, so Chatpane calls the crate directly.
+//! whether the effect took, so LazyMess calls the crate directly.
 //!
-//! Under Reduce transparency both effects turn opaque on their own; Chatpane
+//! Under Reduce transparency both effects turn opaque on their own; LazyMess
 //! keeps windows solid then and Settings says why. macOS 10.15's WebKit can't
 //! render a translucent theme (no `color-mix()`), so it has no backdrop.
 
@@ -41,7 +41,7 @@ fn reduces_transparency() -> bool {
     }
 }
 
-/// Follow Reduce transparency while Chatpane runs. Main thread, once.
+/// Follow Reduce transparency while LazyMess runs. Main thread, once.
 pub(super) fn init(app: &tauri::AppHandle) {
     REDUCES_TRANSPARENCY.store(reduces_transparency(), Ordering::Relaxed);
     let app = app.clone();

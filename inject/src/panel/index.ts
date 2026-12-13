@@ -1,5 +1,5 @@
 /*
- * Chatpane — toast notifications and the bridge that opens the dedicated
+ * LazyMess — toast notifications and the bridge that opens the dedicated
  * settings window (F2/F3). The settings UI itself lives
  * in its own native window (dist/settings.html), not as an overlay.
  *
@@ -13,7 +13,7 @@ import { installToast } from "./toast";
 // Internal bridge directly (no global window.__TAURI__ exposed to the page).
 const invoke = (cmd: string, args?: Record<string, unknown>) =>
   window.__TAURI_INTERNALS__?.invoke(cmd, args);
-// Facebook is a remote origin and can't call Chatpane's own commands, but it
+// Facebook is a remote origin and can't call LazyMess's own commands, but it
 // *can* emit events (core:event), which a Rust listener handles.
 const emit = (event: string) =>
   invoke("plugin:event|emit", { event, payload: null })?.catch?.(() => {});

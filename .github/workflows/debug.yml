@@ -135,7 +135,7 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      # Communication notifications (Ref #366) need Chatpane's Developer ID
+      # Communication notifications (Ref #366) need LazyMess's Developer ID
       # provisioning profile in the bundle; tauri.conf.release.json embeds it.
       - name: Install the provisioning profile
         env:

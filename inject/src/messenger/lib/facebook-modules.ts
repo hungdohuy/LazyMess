@@ -41,7 +41,7 @@ export function isConversationSearchInput({
 }
 
 const NULL_COMPONENT_MODULES = new Set([
-  // Chatpane's CSS already hides this entire Facebook-wide header tree. Removing
+  // LazyMess's CSS already hides this entire Facebook-wide header tree. Removing
   // the React root prevents its search, notification, account, and portal work.
   "CometBaseAppNavigation.react",
   // Messenger's server-driven promotion banner is not part of messaging.
@@ -50,7 +50,7 @@ const NULL_COMPONENT_MODULES = new Set([
   "MAWSecureThreadQuickPromotion.react",
   "MWThreadListQP.react",
   "MWMessageSearchEBRestoreUpsell.react",
-  // Chatpane owns desktop notification delivery; Facebook's browser-push root
+  // LazyMess owns desktop notification delivery; Facebook's browser-push root
   // is redundant inside the native WebView.
   "CometBrowserPushRoot.react",
   // Casting is Facebook-wide video chrome, not Messenger media playback.
@@ -395,7 +395,7 @@ function wrapFactory(
 /**
  * Run each module definition through `intercept` once. Until Facebook's loader
  * arrives, a stub queues definitions, and the loader replays them with the
- * factories Chatpane already wrapped; a second pass would wrap the wrapper.
+ * factories LazyMess already wrapped; a second pass would wrap the wrapper.
  * `intercepted` is shared by every define this wraps, the stub and the loader.
  */
 export function interceptOnce(

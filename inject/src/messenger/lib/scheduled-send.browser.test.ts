@@ -448,7 +448,7 @@ async function fixtures(
     changeBeforeSend = undefined;
     clear();
     changeBeforeSend = () => {
-      // Messenger may submit the inserted text before Chatpane clicks Send.
+      // Messenger may submit the inserted text before LazyMess clicks Send.
       box.textContent = "";
     };
     assert(

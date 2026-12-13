@@ -42,7 +42,7 @@ const MAX_NAME_CHARS: usize = 255;
 /// inject/src/settings/index.ts.
 pub(crate) const RETENTION_DAYS: [u32; 2] = [7, 30];
 pub(crate) const DEFAULT_RETENTION_DAYS: u32 = 7;
-/// How often old copies are deleted while Chatpane runs.
+/// How often old copies are deleted while LazyMess runs.
 const PURGE_INTERVAL: Duration = Duration::from_secs(60 * 60);
 const DAY_MS: i64 = 24 * 60 * 60 * 1000;
 
@@ -80,7 +80,7 @@ struct Kept {
     thread: String,
     sender: String,
     sent_ms: i64,
-    /// When Chatpane kept it; retention counts from here. Set natively.
+    /// When LazyMess kept it; retention counts from here. Set natively.
     #[serde(default)]
     kept_ms: i64,
     #[serde(default)]
@@ -317,14 +317,14 @@ struct Store {
     /// The setting, as this store last applied it. Kept under the store's
     /// lock, so a request waiting on it can't keep a copy after turning off.
     enabled: bool,
-    /// Whether pages may keep copies: only one Chatpane process may write the
+    /// Whether pages may keep copies: only one LazyMess process may write the
     /// file, so not while Multi Instance runs several. Old copies still expire.
     accepting: bool,
 }
 
 impl Store {
     fn copies(&mut self) -> Result<&mut Copies, String> {
-        // While pages can't keep copies, other Chatpane processes may share
+        // While pages can't keep copies, other LazyMess processes may share
         // the file, so every use reads it again rather than trusting a copy.
         if !self.accepting {
             self.copies = None;
@@ -632,7 +632,7 @@ pub(crate) fn install(app: &tauri::AppHandle, single_instance: bool) {
     let handle = app.clone();
     app.listen_any(EVENT, move |event| {
         // Any script on a granted origin can emit this event, so only
-        // Chatpane's signed requests are answered.
+        // LazyMess's signed requests are answered.
         let Ok(signed) = serde_json::from_str::<crate::SignedAction>(event.payload()) else {
             return;
         };

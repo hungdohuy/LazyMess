@@ -1,5 +1,5 @@
 /* ----------------------------- Theme marks ------------------------------ */
-// Chatpane's own names for the parts of Messenger that layout themes style:
+// LazyMess's own names for the parts of Messenger that layout themes style:
 // `data-chatpane-ui` marks, found by where things are and by their icons,
 // never by Facebook's labels, which are translated. Adapted from fMess's
 // 09-marks.js and the record-bar mark of toanbku/fmess#50

@@ -1,12 +1,12 @@
 //! The theme catalog: the `themes/` folder at the top of the repository.
-//! Chatpane downloads catalog themes from it instead of shipping them, so a
+//! LazyMess downloads catalog themes from it instead of shipping them, so a
 //! theme fix ships when it merges to `main`.
 //!
 //! ```text
 //! themes/<id>.css                  the theme
 //! themes/previews/<id>-light.png   screenshots, about 640×400, one per mode
 //! themes/previews/<id>-dark.png    the theme has
-//! themes/index.json                what Chatpane reads
+//! themes/index.json                what LazyMess reads
 //! ```
 //!
 //! An author writes an entry's `description`, `credit`, `version` (raised with
@@ -20,16 +20,16 @@ use sha2::{Digest, Sha256};
 
 use crate::themes::{THEME_MAX_BYTES, ThemeMode, is_hex_color, is_user_theme_id};
 
-/// The page hooks this Chatpane offers themes. A catalog entry names the
-/// version it needs, and an older Chatpane lists it but can't use it. Raise
+/// The page hooks this LazyMess offers themes. A catalog entry names the
+/// version it needs, and an older LazyMess lists it but can't use it. Raise
 /// it when a release adds or changes a hook (#424, #425).
 ///
 /// 2: list rows' `data-chatpane-row-kind`, messages' `data-chatpane-line`,
 /// the open-chat tabs and the chat list's show/hide button.
 pub(crate) const THEME_HOOKS_VERSION: u32 = 2;
-/// The index format this Chatpane reads.
+/// The index format this LazyMess reads.
 const INDEX_FORMAT: u32 = 1;
-/// The most themes Chatpane reads from one index; the rest are left out.
+/// The most themes LazyMess reads from one index; the rest are left out.
 pub(crate) const MAX_THEMES: usize = 500;
 pub(crate) const PREVIEW_MAX_BYTES: u64 = 1024 * 1024;
 
@@ -100,7 +100,7 @@ impl CatalogEntry {
         }
     }
 
-    /// Whether this Chatpane has the page hooks the theme needs.
+    /// Whether this LazyMess has the page hooks the theme needs.
     pub(crate) fn compatible(&self) -> bool {
         self.hooks <= THEME_HOOKS_VERSION
     }
@@ -155,7 +155,7 @@ impl CatalogEntry {
     }
 }
 
-/// Read an index. An entry this Chatpane can't read, or one that breaks the
+/// Read an index. An entry this LazyMess can't read, or one that breaks the
 /// rules, is left out rather than hiding the whole catalog.
 pub(crate) fn parse_index(json: &[u8]) -> Result<CatalogIndex, String> {
     #[derive(Deserialize)]
@@ -320,7 +320,7 @@ mod tests {
         }
         if !entry.compatible() {
             problems.push(format!(
-                "{id}: needs hooks {}, but this Chatpane has {THEME_HOOKS_VERSION}",
+                "{id}: needs hooks {}, but this LazyMess has {THEME_HOOKS_VERSION}",
                 entry.hooks
             ));
         }

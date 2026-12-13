@@ -749,7 +749,7 @@ interface PendingPageNotificationReceipt {
 
 /**
  * Content-opaque page signals that have not reached native delivery yet. They
- * survive Chatpane's stale-view reload so the hydrated row can recover the
+ * survive LazyMess's stale-view reload so the hydrated row can recover the
  * arrival, route it, and still apply its live mute state.
  */
 export class PendingPageNotificationStore {

@@ -17,8 +17,8 @@
 
    Colours are Tokyo Night's (moon) palette; spacing is UNMEASURED. No
    LazyVim or Neovim logo is drawn. Not affiliated with LazyVim, Neovim or
-   Tokyo Night. The tabs and the folders need Chatpane's open-chats and
-   row-kind hooks, the button Chatpane's list-toggle hook. */
+   Tokyo Night. The tabs and the folders need LazyMess's open-chats and
+   row-kind hooks, the button LazyMess's list-toggle hook. */
 :root {
   /* Tokyo Night (moon), its backgrounds 15% darker. */
   --t-bg: #1d1f2e;
@@ -57,7 +57,7 @@
    large and most people who want it have it), else the bundled Source Code
    Pro. Settings' App font and Message font still replace it. */
 :root {
-  --t-mono: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrainsMono Nerd Font Mono", "JetBrainsMono NFM", "LazyMess Source Code Pro", "Chatpane JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --t-mono: "JetBrainsMono Nerd Font", "JetBrainsMono NF", "JetBrainsMono Nerd Font Mono", "JetBrainsMono NFM", "LazyMess Source Code Pro", "LazyMess JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 /* Links in messages: bold in the accent colour, never underlined. */
@@ -147,7 +147,7 @@ html[data-chatpane-chats] [data-chatpane-list] [role="row"] a[role="link"][aria-
 
 /* Tabs over the chat, one per chat opened in this window, while there are
    two or more: an icon, the chat's name as its file and a close button; the chat
-   showing lit, italic, with a blue bar at its left. Chatpane draws the bar
+   showing lit, italic, with a blue bar at its left. LazyMess draws the bar
    outside Facebook's page and says where the chat is. */
 html[data-chatpane-chats][data-chatpane-open-chats]:not([data-chatpane-media]) [data-chatpane-open-chats-bar] {
   display: flex;

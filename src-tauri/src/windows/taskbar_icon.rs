@@ -5,7 +5,7 @@
 //! Start menu entry), and only falls back to the window's big icon when no
 //! shortcut does, as with the portable build. So:
 //!
-//! - the process takes the ID the installer stamps on Chatpane's shortcuts,
+//! - the process takes the ID the installer stamps on LazyMess's shortcuts,
 //!   however it was started, unless a taskbar pin says otherwise
 //!   (`set_app_id`);
 //! - the chosen icon is written into the shortcuts that start this
@@ -19,7 +19,7 @@
 //! These made no difference there: `SHCNE_ASSOCCHANGED`, the window's
 //! `RelaunchIconResource`, `ITaskbarList::DeleteTab` and `AddTab`, and
 //! shorter waits. If the taskbar misses a change, the shortcuts are still
-//! right: it shows the icon the next time Chatpane starts, or for a pin at
+//! right: it shows the icon the next time LazyMess starts, or for a pin at
 //! the next sign-in.
 //!
 //! An update recreates the installer's shortcuts with the installed icon, and
@@ -53,7 +53,7 @@ const PKEY_APP_ID: windows::Win32::Foundation::PROPERTYKEY =
 /// Give the process the AppUserModelID its taskbar buttons group by. Call
 /// before the first window exists.
 ///
-/// That is the ID the installer stamps on Chatpane's shortcuts, so a start
+/// That is the ID the installer stamps on LazyMess's shortcuts, so a start
 /// from the login entry, a link or the executable itself belongs to them
 /// too. A taskbar pin decides otherwise, because a window with another ID
 /// than its pin gets a second button: a pin from before the rename still
@@ -69,7 +69,7 @@ pub(crate) fn set_app_id(app: &tauri::AppHandle) {
         Some(None) => return,
         Some(Some(id)) => id,
         // Not the running identifier: that is Carrier's while its data
-        // couldn't be moved, and the installer stamps Chatpane's.
+        // couldn't be moved, and the installer stamps LazyMess's.
         None => crate::identity::IDENTIFIER.to_owned(),
     };
     let id = windows::core::HSTRING::from(id);
@@ -79,7 +79,7 @@ pub(crate) fn set_app_id(app: &tauri::AppHandle) {
     }
 }
 
-/// The AppUserModelID of Chatpane's taskbar pin: None when it isn't pinned,
+/// The AppUserModelID of LazyMess's taskbar pin: None when it isn't pinned,
 /// `Some(None)` for a pin without an ID. Needs COM on this thread.
 #[cfg(target_os = "windows")]
 unsafe fn pinned_app_id(app: &tauri::AppHandle) -> Option<Option<String>> {
@@ -184,7 +184,7 @@ pub(crate) fn show(app: &tauri::AppHandle, icon: &str) {
             with_com(|| {
                 // SAFETY: inside `with_com`.
                 let shortcuts = unsafe { update_shortcuts(&app, file.as_deref()) };
-                // A pin stands for Chatpane's windows on the taskbar, and
+                // A pin stands for LazyMess's windows on the taskbar, and
                 // only the pin's own icon shows there.
                 if shortcuts.pinned {
                     refresh_pins(&shortcuts.changed_pins);
@@ -201,7 +201,7 @@ pub(crate) fn show(app: &tauri::AppHandle, icon: &str) {
     }
 }
 
-/// The folders Chatpane's shortcuts live in, and whether they hold taskbar
+/// The folders LazyMess's shortcuts live in, and whether they hold taskbar
 /// pins: the Desktop, the Start menu and the pins (ones made without a
 /// Desktop shortcut sit in subfolders of ImplicitAppShortcuts).
 #[cfg(target_os = "windows")]
@@ -281,13 +281,13 @@ fn wide_text(buffer: &[u16]) -> String {
 struct Shortcuts {
     /// A shortcut got another icon.
     changed: bool,
-    /// Chatpane is pinned to the taskbar.
+    /// LazyMess is pinned to the taskbar.
     pinned: bool,
     /// The pins that got another icon.
     changed_pins: Vec<std::path::PathBuf>,
 }
 
-/// Point Chatpane's shortcuts at `icon`, or at the executable's own icon for
+/// Point LazyMess's shortcuts at `icon`, or at the executable's own icon for
 /// None. Needs COM on this thread.
 #[cfg(target_os = "windows")]
 unsafe fn update_shortcuts(app: &tauri::AppHandle, icon: Option<&std::path::Path>) -> Shortcuts {
@@ -375,11 +375,11 @@ fn same_path(a: &str, b: &str) -> bool {
     a.to_lowercase() == b.to_lowercase()
 }
 
-/// The icon location one of Chatpane's shortcuts should get, or None to
+/// The icon location one of LazyMess's shortcuts should get, or None to
 /// leave it alone.
 ///
 /// A shortcut follows the choice only while its icon is still one of
-/// Chatpane's: one someone picked by hand stays. The installer's shortcuts
+/// LazyMess's: one someone picked by hand stays. The installer's shortcuts
 /// have no icon location, which shows the executable's icon. Going back to
 /// that one names the executable, because Explorer is slow to notice a
 /// shortcut losing its icon location.
@@ -401,7 +401,7 @@ fn new_icon_location<'a>(
     }
 }
 
-/// Make the taskbar draw Chatpane's pins with their new icon. A pin keeps
+/// Make the taskbar draw LazyMess's pins with their new icon. A pin keeps
 /// the icon it has through a rewrite of its shortcut. It reads the shortcut
 /// again when it hears the shortcut was renamed (to the name it has) and
 /// then, a moment later, changed.

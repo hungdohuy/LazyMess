@@ -576,7 +576,7 @@ test("observes ErrorPubSub once, preserves exports, and isolates listener failur
 test("intercepts a definition once when the loader replays its stub queue", () => {
   const intercepted = new WeakSet<object>();
   let passes = 0;
-  // Each pass wraps the factory, as Chatpane's notification and sound hooks do.
+  // Each pass wraps the factory, as LazyMess's notification and sound hooks do.
   const intercept =
     (define: FacebookModuleDefine): FacebookModuleDefine =>
     (name, dependencies, factory) => {

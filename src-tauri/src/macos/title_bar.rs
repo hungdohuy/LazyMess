@@ -1,4 +1,4 @@
-//! macOS side of Chatpane's title bar (see crate::title_bar): the window
+//! macOS side of LazyMess's title bar (see crate::title_bar): the window
 //! buttons float over the top of the chat list. A transparent native view over
 //! the strip drags the window and answers a double-click as the system's title
 //! bar does, so the page needs no window permissions. While Messenger's photo
@@ -345,7 +345,7 @@ pub(crate) fn set_strip_height(window: &WebviewWindow, height: f64) {
 /// Where the close button's left edge goes in the tall strip, as in Messages.
 const TALL_BUTTONS_LEFT: f64 = 20.0;
 
-/// Where AppKit had a window's buttons before Chatpane first moved them: the
+/// Where AppKit had a window's buttons before LazyMess first moved them: the
 /// height of their title bar container and each button's origin.
 struct ButtonDefaults {
     window: usize,
@@ -405,7 +405,7 @@ unsafe fn place_buttons(ns_window: *mut AnyObject, label: &str, tall: bool) {
         };
         let mut all = button_defaults().lock().unwrap();
         if !tall {
-            // Back where AppKit had them, if Chatpane moved them.
+            // Back where AppKit had them, if LazyMess moved them.
             if let Some(defaults) = all.remove(label)
                 && defaults.window == ns_window as usize
             {

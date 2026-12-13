@@ -238,7 +238,7 @@ async function runFixtures() {
     base.setAttribute("aria-hidden", "true");
     await settle();
     assert("encrypted viewer layer", marked(layer) && header() === "0px");
-    // Windows: Chatpane's own window controls have the top right corner.
+    // Windows: LazyMess's own window controls have the top right corner.
     window.__chatpaneTitleBar!(titleBar(32));
     await settle();
     assert(

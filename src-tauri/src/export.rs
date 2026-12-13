@@ -619,7 +619,7 @@ fn render_html(document: &ExportDocument) -> String {
         "<!doctype html>\n<html lang=\"{lang}\" dir=\"{dir}\">\n<head>\n<meta charset=\"utf-8\">\n\
          <meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'\">\n\
          <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-         <meta name=\"generator\" content=\"Chatpane\">\n<title>{title}</title>\n<style>{STYLE}</style>\n\
+         <meta name=\"generator\" content=\"LazyMess\">\n<title>{title}</title>\n<style>{STYLE}</style>\n\
          </head>\n<body>\n<header>\n<h1>{title}</h1>\n\
          <p class=\"meta\">{summary}</p>\n",
         lang = crate::i18n::current().code,
@@ -963,7 +963,7 @@ pub(crate) fn install(app: &tauri::AppHandle) {
             .hides_names();
 
         let dialog = window.dialog().file();
-        // macOS shows a parented dialog as a sheet, and Chatpane destroys
+        // macOS shows a parented dialog as a sheet, and LazyMess destroys
         // Messenger windows on a theme change; AppKit can drop a sheet with
         // its window without calling back, which would hold the export
         // permit until restart. A free-standing panel always calls back.

@@ -1,5 +1,5 @@
-//! Start on System Startup (Ref #443). Chatpane registers itself with the OS and
-//! reads the registration back, so the setting shows whether Chatpane will
+//! Start on System Startup (Ref #443). LazyMess registers itself with the OS and
+//! reads the registration back, so the setting shows whether LazyMess will
 //! really start at login, including after the user switched it off in the OS:
 //!
 //! - macOS 13+: an "Open at Login" item through `SMAppService.mainApp`. The
@@ -7,12 +7,12 @@
 //!   12 keep the LaunchAgent.
 //! - Windows: the per-user `Run` value, unless Task Manager or Settings → Apps →
 //!   Startup marked it disabled under `StartupApproved\Run`. Turning it on in
-//!   Chatpane clears that mark.
+//!   LazyMess clears that mark.
 //! - Linux: an XDG autostart entry that isn't `Hidden=true` and launches this
 //!   install.
 //!
-//! Every registration uses the product name ("Chatpane") as its file or value
-//! name, as tauri-plugin-autostart did. Chatpane was called Carrier, so an entry
+//! Every registration uses the product name ("LazyMess") as its file or value
+//! name, as tauri-plugin-autostart did. LazyMess was called Carrier, so an entry
 //! under that name moves to the new one on the first launch after the rename.
 
 use tauri::Manager;
@@ -33,7 +33,7 @@ pub(crate) enum Status {
 
 /// The stored setting after reading the OS: the OS wins, and an unreadable
 /// state keeps what was stored. Waiting for approval counts as off: macOS
-/// won't open Chatpane at login until the user allows it, and switching it off
+/// won't open LazyMess at login until the user allows it, and switching it off
 /// in Login Items reports the same state. Settings shows the way to approve.
 fn reconciled(stored: bool, observed: Option<Status>) -> bool {
     observed.map_or(stored, |status| status == Status::On)
@@ -108,7 +108,7 @@ fn entry_name(app: &tauri::AppHandle) -> String {
     app.package_info().name.clone()
 }
 
-/// The name registrations had before the app was renamed to Chatpane.
+/// The name registrations had before the app was renamed to LazyMess.
 #[cfg(any(target_os = "macos", target_os = "windows", target_os = "linux"))]
 const PREVIOUS_ENTRY_NAME: &str = "Carrier";
 
@@ -149,7 +149,7 @@ fn same_program(a: &std::path::Path, b: &std::path::Path) -> bool {
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum LegacyAgent {
     Missing,
-    /// It starts Chatpane at login.
+    /// It starts LazyMess at login.
     Enabled,
     /// macOS 13+: the user switched it off under "Allow in the Background";
     /// the plist stays but doesn't run.
@@ -161,11 +161,11 @@ enum LegacyAgent {
 #[derive(Debug, PartialEq, Eq)]
 enum LegacyAgentPlan {
     Nothing,
-    /// The login item already starts Chatpane, or the user switched the agent
+    /// The login item already starts LazyMess, or the user switched the agent
     /// off and removing it keeps it off.
     Remove,
     /// Register the login item, and remove the agent once the login item is
-    /// enabled. Until then the agent keeps starting Chatpane.
+    /// enabled. Until then the agent keeps starting LazyMess.
     Register,
 }
 
@@ -181,7 +181,7 @@ fn legacy_agent_plan(agent: LegacyAgent, service: Status) -> LegacyAgentPlan {
 }
 
 /// macOS 13+: an agent kept while the login item can't run still starts
-/// Chatpane.
+/// LazyMess.
 #[cfg(any(test, target_os = "macos"))]
 fn macos_status(service: Status, agent: LegacyAgent) -> Status {
     if agent == LegacyAgent::Enabled {
@@ -287,7 +287,7 @@ mod platform {
     }
 
     /// The first launch after `Carrier.app` became `Chatpane.app`, or after
-    /// Carrier's data moved to Chatpane's identifier: the login item or agent
+    /// Carrier's data moved to LazyMess's identifier: the login item or agent
     /// still opens the old path or app, so register this one instead, if Start
     /// on System Startup was on.
     pub(super) fn repoint_after_rename(app: &tauri::AppHandle) {
@@ -387,7 +387,7 @@ mod platform {
         }
     }
 
-    /// macOS 10.15 to 12: a LaunchAgent that runs Chatpane once at login.
+    /// macOS 10.15 to 12: a LaunchAgent that runs LazyMess once at login.
     fn write_legacy_agent(app: &tauri::AppHandle) -> Result<(), String> {
         let path = agent_path(&entry_name(app)).ok_or("HOME is not set")?;
         let exe = std::env::current_exe().map_err(|e| e.to_string())?;
@@ -736,7 +736,7 @@ mod platform {
     }
 
     /// The AppImage when running from one, since its mounted executable is
-    /// gone after Chatpane exits.
+    /// gone after LazyMess exits.
     fn program(app: &tauri::AppHandle) -> Result<PathBuf, String> {
         match app.env().appimage {
             Some(appimage) => Ok(appimage.into()),

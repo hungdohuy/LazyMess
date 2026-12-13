@@ -185,7 +185,7 @@ fn dedicated_toast_app_id(identifier: &str) -> String {
     format!("{identifier}.notifications")
 }
 
-/// Every identity Chatpane's toasts can sit under, Carrier's included, so
+/// Every identity LazyMess's toasts can sit under, Carrier's included, so
 /// reading a chat or logging out also clears previews shown before the update.
 fn toast_history_app_ids(identifier: &str) -> [String; 4] {
     let previous = crate::identity::PREVIOUS;
@@ -291,7 +291,7 @@ pub(crate) fn try_deliver_notification_windows(
     })
 }
 
-/// Why Windows would not show Chatpane's toasts, from its notification
+/// Why Windows would not show LazyMess's toasts, from its notification
 /// settings (Ref #259). None when they are allowed or unreadable.
 #[cfg(target_os = "windows")]
 pub(crate) fn notification_blocker(app: &tauri::AppHandle) -> Option<String> {
@@ -399,7 +399,7 @@ fn show_toast(app: &tauri::AppHandle, opts: &WindowsToastOptions) -> WinResult<(
     log_notifications_disabled_once(&notifier);
     notifier.Show(&toast)?;
     // An unpackaged app's toast can't play a file, so the toast is silent and
-    // Chatpane plays it, unless Windows turned Chatpane's toasts off.
+    // LazyMess plays it, unless Windows turned LazyMess's toasts off.
     if let crate::sound::Sound::File(path) = &opts.sound
         && notifier
             .Setting()
@@ -553,7 +553,7 @@ pub(crate) fn clear_thread_group(app: &tauri::AppHandle, thread_id: &str) {
     crate::notifications::take_routed_notification_ids_for_thread(&format!("/t/{thread_id}/"));
 }
 
-/// Clear every Chatpane toast from Action Center (Log Out; Ref #356).
+/// Clear every LazyMess toast from Action Center (Log Out; Ref #356).
 #[cfg(target_os = "windows")]
 pub(crate) fn clear_all(app: &tauri::AppHandle) {
     match ToastNotificationManager::History() {
@@ -568,7 +568,7 @@ pub(crate) fn clear_all(app: &tauri::AppHandle) {
     }
 }
 
-/// Register Chatpane's dedicated toast AppUserModelID in
+/// Register LazyMess's dedicated toast AppUserModelID in
 /// `HKCU\Software\Classes\AppUserModelId\<aumid>` with its display assets.
 /// This works independently of the installed shortcut, so installed and
 /// portable builds follow the same path. Idempotent, per-user, no admin.

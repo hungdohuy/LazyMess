@@ -203,7 +203,7 @@ fn allow_navigation(url: &Url) -> bool {
 
 /// A window for a Facebook page outside Messenger: a call, or Facebook's
 /// language settings. It runs on Messenger's web session, so the page is
-/// signed in. Chatpane's own features stay out of it: it is built without
+/// signed in. LazyMess's own features stay out of it: it is built without
 /// `init_script`, and a page-opened window skips the scripts it inherits.
 fn facebook_page_window<'a>(
     app: &'a tauri::AppHandle,
@@ -295,12 +295,12 @@ fn open_popup(
     }
 }
 
-/// Which encrypted engine Messenger windows run on macOS. Chatpane normally
+/// Which encrypted engine Messenger windows run on macOS. LazyMess normally
 /// keeps one engine per window (#295): macOS discards the shared engine's
 /// separate process under memory pressure. Facebook lets only one per-window
 /// engine hold the session, and a newly loaded window takes it over, so two
 /// windows would keep reloading each other. Once a session has a second
-/// window, every window uses Facebook's shared engine until Chatpane restarts.
+/// window, every window uses Facebook's shared engine until LazyMess restarts.
 #[cfg(target_os = "macos")]
 static SHARED_MESSENGER_ENGINE: std::sync::atomic::AtomicBool =
     std::sync::atomic::AtomicBool::new(false);
@@ -379,7 +379,7 @@ pub(crate) async fn open_facebook_language(app: tauri::AppHandle) {
         .build();
     match built {
         Ok(window) => {
-            // Chatpane's menu acts on the Messenger windows (View > Reload
+            // LazyMess's menu acts on the Messenger windows (View > Reload
             // would reload one, not this page). Settings drops it too.
             #[cfg(not(target_os = "macos"))]
             let _ = window.remove_menu();
@@ -388,7 +388,7 @@ pub(crate) async fn open_facebook_language(app: tauri::AppHandle) {
             window.on_window_event(move |event| {
                 if matches!(event, WindowEvent::Destroyed) {
                     // Messenger waits out a draft, a send or a call before
-                    // reloading. A page without Chatpane's scripts (login,
+                    // reloading. A page without LazyMess's scripts (login,
                     // the offline screen) has nothing to lose.
                     for (label, window) in app.webview_windows() {
                         if is_messenger_window_label(&label) {
@@ -570,7 +570,7 @@ async fn move_windows_to_shared_engine(app: &tauri::AppHandle) -> bool {
     !failed
 }
 
-/// Build a Chatpane window (used for the main window and any extra windows).
+/// Build a LazyMess window (used for the main window and any extra windows).
 pub(crate) fn build_app_window(
     app: &tauri::AppHandle,
     label: &str,
@@ -622,16 +622,16 @@ fn build_app_window_with_render_budget(
         // window is hidden or fully occluded and reactivates it on every native
         // eval into the page (watchdog ping, IPC responses) — a flip every few
         // seconds that makes audioaccessoryd re-evaluate Bluetooth routing and
-        // silences AirPods system-wide (#232). Chatpane wants the page alive in
+        // silences AirPods system-wide (#232). LazyMess wants the page alive in
         // the background anyway (sync, notifications, badge), so opt out.
         .background_throttling(BackgroundThrottlingPolicy::Disabled)
         // Tauri's drag-drop handler consumes OS file drops before the page sees
         // them, so files dragged from Finder/Explorer never reached Messenger's
-        // composer. Chatpane has no native drop handling; let the page have them.
+        // composer. LazyMess has no native drop handling; let the page have them.
         .disable_drag_drop_handler()
         // Messenger owns Web Audio contexts in child frames, including a
         // cross-origin fbsbx.com frame. Keep this origin-scoped audio script
-        // separate so privileged Chatpane code remains main-frame-only.
+        // separate so privileged LazyMess code remains main-frame-only.
         .initialization_script_for_all_frames(audio_init_script())
         .initialization_script(init_script(
             settings,
@@ -759,7 +759,7 @@ fn build_app_window_with_render_budget(
                         );
                         return false;
                     }
-                    // The path came from Chatpane's native save dialog and never
+                    // The path came from LazyMess's native save dialog and never
                     // crossed the remote-origin page. Honor it exactly, including
                     // the user's overwrite decision.
                     *destination = chosen;
@@ -853,7 +853,7 @@ fn build_app_window_with_render_budget(
     let builder = builder
         .title_bar_style(tauri::TitleBarStyle::Overlay)
         .hidden_title(true);
-    // Windows and Linux: Chatpane draws the window controls (see
+    // Windows and Linux: LazyMess draws the window controls (see
     // crate::title_bar).
     #[cfg(not(target_os = "macos"))]
     let builder = builder.decorations(false);
@@ -1091,7 +1091,7 @@ pub(crate) fn should_hide_on_close(hide_on_close: bool, has_tray: bool) -> bool 
 ///   the window actually goes away, or a rebuild's zero-window gap).
 /// - `code: Some(n)` — `AppHandle::exit(n)` (tray Quit, updater relaunch).
 ///
-/// Native Chatpane menu Quit / Cmd+Q do **not** hit this predicate. They use
+/// Native LazyMess menu Quit / Cmd+Q do **not** hit this predicate. They use
 /// muda's predefined `.quit()`, which on macOS is `[NSApp terminate:]` and
 /// never emits `ExitRequested` (tauri#9198, tauri#13778).
 pub(crate) fn should_prevent_app_exit(
@@ -1461,7 +1461,7 @@ pub(crate) fn show_settings_window(app: &tauri::AppHandle) {
     let builder = builder
         .title_bar_style(tauri::TitleBarStyle::Overlay)
         .hidden_title(true);
-    // Windows and Linux: Chatpane's title bar, as in the Messenger windows
+    // Windows and Linux: LazyMess's title bar, as in the Messenger windows
     // (crate::title_bar): the page draws the close button.
     let boot = crate::commands::settings_boot_script(app);
     let builder = {
@@ -1567,9 +1567,9 @@ fn init_script(
   // too so native bridges never initialize in child frames.
   if (window.top !== window.self) return;
   // A window Messenger opened (a call). On macOS it shares its opener's
-  // scripts, but Chatpane's features and bridges belong to its own windows.
+  // scripts, but LazyMess's features and bridges belong to its own windows.
   if (window.opener) return;
-  // Chatpane's own text, for the features below and the bundled pages.
+  // LazyMess's own text, for the features below and the bundled pages.
   {i18n_script}
   var chatpaneInjectable =
     chatpaneHost === 'facebook.com' ||
@@ -1580,7 +1580,7 @@ fn init_script(
   if (!chatpaneInjectable) {{
     // The icon chosen in Settings, for the connectivity screen.
     {app_icon_script}
-    // Keep normal feature injection off Chatpane's trusted local pages. Debug
+    // Keep normal feature injection off LazyMess's trusted local pages. Debug
     // builds still need their MCP responder there so the connectivity screen
     // can be exercised when Messenger itself is unreachable.
     if (chatpaneHost === 'tauri.localhost') {{
@@ -1800,7 +1800,7 @@ fn init_script(
     }}
     return chatpaneAuthorizedEmit('chatpane:star-prompt', {{ action: action }});
   }};
-  // Chatpane's title bar (title_bar.rs): signed, so a page can only act on its
+  // LazyMess's title bar (title_bar.rs): signed, so a page can only act on its
   // own window.
   var chatpaneWindowControl = function (action) {{
     if (!chatpaneAuthorizedEmit) {{
