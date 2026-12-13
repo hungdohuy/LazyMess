@@ -97,16 +97,20 @@ types come from Rust via `bun run build:settings-types`; `cargo test --lib`
 checks the committed types for drift. Pure logic lives in `inject/src/messenger/lib/` with
 `bun test` coverage; add tests there when extending it.
 
-Releases use curated notes, not a generator. Before pushing a `v*` tag, inspect
-the exact tag range and merged PRs and write the release title/body with human or
-agent judgment, using direct sections such as **What's New**, **Bug Fixes**, and
-**Internal** only when useful. Create the GitHub draft first, for example:
+LazyMess releases are made locally with `scripts/release/lazymess.sh` (also
+`bun run release`), since the fork has no CI secrets:
 
 ```bash
-gh release create v1.4.0 --draft --target main --title v1.4.0 --notes-file release-notes.md
-git tag v1.4.0 <release-commit>
-git push origin v1.4.0
+bun run release patch          # or minor / major: bump, check, build, DMG,
+                               # signed update files, tag, push, publish
+bun run release minor --notes release-notes.md --install
+bun run release patch --dry-run   # build everything, publish nothing
+bun run release push "Update README"   # repo-only change: commit, check, push
 ```
+
+Release notes are curated (What's New / Bug Fixes / Internal); without
+`--notes` the script drafts them from the commits since the last tag and opens
+`$EDITOR`. Each release must carry `latest.json`, or Check for updates fails.
 
 Linux software centers show release notes from the AppStream metadata. The
 release workflow copies the draft's opening paragraph, **What's New** and

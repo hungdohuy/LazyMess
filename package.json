@@ -14,6 +14,7 @@
     "lint": "biome check inject scripts/debug scripts/i18n scripts/release scripts/themes",
     "format": "biome check --write inject scripts/debug scripts/i18n scripts/release scripts/themes",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json && tsc --noEmit -p tsconfig.tools.json",
+    "release": "scripts/release/lazymess.sh",
     "check": "bun run lint && bun run typecheck && bun test && bun run build:inject",
     "build:debug": "tauri build --debug --features diagnostics",
     "debug:update": "bun scripts/debug/update.ts --check",
