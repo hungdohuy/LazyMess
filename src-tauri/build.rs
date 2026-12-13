@@ -53,7 +53,31 @@ const COMMANDS: &[&str] = &[
     "copy_image",
 ];
 
+/// Release builds never carry debug or inspection code: the `mcp` socket and
+/// page-script bridge, `diagnostics` (DevTools, debug-draft updates, extra
+/// logging), or debug assertions, which turn on debug-only behaviour. This
+/// refuses such a build outright; nothing can switch it off.
+fn refuse_debug_code_in_release() {
+    let release = std::env::var("PROFILE").as_deref() == Ok("release");
+    if !release {
+        return;
+    }
+    for feature in ["MCP", "DIAGNOSTICS"] {
+        if std::env::var_os(format!("CARGO_FEATURE_{feature}")).is_some() {
+            panic!(
+                "refusing a release build with the `{}` feature: debug and inspection \
+                 code never ships",
+                feature.to_lowercase()
+            );
+        }
+    }
+    if std::env::var_os("CARGO_CFG_DEBUG_ASSERTIONS").is_some() {
+        panic!("refusing a release build with debug assertions on: debug code never ships");
+    }
+}
+
 fn main() {
+    refuse_debug_code_in_release();
     println!("cargo:rerun-if-env-changed=CHATPANE_BUILD_REVISION");
     let revision = std::env::var("CHATPANE_BUILD_REVISION").unwrap_or_else(|_| "local".into());
     assert!(

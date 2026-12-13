@@ -572,6 +572,13 @@
           });
           return;
         }
+        // The open chat's scrolling and its newest rows' shape (roles, marks,
+        // boxes, text lengths): for read-receipt layout and follow-the-newest
+        // work. No text, names or URLs.
+        if (code === "__chatpane_mcp_log_probe__") {
+          reply(logProbe());
+          return;
+        }
         if (code === "__chatpane_mcp_privacy_probe__") {
           reply(privacyProbe());
           return;
@@ -3481,7 +3488,96 @@
       };
     }
 
-    function privacyProbe() {
+    function logProbe() {
+    var log = document.querySelector('[role="main"] [role="log"]');
+    if (!log) return { log: false };
+    var box = function (el) {
+      var r = el.getBoundingClientRect();
+      return [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)];
+    };
+    var scrollers = [];
+    for (var el = log; el && el !== document.documentElement; el = el.parentElement) {
+      var cs = getComputedStyle(el);
+      if (/auto|scroll/.test(cs.overflowY))
+        scrollers.push({
+          isLog: el === log,
+          role: el.getAttribute("role"),
+          top: Math.round(el.scrollTop),
+          height: el.scrollHeight,
+          client: el.clientHeight,
+          fromBottom: Math.round(el.scrollHeight - el.clientHeight - el.scrollTop),
+          flex: cs.display + " " + cs.flexDirection,
+          anchor: cs.overflowAnchor,
+        });
+    }
+    var shape = function (node, depth) {
+      if (depth > 12) return "…";
+      var marks = [];
+      for (var i = 0; i < node.attributes.length; i++) {
+        var n = node.attributes[i].name;
+        if (n === "class" || n === "style" || n === "id" || n === "aria-label" || n === "alt" || n === "src" || n === "href") continue;
+        marks.push(n === "role" || n.indexOf("data-chatpane") === 0 ? n + "=" + String(node.attributes[i].value).slice(0, 12) : n);
+      }
+      var text = [];
+      for (var c = 0; c < node.childNodes.length; c++)
+        if (node.childNodes[c].nodeType === 3 && node.childNodes[c].textContent.trim())
+          text.push(node.childNodes[c].textContent.trim().length);
+      var cs = getComputedStyle(node);
+      var out = { t: node.tagName.toLowerCase(), m: marks.join(" "), box: box(node), d: cs.display + (cs.display.indexOf("flex") >= 0 ? " " + cs.flexDirection : "") + (cs.position !== "static" ? " " + cs.position : "") };
+      if (text.length) out.text = text;
+      var kids = [];
+      for (var k = 0; k < node.children.length; k++) kids.push(shape(node.children[k], depth + 1));
+      if (kids.length) out.k = kids;
+      return out;
+    };
+    var rows = log.querySelectorAll('[data-scope="messages_table"]');
+    var last = [];
+    for (var j = Math.max(0, rows.length - 2); j < rows.length; j++) last.push(shape(rows[j], 0));
+    // What follows the newest row inside its parent chain (status lines etc.)
+    var after = [];
+    var newest = rows[rows.length - 1];
+    for (var p = newest; p && p !== log; p = p.parentElement) {
+      for (var sib = p.nextElementSibling; sib; sib = sib.nextElementSibling) after.push(shape(sib, 0));
+      if (after.length) break;
+    }
+    var main = document.querySelector('[role="main"]');
+    var all = main ? main.querySelectorAll("*") : [];
+    for (var q = 0; q < all.length; q++) {
+      var sc = all[q];
+      if (sc.scrollHeight <= sc.clientHeight + 1) continue;
+      var scs = getComputedStyle(sc);
+      if (!/auto|scroll/.test(scs.overflowY)) continue;
+      scrollers.push({
+        inMain: true,
+        containsLog: sc.contains(log),
+        insideLog: log.contains(sc) && sc !== log,
+        role: sc.getAttribute("role"),
+        top: Math.round(sc.scrollTop),
+        height: sc.scrollHeight,
+        client: sc.clientHeight,
+        fromBottom: Math.round(sc.scrollHeight - sc.clientHeight - sc.scrollTop),
+        flex: scs.display + " " + scs.flexDirection,
+        anchor: scs.overflowAnchor,
+        box: box(sc),
+      });
+    }
+    var htmlMarks = [];
+    for (var h = 0; h < document.documentElement.attributes.length; h++) {
+      var hn = document.documentElement.attributes[h].name;
+      if (hn.indexOf("data-chatpane") === 0) htmlMarks.push(hn);
+    }
+    var themeStyle = document.querySelector("style[data-chatpane-theme]");
+    return {
+      html: htmlMarks,
+      themeCss: themeStyle ? themeStyle.textContent.length : -1,
+      scrollers: scrollers,
+      rows: rows.length,
+      last: last,
+      after: after,
+    };
+  }
+
+  function privacyProbe() {
       var THREAD_ROW_SEL = '[role="grid"] a[href*="/t/"], [role="navigation"] a[href*="/t/"]';
       var TEXT_SURFACE_SEL = "span, div, h1, h2, h3, h4";
       var VISUAL_SEL = 'img, svg, image, [style*="background-image"]';

@@ -23,6 +23,7 @@ import { initDownloadAnchors } from "./features/download-anchors";
 import { initEmojiImageLoading } from "./features/emoji-images";
 import { initFacebookModuleInterception } from "./features/facebook-modules";
 import { initFacebookWorkerOptimization } from "./features/facebook-workers";
+import { initFollowNewest } from "./features/follow-newest";
 import { initForceTheme, initThemeMarkers } from "./features/force-theme";
 import { initFullscreenPolyfill } from "./features/fullscreen";
 import { initHideNames } from "./features/hide-names";
@@ -105,6 +106,7 @@ function main() {
   initFeature("shortcut-registry", initShortcutRegistry);
   initFeature("link-handling", initLinkHandling);
   initFeature("ime-clicks", initImeClicks);
+  initFeature("follow-newest", initFollowNewest);
   initFeature("context-menu", initContextMenu);
   initFeature("download-anchors", initDownloadAnchors);
   initFeature("spellcheck", initSpellcheck);

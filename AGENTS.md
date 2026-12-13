@@ -39,19 +39,27 @@ the WKWebView/title-bar trouble.
 
 ---
 
-## Kris's machines: always install diagnostics builds
+## Release builds carry no debug or inspection code
 
-On Kris's MacBook and Omarchy, install **only** debug builds with the `diagnostics`
-Cargo feature (`--debug --features diagnostics`). This is a permanent build policy,
-not a version pin. Never install public release artifacts, Homebrew casks, or AUR
-packages on these machines. Public packaging remains for other users.
+Nothing that inspects, records or exposes the app or its data ships in a
+release: the `mcp` feature (the inspection socket and page-script bridge with
+its `__chatpane_mcp_*` probes), `diagnostics` (DevTools, debug-draft updates),
+debug assertions, and page diagnostics in the log. They exist only in local
+debug builds (`--debug --features diagnostics`), which are never published.
+This is enforced, with no way to turn it off:
 
-Use the managed `chatpane-debug-update` path in [docs/debug-installs.md](docs/debug-installs.md).
-It follows CI-built debug drafts made before public builds (or manually from main),
-stages updates while LazyMess runs, and installs
-only while quit. Preserve a live failure until Kris authorizes restarting it.
-Do not overwrite the app manually or drop matching symbols. MCP/DevTools, native
-logging, backtraces, and instrumentation must be enabled for every personal build.
+- `src-tauri/build.rs` refuses a release-profile build with `mcp`,
+  `diagnostics` or debug assertions; `lib.rs` has a `compile_error!` for each
+  feature without debug assertions.
+- Debug-only code sits behind `#[cfg(all(feature = "mcp", debug_assertions))]`
+  or `cfg!(debug_assertions)`; page diagnostics are dropped in release builds.
+- `scripts/release/lazymess.sh` builds release only, clears Rust flag and
+  profile overrides, and refuses to publish a binary that contains probe or
+  debug markers.
+- There is no CI that builds or publishes debug drafts.
+
+Keep new debugging aids behind the same gates, and never add a switch, flag
+or setting that lets a release build include them.
 
 ## Build / run / install
 
@@ -112,15 +120,11 @@ Release notes are curated (What's New / Bug Fixes / Internal); without
 `--notes` the script drafts them from the commits since the last tag and opens
 `$EDITOR`. Each release must carry `latest.json`, or Check for updates fails.
 
-Linux software centers show release notes from the AppStream metadata. The
-release workflow copies the draft's opening paragraph, **What's New** and
-**Bug Fixes** into the packaged metainfo (`scripts/release/metainfo.ts`), so
-don't add `<release>` entries to
-`src-tauri/linux/app.lazymess.LazyMess.metainfo.xml` by hand.
-
-`.github/workflows/release.yml` requires a non-empty curated draft, builds 6
-targets, signs + notarizes macOS, attaches artifacts without rewriting the title
-or body, and publishes it. Apple/Tauri secrets are set in the repo.
+Releases are macOS (Apple silicon) only for now. When Linux builds return,
+`scripts/release/metainfo.ts` copies the notes' opening paragraph, **What's
+New** and **Bug Fixes** into the packaged AppStream metainfo; don't add
+`<release>` entries to `src-tauri/linux/app.lazymess.LazyMess.metainfo.xml`
+by hand.
 
 ---
 
@@ -150,6 +154,9 @@ On `main` (committed `d8a25a6`).
   sender-avatar harvest would take, what it cached, and whether each visible
   group preview's sender resolves to a face). Both report classifications and
   counts only.
+- The open chat's scrolling and its newest two rows have
+  `__chatpane_mcp_log_probe__`: the scroll boxes (position, distance from the
+  bottom), and each row's roles, marks, boxes and text lengths. No text.
 - The message context menu has `__chatpane_mcp_message_probe__:<n>:<step>`: the
   nth-newest message's shape, hover-toolbar labels, and open menu rows, where
   `<step>` is `shape`, `hover`, `more`, `react` or `escape`. Message text and

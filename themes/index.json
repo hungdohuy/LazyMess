@@ -387,8 +387,8 @@
       "version": 1,
       "hooks": 2,
       "css": "neovim.css",
-      "sha256": "17bb366e8a1b3c3dbb451fdff273ef3b8c4acc27016b9d54c0e7a7494f617cd9",
-      "bytes": 311866,
+      "sha256": "a2457cac97c68efc9b1de7e940d013bd886fc5bf72fdf8cb611eb66afc10ca7f",
+      "bytes": 312838,
       "colors": [
         "#07080d",
         "#07080d",

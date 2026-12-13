@@ -234,6 +234,11 @@ grep -q '<one-line summary>' "$OUT/notes.final.md" && die "fill in the summary l
 SUMMARY="$(awk 'NF{print; exit}' "$OUT/notes.final.md")"
 
 # ---- build
+# A release build carries no debug or inspection code. Clear anything that
+# could switch it on from the environment; build.rs refuses the rest.
+unset RUSTFLAGS CARGO_BUILD_RUSTFLAGS CARGO_ENCODED_RUSTFLAGS RUSTDOCFLAGS \
+  CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS \
+  CARGO_PROFILE_RELEASE_DEBUG CARGO_FEATURES TAURI_CLI_FEATURES 2>/dev/null || true
 say "Building LazyMess.app $NEW"
 TAURI_SIGNING_PRIVATE_KEY="$(cat "$SIGNING_DIR/lazymess.key")" \
 TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$(cat "$SIGNING_DIR/password.txt")" \
@@ -241,6 +246,12 @@ TAURI_SIGNING_PRIVATE_KEY_PASSWORD="$(cat "$SIGNING_DIR/password.txt")" \
 APP="src-tauri/target/release/bundle/macos/LazyMess.app"
 BUILT="$(defaults read "$ROOT/$APP/Contents/Info" CFBundleShortVersionString)"
 [ "$BUILT" = "$NEW" ] || die "built app reports version $BUILT, expected $NEW"
+# The debug probes and the inspection plugin exist only in debug builds with
+# the mcp feature; refuse to ship a binary that carries any of them.
+if strings -a "$ROOT/$APP/Contents/MacOS/lazymess" \
+  | grep -qE '__chatpane_mcp_|tauri_plugin_mcp|tauri-mcp\.sock|LazyMess \(debug\)|debug-install-lock'; then
+  die "the built app contains debug or inspection code; it can't be released"
+fi
 
 DMG="LazyMess_${NEW}_aarch64.dmg"
 ARCHIVE="LazyMess_${NEW}_aarch64.app.tar.gz"

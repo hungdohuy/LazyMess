@@ -1005,6 +1005,8 @@ const INJECT_WEB_AUDIO_IDLE: &str = include_str!("../inject/web-audio-idle.js");
 // it.
 #[cfg(all(feature = "mcp", not(debug_assertions)))]
 compile_error!("the `mcp` feature is dev-only and must not be enabled in release builds");
+#[cfg(all(feature = "diagnostics", not(debug_assertions)))]
+compile_error!("the `diagnostics` feature is dev-only and must not be enabled in release builds");
 
 // Dev-only (`mcp` feature): the tauri-plugin-mcp guest responder, injected into
 // the remote Facebook page so execute_js / get_dom round-trips work. Empty in
@@ -2068,10 +2070,14 @@ pub fn run() {
             });
 
             // Page diagnostics (`diag()` in messenger.js): selector-health and
-            // IPC failures from the injected script, routed into the log file
-            // so field breakage of the page features is visible in bug reports.
+            // IPC failures from the injected script, routed into the log file.
+            // Debug builds only: a release build keeps no record of what the
+            // page reports.
             let diag_count = std::sync::Arc::new(AtomicUsize::new(0));
             app.listen_any("chatpane:diag", move |event| {
+                if !cfg!(debug_assertions) {
+                    return;
+                }
                 let n = diag_count.fetch_add(1, Ordering::Relaxed);
                 if n >= DIAG_SESSION_CAP as usize {
                     if n == DIAG_SESSION_CAP as usize {

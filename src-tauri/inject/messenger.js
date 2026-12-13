@@ -9102,6 +9102,90 @@ ${time}`;
     });
   }
 
+  // inject/src/messenger/features/follow-newest.ts
+  var NEAR_PX = 64;
+  var USER_MS = 400;
+  var scrollerOf = (log) => {
+    for (const el of log.querySelectorAll("*")) {
+      if (el.scrollHeight > el.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(el).overflowY))
+        return el;
+    }
+    return null;
+  };
+  function initFollowNewest() {
+    let scroller = null;
+    let pinned = true;
+    let userAt = 0;
+    let frame = 0;
+    let chat = location.pathname;
+    const resize = new ResizeObserver(() => follow());
+    const mutations = new MutationObserver(() => follow());
+    const distance = (el) => el.scrollHeight - el.clientHeight - el.scrollTop;
+    const follow = () => {
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const el = scroller;
+        if (!el?.isConnected || !pinned || Date.now() - userAt < USER_MS) return;
+        if (distance(el) > 1) el.scrollTop = el.scrollHeight;
+      });
+    };
+    const onScroll = () => {
+      if (!scroller) return;
+      if (Date.now() - userAt < USER_MS) pinned = distance(scroller) <= NEAR_PX;
+      else if (distance(scroller) <= NEAR_PX) pinned = true;
+    };
+    const onUser = () => {
+      userAt = Date.now();
+    };
+    const attach = (el) => {
+      detach();
+      scroller = el;
+      pinned = distance(el) <= NEAR_PX;
+      el.addEventListener("scroll", onScroll, { passive: true });
+      el.addEventListener("wheel", onUser, { passive: true });
+      el.addEventListener("touchmove", onUser, { passive: true });
+      el.addEventListener("pointerdown", onUser, { passive: true });
+      el.addEventListener("keydown", onUser, { passive: true });
+      for (const child of el.children) resize.observe(child);
+      resize.observe(el);
+      mutations.observe(el, { childList: true, subtree: true });
+    };
+    const detach = () => {
+      if (!scroller) return;
+      scroller.removeEventListener("scroll", onScroll);
+      scroller.removeEventListener("wheel", onUser);
+      scroller.removeEventListener("touchmove", onUser);
+      scroller.removeEventListener("pointerdown", onUser);
+      scroller.removeEventListener("keydown", onUser);
+      resize.disconnect();
+      mutations.disconnect();
+      scroller = null;
+    };
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (["PageUp", "PageDown", "Home", "End", "ArrowUp", "ArrowDown"].includes(event.key))
+          onUser();
+      },
+      { capture: true, passive: true }
+    );
+    setInterval(() => {
+      if (location.pathname !== chat) {
+        chat = location.pathname;
+        pinned = true;
+      }
+      const log = document.querySelector('[role="main"] [role="log"]');
+      if (!log) return detach();
+      if (scroller?.isConnected && log.contains(scroller)) {
+        for (const child of scroller.children) resize.observe(child);
+        return;
+      }
+      const found = scrollerOf(log);
+      if (found) attach(found);
+    }, 1e3);
+  }
+
   // inject/src/messenger/features/force-theme.ts
   function initForceTheme() {
     const html = document.documentElement;
@@ -19479,6 +19563,7 @@ ${text2}`)) {
     initFeature("shortcut-registry", initShortcutRegistry);
     initFeature("link-handling", initLinkHandling);
     initFeature("ime-clicks", initImeClicks);
+    initFeature("follow-newest", initFollowNewest);
     initFeature("context-menu", initContextMenu);
     initFeature("download-anchors", initDownloadAnchors);
     initFeature("spellcheck", initSpellcheck);

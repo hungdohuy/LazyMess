@@ -1002,6 +1002,29 @@ html[data-chatpane-chats] [role="main"] [data-scope="messages_table"]:not(:hover
   visibility: hidden !important;
 }
 
+/* The receipt under your newest message (Sent, Delivered, or who has seen
+   it) goes on the message's own line, at the right end, instead of a line
+   of its own. It is the row's last part, after the line itself; a reply's
+   quote is a part before it. */
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) {
+  position: absolute !important;
+  top: 3px !important;
+  right: 8px !important;
+  left: auto !important;
+  width: auto !important;
+  height: 20px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+html[data-chatpane-chats] [role="main"] [data-scope="messages_table"][data-chatpane-sender] > [role="presentation"] ~ div:not([role]) :is(span, div) {
+  margin: 0 !important;
+  color: var(--t-dim) !important;
+  font: 400 12px/20px var(--t-mono) !important;
+  white-space: nowrap !important;
+}
+
 /* The tab bar's title. */
 html[data-chatpane-chats]::before {
   content: "lazymess \2014  nvim";
